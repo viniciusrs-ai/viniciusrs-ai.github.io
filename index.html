@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinícius Ribeiro · Portfólio de dados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('vr-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light;--bg:#F6F7F9;--sf:#FFFFFF;--sf2:#EFF1F4;--ln:#E3E6EA;--ink:#14171A;--mut:#5C636B;--fnt:#7C838B;--blue:#3E6FD8;--blue2:#E3EBFB;--green:#1E8E57;--red:#D93636;--dk:#202020;--dk2:#2A2A2A;--dkln:#3A3A3A;--dkink:#ECEEF0;--dkmut:#A2A8AE}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111315;--sf:#1B1E21;--sf2:#24282C;--ln:#2E3338;--ink:#E8EAED;--mut:#A2A8AE;--fnt:#7E858C;--blue:#6B98F2;--blue2:#1F2B44;--green:#3DBE7A;--red:#EF5350;--dk:#F4F5F6;--dk2:#E7E9EC;--dkln:#D3D7DB;--dkink:#111315;--dkmut:#4A5057}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;letter-spacing:-.025em}
+.in{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+.k{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:16px}
+.k::after{content:"";height:2px;flex:1;max-width:120px;background:linear-gradient(90deg,var(--ink) 50%,var(--ln) 50%)}
+h2{font-size:clamp(28px,4.4vw,44px);font-weight:700;line-height:1.1}
+.lead{font-size:clamp(16px,1.8vw,18px);color:var(--mut);max-width:62ch}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+section{padding:clamp(56px,9vw,104px) 0}
+.sh{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,44px)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.s{border-color:var(--ln)}
+.top .in{display:flex;align-items:center;gap:8px;height:64px}
+.wm{font-weight:800;font-size:17px;letter-spacing:-.02em;text-decoration:none}
+.wm b{color:var(--blue)}
+.nav{display:none;gap:2px;margin-left:auto}
+.nav a{text-decoration:none;color:var(--mut);font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px}
+.nav a:hover{color:var(--ink)}
+.tg{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);cursor:pointer;display:grid;place-items:center;color:var(--mut)}
+.tg svg{width:18px;height:18px}
+.tg .su{display:none}
+:root[data-theme=dark] .tg .su{display:block}
+:root[data-theme=dark] .tg .mo{display:none}
+/* no celular o menu aparece compacto, com o botão de tema ao lado */
+@media(max-width:819px){.top .in{justify-content:center;gap:4px}.nav{display:flex;margin:0;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav::-webkit-scrollbar{display:none}.nav a{font-size:13.5px;padding:8px 6px;white-space:nowrap}.tg{margin-left:2px;width:36px;height:36px;flex:none}.tg svg{width:16px;height:16px}}
+@media(min-width:820px){.top .in{justify-content:center}.nav{display:flex;margin:0}.tg{margin-left:6px;width:40px;height:40px}}
+
+/* hero escuro com retrato, no estilo dos exemplos */
+.hero{--hb:#202020;/* preto grafite #202020 nos dois temas */--hi:#F4F5F6;--hm:#8E959C;--hl:#B4BAC0;--hn:#3A3F45;--hd:#5E656C;--hg:#3DBE7A;background:var(--hb);color:var(--hi);overflow:hidden;transition:background .25s,color .25s}
+.hg{display:grid;align-items:center}
+.intro{display:grid;gap:22px;position:relative;z-index:1;padding:0 0 clamp(40px,7vw,64px)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--hm)}
+.intro h1{font-size:clamp(30px,4.4vw,50px);font-weight:500;line-height:1.14;letter-spacing:-.03em;padding-left:clamp(14px,2vw,22px);border-left:2px solid var(--hi);color:var(--hi)}
+.intro h1 b{font-weight:800}
+.intro h1 span{color:var(--hm)}
+.intro .lead{color:var(--hl)}
+/* nome e cargo no modelo folio */
+.hero{--ha:#C2773E}
+/* no tema escuro os banners invertem: ficam claros com texto escuro */
+:root[data-theme=dark] .hero{--hb:#F4F5F6;--hi:#111315;--hm:#6A7178;--hl:#4A5057;--hn:#C9CDD2;--hd:#9AA0A6;--hg:#1E8E57;--ha:#B5672C}
+.nm{border-left:1px solid var(--hm);padding-left:clamp(16px,2vw,22px);display:grid;gap:8px}
+.nm h1{font-size:clamp(40px,6vw,66px);font-weight:300;letter-spacing:-.025em;line-height:1.04;color:var(--hi)}
+.nm p{font-size:clamp(17px,2vw,22px);color:var(--hl)}
+.hb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.ob{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 28px;border-radius:999px;border:1.5px solid var(--ha);color:var(--hi);text-decoration:none;font-weight:500;font-size:15px;transition:background .15s}
+.ob:hover{background:color-mix(in srgb,var(--ha) 18%,transparent)}
+.tx{color:var(--hi);text-decoration:none;font-size:15px;font-weight:500;padding:10px 2px;border-bottom:1px solid var(--hn)}
+.tx:hover{border-color:var(--hi)}
+.vp{display:inline-flex;align-items:center;gap:12px;justify-self:start;color:var(--hi);text-decoration:none;font-size:14px;font-weight:600;min-height:44px;margin-top:clamp(8px,3vw,28px)}
+.vp i{width:40px;height:1px;background:var(--hm)}
+.vp svg{width:30px;height:30px;padding:6px;border:1.5px solid var(--ha);border-radius:50%;color:var(--ha)}
+.links{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:16px;font-weight:500}
+.links a{text-decoration:none;padding:10px 2px;border-bottom:1.5px solid var(--hn)}
+.links a:hover{border-color:var(--hi)}
+.links i{color:var(--hd);font-style:normal}
+.avail{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--hl)}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hg)}
+.portrait{margin:24px auto 28px;width:min(100%,440px);position:relative}
+.portrait img{display:block;width:100%;height:auto;border-radius:24px}
+@media(max-width:899px){.portrait{order:-1;width:min(88%,400px)}}
+@media(min-width:900px){
+  .hg{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px}
+  .intro{padding:clamp(48px,6vw,80px) 0}
+  .portrait{width:100%;max-width:420px;margin:48px 0;align-self:center;justify-self:end}
+}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);transition:transform .15s}
+.b:hover{transform:translateY(-1px)}
+.b.o{background:transparent;color:var(--ink)}
+.b svg{width:16px;height:16px;flex:none}
+
+/* sobre e contato, logo abaixo do topo */
+.after{padding-top:clamp(36px,6vw,64px)}
+.about{display:grid;gap:28px}
+@media(min-width:820px){.about{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}}
+.about h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 10px}
+.about p{color:var(--mut);font-size:16px;max-width:60ch}
+.ct{display:grid;gap:12px;font-size:15.5px}
+.ct a{display:flex;align-items:center;gap:10px;text-decoration:none;overflow-wrap:anywhere;min-height:28px}
+.ct a:hover{text-decoration:underline}
+.ct svg{width:18px;height:18px;flex:none;color:var(--mut)}
+
+/* frase de abertura no estilo Jonny Czar, dentro da faixa */
+.op{font-size:clamp(28px,4.2vw,48px);font-weight:300;line-height:1.16;letter-spacing:-.025em;color:var(--hi);border-left:1px solid var(--ha);padding-left:clamp(16px,2vw,22px)}
+.op b{font-weight:700}
+.op span{color:var(--hm)}
+.links a:hover{border-color:var(--ha)}
+/* cartão escuro com Sobre mim e contato */
+.about{background:#202020;color:#ECEEF0;border-radius:20px;padding:clamp(24px,4vw,40px)}
+.about h4{color:#ECEEF0}
+.about h4::before{content:"";display:inline-block;width:18px;height:2px;background:var(--ha);vertical-align:middle;margin-right:10px}
+.about p{color:#B4BAC0}
+.about .ct a{color:#ECEEF0}
+.about .ct svg{color:#8E959C}
+:root[data-theme=dark] .about{background:#F4F5F6;color:#111315}
+:root[data-theme=dark] .about h4,:root[data-theme=dark] .about .ct a{color:#111315}
+:root[data-theme=dark] .about p{color:#4A5057}
+:root[data-theme=dark] .about .ct svg{color:#6A7178}
+.ach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:clamp(40px,6vw,64px);padding-top:clamp(28px,4vw,40px);border-top:1px solid var(--ln)}
+@media(min-width:820px){.ach{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ach svg{width:26px;height:26px;color:var(--ink);margin-bottom:10px}
+.ach strong{display:block;font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.ach b{display:block;font-size:15.5px;font-weight:600;margin-top:8px}
+.ach span{display:block;font-size:14px;color:var(--mut);line-height:1.45;margin-top:2px}
+
+/* projetos */
+.proj{display:grid;gap:24px}
+.pc{background:var(--sf);border:1px solid var(--ln);border-radius:20px;overflow:hidden;display:grid}
+@media(min-width:960px){.pc{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.pc.r .pv{order:2}}
+.pv{background:var(--sf2);padding:clamp(14px,2.6vw,28px);display:grid;align-content:center;gap:10px}
+.pv small{font-size:13px;color:var(--fnt)}
+.pb{padding:clamp(22px,3.5vw,40px);display:grid;gap:18px;align-content:start}
+.tag{font-size:13px;font-weight:600;color:var(--blue);background:var(--blue2);border-radius:999px;padding:5px 12px;justify-self:start}
+.pb h3{font-size:clamp(26px,3.4vw,34px);font-weight:700;line-height:1.1}
+.pb .lead{font-size:16.5px}
+.facts{margin:0;border-top:1px solid var(--ln)}
+.facts div{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--ln)}
+@media(min-width:560px){.facts div{grid-template-columns:110px minmax(0,1fr);gap:16px}}
+.facts dt{font-size:13px;font-weight:700;color:var(--fnt);text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
+.facts dd{margin:0;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;color:var(--mut);border:1px solid var(--ln);border-radius:999px;padding:5px 12px;background:var(--bg)}
+.soon{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px dashed var(--fnt);color:var(--mut);font-size:15px;font-weight:500}
+
+/* telas de exemplo em HTML */
+.mk{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:clamp(14px,2vw,20px);display:grid;gap:14px;box-shadow:0 24px 48px -32px rgba(20,23,26,.35)}
+.mh{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px}
+.mh b{display:block;font-size:16px}
+.mh span{font-size:13px;color:var(--fnt)}
+.pill{font-size:13px;font-weight:600;color:var(--mut);background:var(--sf2);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.kp.k4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kp div{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
+.kp span{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.kp b{display:block;font-size:clamp(20px,2.4vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-top:4px}
+.kp em{display:block;font-style:normal;font-size:12.5px;color:var(--fnt)}
+.kp em.g{color:var(--green)}
+.kp.fx b{font-size:clamp(15px,1.7vw,17px);overflow-wrap:anywhere}
+.two{display:grid;gap:8px}
+@media(min-width:560px){.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.box{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px}
+.box > b{display:block;font-size:14px;margin-bottom:6px}
+.lg{display:flex;gap:14px;font-size:12.5px;color:var(--mut)}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.ch{display:block;width:100%;height:110px;margin-top:8px}
+.ax{display:flex;justify-content:space-between;font-size:12.5px;color:var(--fnt);margin-top:4px}
+.br{display:grid;gap:9px}
+.br p{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.br i{display:block;height:7px;border-radius:4px;background:var(--sf2);position:relative;overflow:hidden}
+.br i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c,var(--blue));border-radius:4px}
+.log{display:grid;gap:6px}
+.log p{display:flex;gap:10px;align-items:flex-start;background:var(--sf2);border-radius:8px;padding:9px 12px;font-size:14px;line-height:1.4}
+.log p::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;margin-top:6px}
+.sc{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sc b{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.sc span{font-size:14px;color:var(--mut)}
+.meter{height:12px;border-radius:6px;background:var(--sf2);overflow:hidden}
+.meter i{display:block;height:100%;width:87%;background:var(--red);border-radius:6px}
+.rl{display:grid;gap:10px}
+.rl p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px;color:var(--mut)}
+.rl p b{color:var(--ink)}
+.rl p i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--sf2);position:relative;overflow:hidden}
+.rl p i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--blue);border-radius:3px}
+
+/* faixa escura */
+.band{background:var(--dk);color:var(--dkink)}
+.band .k{color:var(--dkink)}
+.band .k::after{background:linear-gradient(90deg,var(--dkink) 50%,var(--dkln) 50%)}
+.band .lead{color:var(--dkmut)}
+.flow{display:grid;gap:10px}
+@media(min-width:900px){.flow{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.fl{background:var(--dk2);border:1px solid var(--dkln);border-radius:14px;padding:20px}
+.fl small{display:block;font-size:13px;color:var(--blue);font-weight:700;margin-bottom:6px}
+.fl b{display:block;font-size:18px;margin-bottom:6px}
+.fl p{font-size:15px;color:var(--dkmut);line-height:1.5}
+.fl em{font-style:normal;display:block;margin-top:12px;font-size:13px;color:var(--dkink);opacity:.8}
+
+/* linha do tempo */
+.tw{display:grid;gap:clamp(36px,5vw,56px)}
+@media(min-width:900px){.tw{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.tw h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.tw h3::after{content:"";height:2px;flex:1;background:linear-gradient(90deg,var(--ink) 35%,var(--ln) 35%)}
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{display:grid;grid-template-columns:92px 20px minmax(0,1fr);gap:0 12px;position:relative;padding-bottom:22px}
+.tl>li::before{content:"";position:absolute;left:113px;top:12px;bottom:-6px;width:2px;background:var(--ln)}
+.tl>li:last-child::before{display:none}
+.tl .y{font-size:13.5px;font-weight:600;color:var(--mut);padding-top:1px;line-height:1.4}
+.tl .d{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);margin:4px 0 0 2px;position:relative;z-index:1}
+.tl>li.on .d{background:var(--blue);border-color:var(--blue)}
+.tl b{display:block;font-size:16px;line-height:1.35}
+.tl span{display:block;font-size:14.5px;color:var(--mut)}
+.tl .rs{display:block;font-style:normal;font-size:14px;color:var(--ink);margin-top:4px}
+.tlh{font-size:14px;color:var(--mut);margin:-4px 0 16px}
+#exp li{cursor:pointer}
+.tl .d{transition:background .2s,border-color .2s}
+.xb{all:unset;display:block;width:100%;cursor:pointer;border-radius:8px}
+.xb:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.xb i{display:inline-block;font-style:normal;font-size:13px;font-weight:600;color:var(--blue);margin-top:6px}
+.xb i::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px;transition:transform .2s}
+li.on .xb i::after{transform:rotate(-135deg);margin-bottom:-1px}
+.at{list-style:disc;margin:10px 0 0;padding:0 0 0 18px;display:grid;gap:6px;font-size:14.5px;color:var(--ink)}
+.at[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.tl .d,.xb i::after{transition:none}}
+
+/* ferramentas */
+.tools{display:grid;gap:14px}
+@media(min-width:760px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tc{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px}
+.tc h4{font-size:17px;margin-bottom:8px}
+.lv{list-style:none;margin:0;padding:0}
+.lv li{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--ln)}
+.lv b{font-size:15.5px;font-weight:600}
+.lv span{color:var(--mut);font-size:14px}
+
+/* contato */
+.cta{background:var(--dk);color:var(--dkink);border-radius:24px;padding:clamp(28px,6vw,60px);display:grid;gap:20px}
+.cta h2{font-size:clamp(32px,5.4vw,54px)}
+.cta p{color:var(--dkmut);max-width:56ch;font-size:17px}
+.cta .b{background:var(--dkink);color:var(--dk);border-color:var(--dkink)}
+.cta .b.o{background:transparent;color:var(--dkink);border-color:var(--dkln);overflow-wrap:anywhere;text-align:center}
+footer{padding:28px 0 48px;color:var(--fnt);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* animação */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.v{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="in">
+    <nav class="nav" aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#metodo">Como trabalho</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="tg" id="tg" type="button" aria-label="Alternar tema claro ou escuro">
+      <svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="inicio">
+  <div class="in hg">
+    <div class="intro rv">
+      <span class="eyebrow">Porto Alegre · RS</span>
+      <h1 class="op"><b>Vinícius Ribeiro</b> é Analista de Planejamento, <span>com mais de 8 anos em Control Desk, Real Time, WFM e prevenção a fraudes.</span></h1>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/vin%C3%ADcius-ribeiro-da-silva-3782ba16/" target="_blank" rel="noopener">LinkedIn</a><i>—</i>
+        <a href="mailto:viniciusribeirodasilva@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio" target="_blank" rel="noopener">E-mail</a><i>—</i>
+        <a href="https://wa.me/5551993971052" target="_blank" rel="noopener">WhatsApp</a><i>—</i>
+        <a href="#projetos">Projetos</a>
+      </div>
+      <p class="avail">Aberto a vagas remotas ou em Porto Alegre e região</p>
+    </div>
+    <figure class="portrait rv"><img src="foto.jpg" alt="Foto de Vinícius Ribeiro" width="640" height="844"></figure>
+  </div>
+</div>
+
+<div class="after">
+  <div class="in">
+    <div class="about rv">
+      <div>
+        <h4>Sobre mim</h4>
+        <p>Venho da operação: cobrança ativa e receptiva, escala, discador e risco em produtos financeiros. Uso Excel, Power Query, SQL e Power BI, e estou aprofundando Python.</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <div class="ct">
+          <a href="mailto:viniciusribeirodasilva@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>viniciusribeirodasilva@gmail.com</a>
+          <a href="https://wa.me/5551993971052" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/></svg>WhatsApp (51) 99397-1052</a>
+          <a href="https://www.linkedin.com/in/vin%C3%ADcius-ribeiro-da-silva-3782ba16/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ach rv">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <strong>8+</strong><b>anos de operação</b><span>Control Desk, Real Time, WFM e fraude</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14v-3M11 14V9M15 14v-5M8 21h8"/></svg>
+        <strong>3</strong><b>projetos com demo</b><span>Control Desk, Fraud Desk e finanças</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <strong>10</strong><b>telas no Fraud Desk</b><span>do alerta ao pós-fraude</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <strong>142</strong><b>testes automatizados</b><span>passando no Fraud Desk</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="projetos" style="padding-top:clamp(24px,4vw,48px)">
+  <div class="in">
+    <div class="sh rv">
+      <span class="k">Projetos</span>
+      <h2>Três painéis, dois deles para problemas que eu vivi de perto.</h2>
+      <p class="lead">Cada projeto mostra o problema, os dados, o que o painel controla e o que eu construí. No Control Desk, os indicadores e as fórmulas foram definidos por mim; no Fraud Desk e no painel financeiro, os indicadores seguem fórmulas padrão de mercado. Os painéis foram construídos com apoio de IA. Os dados são fictícios e não vêm de nenhuma empresa; nos painéis de operação, são baseados em operações reais.</p>
+    </div>
+
+    <div class="proj">
+      <article class="pc rv">
+        <div class="pv">
+          <div class="mk" role="img" aria-label="Exemplo da tela Resumo do dia do Control Desk Inteligente">
+            <div class="mh"><div><b>Resumo do dia</b><span>Ativo e receptivo · atualizado às 15h</span></div><span class="pill">Resumo para enviar</span></div>
+            <div class="kp k4">
+              <div><span>Nível de serviço</span><b>82,2%</b><em class="g">meta 80/20</em></div>
+              <div><span>Abandono</span><b>3,0%</b><em>receptivo</em></div>
+              <div><span>Ocupação</span><b>85,4%</b><em>equipe logada</em></div>
+              <div><span>Aderência</span><b>85,2%</b><em>à escala</em></div>
+            </div>
+            <div class="two">
+              <div class="box">
+                <b>Chamadas por hora</b>
+                <div class="lg"><span><i style="background:var(--blue)"></i>Real</span><span><i style="background:var(--fnt)"></i>Previsto</span></div>
+                <svg class="ch" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 96 L33 70 L66 40 L100 12 L133 24 L166 52 L200 32 L233 44 L266 72 L300 96 L300 110 L0 110 Z" fill="var(--blue2)"/>
+                  <polyline points="0,90 33,62 66,30 100,22 133,30 166,42 200,26 233,36 266,62 300,90" fill="none" stroke="var(--fnt)" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+                  <polyline points="0,96 33,70 66,40 100,12 133,24 166,52 200,32 233,44 266,72 300,96" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <div class="ax"><span>8h</span><span>11h</span><span>14h</span><span>17h</span></div>
+              </div>
+              <div class="box">
+                <b>Conversão</b>
+                <div class="br">
+                  <p>Campanha A<i style="--w:76%"></i></p>
+                  <p>Campanha B<i style="--w:63%"></i></p>
+                  <p>Campanha C<i style="--w:46%"></i></p>
+                  <p>Renegociação<i style="--w:25%;--c:var(--red)"></i></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <small>Tela de exemplo com números fictícios, baseados em operações reais</small>
+        </div>
+        <div class="pb">
+          <span class="tag">Projeto 1 · Contact Center e cobrança</span>
+          <h3>Control Desk Inteligente</h3>
+          <p class="lead">Um painel de real time para acompanhar o ativo e o receptivo no mesmo lugar e mandar um retrato do dia para a gestão em um toque.</p>
+          <dl class="facts">
+            <div><dt>Problema</dt><dd>O discador exporta relatórios de hora em hora, e o analista junta tudo à mão para saber se a operação está no ritmo.</dd></div>
+            <div><dt>Dados</dt><dd>Arquivos no formato exportado pelo discador, com dados fictícios baseados em operações reais. Dias diferentes somam; um arquivo novo do mesmo dia atualiza, sem duplicar horários.</dd></div>
+            <div><dt>O que fiz</dt><dd>Resumo do dia, ativo (alô, CPC, hit rate, conversão), receptivo e WFM (nível de serviço 80/20, aderência, absenteísmo), telefonia, diário de bordo, importação e um botão que monta o resumo do dia para a gestão, em imagem ou texto.</dd></div>
+            <div><dt>Resultado</dt><dd>Fórmulas definidas por mim e explicadas na tela. Conferi os 36 indicadores da planilha contra o painel, e todos batem.</dd></div>
+            <div><dt>O que controla</dt><dd>Nível de serviço 80/20, acordos contra a meta e projeção do dia, por campanha, com o ativo e o receptivo no mesmo lugar.</dd></div>
+          </dl>
+          <div class="chips"><span>Excel</span><span>Next.js e TypeScript</span><span>Python e Pandas</span><span>ECharts</span></div>
+          <div class="btns"><a class="b" href="demos/cdi.html" target="_blank" rel="noopener">Abrir a demo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="pc r rv">
+        <div class="pv">
+          <div class="mk" role="img" aria-label="Exemplo de um caso do Fraud Desk, com o score e quantos pontos cada regra somou">
+            <div class="mh"><div><b>Caso · composição do score</b><span>Quanto cada regra somou</span></div><span class="pill">Prioridade alta</span></div>
+            <div class="sc"><b>87</b><span>de 100 pontos</span></div>
+            <div class="meter"><i></i></div>
+            <div class="rl">
+              <p>Dispositivo novo na conta<b>+30</b><i style="--w:100%"></i></p>
+              <p>Valor fora do padrão do cliente<b>+25</b><i style="--w:83%"></i></p>
+              <p>Conta ligada a casos confirmados<b>+20</b><i style="--w:67%"></i></p>
+              <p>Horário incomum<b>+12</b><i style="--w:40%"></i></p>
+            </div>
+          </div>
+          <small>Caso de exemplo fictício, baseado em operações reais</small>
+        </div>
+        <div class="pb">
+          <span class="tag">Projeto 2 · Prevenção a fraudes</span>
+          <h3>Fraud Desk Inteligente</h3>
+          <p class="lead">Uma mesa de prevenção a fraudes que mostra o que pede atenção, prioriza a fila de alertas e explica por que cada caso pontuou alto.</p>
+          <dl class="facts">
+            <div><dt>Problema</dt><dd>O analista recebe muitos alertas, precisa decidir rápido quais olhar primeiro e justificar cada decisão.</dd></div>
+            <div><dt>Dados</dt><dd>Base fictícia, baseada em operações reais, com amostra de 327 casos na demo. Nenhum dado vem de empresa.</dd></div>
+            <div><dt>O que fiz</dt><dd>Painel executivo com metas e fórmulas, fila de alertas com score, composição do score por regra, perfil do cliente, regras e simulador, rede de contas, chargeback e MED (devolução do Pix), analistas e importação.</dd></div>
+            <div><dt>Resultado</dt><dd>10 telas, versão para celular com abas embaixo, indicadores com fórmulas padrão de mercado e 142 testes automatizados passando.</dd></div>
+            <div><dt>O que controla</dt><dd>As regras de fraude e o score de cada caso, a fila de alertas e a perda evitada contra a perda efetiva.</dd></div>
+          </dl>
+          <div class="chips"><span>React</span><span>ECharts</span><span>Testes automatizados</span><span>Regras de score</span></div>
+          <div class="btns" id="fdi-btn"></div>
+        </div>
+      </article>
+      <article class="pc rv">
+        <div class="pv">
+          <div class="mk" role="img" aria-label="Exemplo do funil do orçamento do Painel financeiro, da renda ao investimento">
+            <div class="mh"><div><b>Funil do orçamento · outubro</b><span>Quanto da renda chega ao investimento</span></div><span class="pill">Comparar com setembro</span></div>
+            <div class="kp k4 fx">
+              <div><span>Receitas</span><b>R$ 7.988</b><em class="g">set: R$ 6.609</em></div>
+              <div><span>Despesas</span><b>R$ 5.075</b><em class="g">set: R$ 5.156</em></div>
+              <div><span>Sobra do mês</span><b>R$ 2.913</b><em class="g">set: R$ 1.454</em></div>
+              <div><span>Taxa de poupança</span><b>36,5%</b><em class="g">set: 22,0%</em></div>
+            </div>
+            <div class="box">
+              <b>Da renda ao investimento</b>
+              <div class="br">
+                <p>Renda do mês · 100%<i style="--w:100%"></i></p>
+                <p>Depois dos gastos fixos · 59,4%<i style="--w:59.4%"></i></p>
+                <p>Depois do dia a dia · 36,5%<i style="--w:36.5%"></i></p>
+                <p>Investido · 22,5%<i style="--w:22.5%;--c:var(--green)"></i></p>
+              </div>
+            </div>
+          </div>
+          <small>Tela de exemplo de uma pessoa fictícia; nenhum dado é real</small>
+        </div>
+        <div class="pb">
+          <span class="tag">Projeto 3 · Finanças pessoais</span>
+          <h3>Painel financeiro</h3>
+          <p class="lead">Um painel de orçamento pessoal que mostra quanto da renda vira investimento e compara cada mês com o anterior.</p>
+          <dl class="facts">
+            <div><dt>Problema</dt><dd>Na planilha, os lançamentos estão todos lá, mas é difícil ver para onde foi a renda e se o mês está melhor que o anterior.</dd></div>
+            <div><dt>Dados</dt><dd>Seis meses de lançamentos de uma pessoa fictícia, criados para a demonstração. Aceita importar um CSV com data, descrição e valor; os dados ficam só no navegador.</dd></div>
+            <div><dt>O que fiz</dt><dd>Indicadores com mini gráfico e comparação com o mês anterior, funil da renda ao investimento, regra 50/30/20, limites sugeridos, previsão, metas, lançamentos com troca de categoria e importação de CSV.</dd></div>
+            <div><dt>Resultado</dt><dd>5 abas, versão para celular, indicadores com fórmulas padrão de mercado e lógica testada: números, importação de CSV, lançamentos repetidos e comparação entre meses.</dd></div>
+            <div><dt>O que controla</dt><dd>Quanto sobra depois dos gastos fixos e do dia a dia, quanto vai para investimento, os limites por categoria e o andamento das metas.</dd></div>
+          </dl>
+          <div class="chips"><span>HTML, CSS e JavaScript</span><span>Gráficos em SVG</span><span>Importação de CSV</span><span>Funil e metas</span></div>
+          <div class="btns" id="fin-btn"></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="metodo">
+  <div class="in">
+    <div class="sh rv">
+      <span class="k">Como trabalho</span>
+      <h2>Do arquivo bruto ao resumo que a gestão lê.</h2>
+      <p class="lead">É o mesmo caminho que eu fazia na operação, agora com ferramentas de dados.</p>
+    </div>
+    <div class="flow rv">
+      <div class="fl"><small>1</small><b>Coletar</b><p>Relatórios do discador, planilhas e bases em CSV ou Excel.</p><em>OLOS · NICE · CXone · Excel</em></div>
+      <div class="fl"><small>2</small><b>Tratar</b><p>Limpar, juntar e validar. Nada é descartado sem aviso.</p><em>Power Query · SQL · Pandas</em></div>
+      <div class="fl"><small>3</small><b>Definir</b><p>Cada indicador com fórmula escrita, meta e origem do dado.</p><em>KPIs de operação e risco</em></div>
+      <div class="fl"><small>4</small><b>Mostrar</b><p>Painel que abre no que pede atenção, no computador e no celular.</p><em>Power BI · dashboards web</em></div>
+      <div class="fl"><small>5</small><b>Comunicar</b><p>Resumo curto para a gestão, com os pontos de atenção do dia.</p><em>E-mail · WhatsApp · Teams</em></div>
+    </div>
+  </div>
+</section>
+
+<section id="trajetoria">
+  <div class="in">
+    <div class="sh rv">
+      <span class="k">Trajetória</span>
+      <h2>De operador a Control Desk e prevenção a fraudes.</h2>
+      <p class="lead">A migração para dados vem dessa vivência com indicadores em tempo real.</p>
+    </div>
+    <div class="tw">
+      <div class="rv">
+        <h3>Experiência</h3>
+        <p class="tlh">Toque num emprego para ver as atribuições.</p>
+        <ol class="tl" id="exp"></ol>
+      </div>
+      <div class="rv">
+        <h3>Formação</h3>
+        <ol class="tl" id="edu"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ferramentas" style="padding-top:0">
+  <div class="in">
+    <div class="sh rv">
+      <span class="k">Ferramentas</span>
+      <h2>O que uso hoje e o que estou aprofundando.</h2>
+      <p class="lead">Estou num plano de estudo em sequência: SQL, depois Power BI, depois Python.</p>
+    </div>
+    <div class="tools rv" id="tools"></div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:0">
+  <div class="in">
+    <div class="cta rv">
+      <span class="k" style="color:var(--dkink)">Contato</span>
+      <h2>Vamos conversar?</h2>
+      <p>Busco vagas de Analista de Dados ou BI, Control Desk, Real Time, WFM, MIS ou prevenção a fraudes, remotas ou em Porto Alegre e região.</p>
+      <div class="btns">
+        <a class="b" href="https://www.linkedin.com/in/vin%C3%ADcius-ribeiro-da-silva-3782ba16/" target="_blank" rel="noopener">Falar no LinkedIn
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="b o" href="mailto:viniciusribeirodasilva@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio" target="_blank" rel="noopener">viniciusribeirodasilva@gmail.com</a>
+        <a class="b o" href="https://wa.me/5551993971052" target="_blank" rel="noopener">WhatsApp (51) 99397-1052</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>Vinícius Ribeiro da Silva · Porto Alegre/RS</span>
+    <span>Dados fictícios; nos painéis de operação, baseados em operações reais. Nenhum dado vem de empresa.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const FDI_DEMO_PUBLICA = true;
+  const FDI_URL = 'demos/fdi/';
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  document.getElementById('fdi-btn').innerHTML = FDI_DEMO_PUBLICA
+    ? '<a class="b" href="' + FDI_URL + '" target="_blank" rel="noopener">Abrir a demo ' + arrow + '</a>'
+    : '<span class="soon">Demo aberta em breve</span>';
+  const FIN_DEMO_PUBLICA = true;
+  const FIN_URL = 'demos/financeiro.html';
+  document.getElementById('fin-btn').innerHTML = FIN_DEMO_PUBLICA
+    ? '<a class="b" href="' + FIN_URL + '" target="_blank" rel="noopener">Abrir a demo ' + arrow + '</a>'
+    : '<span class="soon">Demo aberta em breve</span>';
+
+  document.getElementById('tg').addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('vr-tema', next); } catch (e) {}
+  });
+
+  const exp = [
+    ['set–dez 2026', 'Analista de Control Desk', 'Grupo Redebrasil', false, 'Controlava o real time das campanhas e dos canais de discagem, com indicadores e correção de ofensores, que caíram cerca de 30%.'],
+    ['out 2025 – jul 2026', 'Analista de Prevenção a Fraudes e Qualidade em Produtos Financeiros', 'Lojas Renner', false, 'Controlava os indicadores de fraude e risco, com padrões, desvios e relatórios para a tomada de decisão.'],
+    ['out 2021 – out 2025', 'Analista de Control Desk', 'Lojas Renner', false, 'Controlava 4 campanhas com mailings variados e a fila receptiva, com indicadores, regras e correção de ofensores.'],
+    ['ago 2018 – out 2021', 'Analista de Control Desk', 'Grupo Redebrasil'],
+    ['nov 2015 – set 2017', 'Analista de Control Desk', 'Explorer Call Center'],
+    ['fev 2012 – nov 2015', 'Operador de Telemarketing', 'Grupo RBS'],
+    ['abr 2011 – mar 2012', 'Assistente Financeiro', 'PAC Administração de Créditos']
+  ];
+  const edu = [
+    ['fev–dez 2024', 'Graduação em Marketing Digital', 'UniRitter'],
+    ['nov 2024', 'Operação de Real Time e Control Desk', 'Certificado OLOS Academy'],
+    ['jul 2024', 'Estratégias empresariais na era digital', 'UniRitter']
+  ];
+  const li = ([y, t, e, on, r]) => '<li' + (on ? ' class="on"' : '') + '><span class="y">' + y + '</span><span class="d"></span><div><b>' + t + '</b><span>' + e + '</span>' + (r ? '<em class="rs">' + r + '</em>' : '') + '</div></li>';
+  const atr = [
+    ['Monitoramento real time das operações e acompanhamento dos indicadores de desempenho.', 'Análise de performance operacional e identificação de desvios.', 'Distribuição e acompanhamento de canais de discagem conforme as necessidades da operação.', 'Elaboração e atualização de relatórios operacionais e gerenciais; suporte ao planejamento e à tomada de decisão.'],
+    ['Monitoramento e análise de indicadores operacionais e de risco (KPIs), com identificação de padrões e desvios.', 'Relatórios gerenciais para suporte à tomada de decisão; interface com risco, planejamento e operação.', 'Contribuição para melhoria contínua de processos e mitigação de perdas.'],
+    ['Control Desk das centrais de cobrança ativa e receptiva, com métricas alinhadas entre Central de Atendimento, Planejamento e a instituição financeira interna.', 'Criação da estrutura de trabalho e readaptação na mudança de plataforma de discagem.', 'Análise e divulgação de relatórios estatísticos para melhorar produtividade e performance operacional.', 'Suporte ao cliente interno em falhas sistêmicas que afetam a operação.'],
+    ['Acompanhamento dos resultados das centrais de cobrança ativa e receptiva, com base nas métricas alinhadas entre Central de Atendimento e Planejamento.', 'Análises e relatórios estatísticos para melhoria de produtividade e performance operacional.'],
+    ['Planejamento e segmentação de mailings, relatórios diários de desempenho e atendimento ao cliente interno.'],
+    ['Prospecção de clientes por meio de mailing para o Jornal de Santa Catarina.'],
+    ['Análise de contratos financeiros e elaboração de propostas de quitação.']
+  ];
+  const xli = ([y, t, e, on, r], i) => '<li data-i="' + i + '"><span class="y">' + y + '</span><span class="d"></span><div>' +
+    '<button type="button" class="xb" aria-expanded="false" aria-controls="at' + i + '"><b>' + t + '</b><span>' + e + '</span><i>Ver atribuições</i></button>' +
+    (r ? '<em class="rs">' + r + '</em>' : '') +
+    '<ul class="at" id="at' + i + '" hidden>' + (atr[i] || []).map(a => '<li>' + a + '</li>').join('') + '</ul></div></li>';
+  const expEl = document.getElementById('exp');
+  expEl.innerHTML = exp.map(xli).join('');
+  document.getElementById('edu').innerHTML = edu.map(li).join('');
+  const pick = item => {
+    const open = !item.classList.contains('on');
+    expEl.querySelectorAll(':scope > li').forEach(x => {
+      const on = open && x === item;
+      x.classList.toggle('on', on);
+      x.querySelector('.xb').setAttribute('aria-expanded', on ? 'true' : 'false');
+      x.querySelector('.xb i').textContent = on ? 'Fechar atribuições' : 'Ver atribuições';
+      x.querySelector('.at').hidden = !on;
+    });
+  };
+  expEl.addEventListener('click', ev => {
+    if (ev.target.closest('.at')) return;
+    const item = ev.target.closest('#exp > li');
+    if (item) pick(item);
+  });
+
+  const groups = [
+    { h: 'Dados e BI', it: [['Excel e Power Query', ''], ['SQL Server', ''], ['Power BI', ''], ['Python e Pandas', 'básico; automatizava relatórios e poupava cerca de 1 hora de trabalho por dia']] },
+    { h: 'Operação de Contact Center', it: [['OLOS', 'avançado'], ['NICE', 'avançado'], ['CXone', ''], ['Recupera e Blip', '']] },
+    { h: 'Domínio', it: [['Real Time e Control Desk', 'cobrança ativa e receptiva'], ['WFM', 'aderência, escala e dimensionamento'], ['Prevenção a fraudes', 'produtos financeiros e chargeback']] }
+  ];
+  document.getElementById('tools').innerHTML = groups.map(g =>
+    '<div class="tc"><h4>' + g.h + '</h4><ul class="lv">' +
+    g.it.map(([n, l]) => '<li><b>' + n + '</b>' + (l ? '<span>' + l + '</span>' : '') + '</li>').join('') +
+    '</ul></div>').join('');
+
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('v'); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+  document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('v'));
+
+  const top = document.getElementById('top');
+  const onScroll = () => top.classList.toggle('s', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+</script>
+</body>
+</html>

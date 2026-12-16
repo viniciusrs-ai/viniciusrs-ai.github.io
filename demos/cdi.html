@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Desk Inteligente · demo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('cdi-demo-tema')==='dark')document.documentElement.dataset.cdi='dark'}catch(e){}</script>
+<style>
+:root{color-scheme:light;--bg:#F6F7F9;--sf:#FFFFFF;--sf2:#EFF1F4;--ln:#E3E6EA;--ink:#14171A;--mut:#5C636B;--fnt:#868C93;--blue:#3E6FD8;--green:#1E8E57;--red:#D93636;--gray:#7A8088;--c-ontem:#9AA0A6;--c-meta:#6B7178;--c-plan:#CDD2D8}
+:root[data-cdi=dark]{color-scheme:dark;--bg:#111315;--sf:#1B1E21;--sf2:#22262A;--ln:#2C3136;--ink:#E8EAED;--mut:#9AA0A6;--fnt:#6B7178;--blue:#5B8DEF;--green:#3DBE7A;--red:#EF5350;--gray:#8A9097;--c-ontem:#C9CDD2;--c-meta:#9AA0A6;--c-plan:#3A4046}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-feature-settings:"tnum" 1,"cv11" 1}
+button{font:inherit;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:16px clamp(12px,2vw,24px) 20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:26px;height:26px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+.logo svg{width:16px;height:16px}
+h1{font-size:16px;font-weight:600;margin:0;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:13px}
+.sp{flex:1}
+.chips{display:flex;gap:4px;background:var(--sf);border:1px solid var(--ln);border-radius:9px;padding:3px}
+.chips button{background:none;border:0;border-radius:6px;padding:6px 12px;min-height:32px;cursor:pointer;color:var(--mut);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--sf2);color:var(--ink)}
+.chips button:focus-visible,.i:focus-visible,.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.tag{font-size:12px;color:var(--mut);border:1px solid var(--ln);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.tag b{color:var(--ink);font-weight:600}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px 16px;position:relative}
+.k-top{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--mut);font-size:12.5px;font-weight:500}
+.k-val{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:6px 0 2px;line-height:1.1}
+.k-val.bad{color:var(--red)}
+.k-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;font-size:12px;color:var(--fnt)}
+.up{color:var(--green)}.dn{color:var(--gray)}
+.i{width:22px;height:22px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--mut);font-size:11.5px;font-weight:600;cursor:pointer;display:grid;place-items:center;flex:none;position:relative}
+.i::after{content:"";position:absolute;inset:-11px}
+.i:hover{color:var(--ink);border-color:var(--fnt)}
+.h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.h h2{font-size:13.5px;font-weight:600;margin:0}
+.h .sp{flex:1}
+.h small{color:var(--fnt);font-size:12px}
+.meta-n{font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.meta-n span{font-size:15px;color:var(--mut);font-weight:500;letter-spacing:0}
+.bar{position:relative;height:10px;background:var(--sf2);border-radius:5px;margin:14px 0 6px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--blue)}
+.bar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
+.legend{display:flex;justify-content:space-between;font-size:11.5px;color:var(--fnt)}
+.rows{margin-top:12px;display:grid;gap:7px}
+.rows div{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);border-top:1px solid var(--ln);padding-top:7px}
+.rows b{color:var(--ink);font-weight:600}
+.span2{grid-column:span 2}
+.chart{width:100%;height:164px;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);margin-top:6px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.funnel{display:grid;gap:9px;margin-top:4px}
+.fs{display:grid;grid-template-columns:62px minmax(0,1fr) 58px;align-items:center;gap:8px;font-size:12.5px}
+.fs .t{color:var(--mut)}
+.fs .b{height:22px;background:var(--sf2);border-radius:4px;overflow:hidden}
+.fs .b i{display:block;height:100%;background:var(--blue);border-radius:4px;min-width:3px}
+.fs .v{text-align:right;font-weight:600}
+.rate{font-size:11.5px;color:var(--fnt);padding-left:70px;margin:-4px 0 -2px}
+.rate b{color:var(--mut);font-weight:500}
+.seg{display:flex;gap:2px;background:var(--sf2);border-radius:7px;padding:2px}
+.seg button{border:0;background:none;padding:4px 10px;border-radius:5px;font-size:12px;color:var(--mut);cursor:pointer;min-height:28px}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink)}
+.rank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+.rk{display:grid;grid-template-columns:16px minmax(0,1fr) minmax(24px,56px) 38px;align-items:center;gap:6px;font-size:12.5px;height:24px;border-bottom:1px solid var(--ln)}
+.rk .n{color:var(--fnt);text-align:right}
+.rk .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .c{color:var(--fnt);font-size:11.5px}
+.rk .b{height:6px;background:var(--sf2);border-radius:3px;position:relative}
+.rk .b i{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.rk .p{text-align:right;font-weight:600}
+.ok{color:var(--green)}.mid{color:var(--gray)}.low{color:var(--red)}
+.bg-ok{background:var(--green)}.bg-mid{background:var(--gray)}.bg-low{background:var(--red)}
+.heat{display:grid;grid-template-columns:34px repeat(12,minmax(0,1fr));gap:3px;font-size:11px}
+.heat div{height:26px;border-radius:4px;display:grid;place-items:center}
+.heat .lb{color:var(--fnt);background:none;justify-items:start}
+.heat .hh{color:var(--fnt);background:none;height:16px}
+.heat .cl{font-variant-numeric:tabular-nums}
+.heat .cl.mx{outline:1.5px solid var(--ink);outline-offset:-1.5px}
+.heat .cl.na{background:var(--sf2);color:var(--fnt)}
+.scale{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--fnt);margin-top:8px}
+.scale i{display:block;width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(91,141,239,.08),rgba(91,141,239,.95))}
+.stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut)}
+.stats b{color:var(--ink);font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;color:var(--fnt);font-size:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+footer b{color:var(--mut);font-weight:500}
+details{margin-top:18px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:13.5px}
+details p,details li{color:var(--mut);font-size:13.5px;max-width:78ch}
+details table{border-collapse:collapse;font-size:13px;margin:6px 0 14px;width:100%;max-width:820px}
+details td,details th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+details th{color:var(--fnt);font-weight:500}
+#pop{position:absolute;z-index:10;width:min(300px,calc(100vw - 24px));background:var(--sf2);border:1px solid var(--fnt);border-radius:10px;padding:12px 14px;font-size:13px;display:none}
+#pop h3{font-size:13px;margin:0 0 6px}
+#pop code{display:block;background:var(--bg);border-radius:6px;padding:7px 9px;font:12.5px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);margin:6px 0;overflow-wrap:anywhere}
+#pop p{margin:6px 0 0;color:var(--mut)}
+#tip{position:fixed;z-index:11;pointer-events:none;background:var(--sf2);border:1px solid var(--fnt);border-radius:8px;padding:8px 10px;font-size:12px;display:none;line-height:1.5}
+#tip b{font-weight:600}
+.tabs{display:flex;gap:4px;margin:-4px 0 14px;border-bottom:1px solid var(--ln)}
+.tabs a{color:var(--mut);text-decoration:none;padding:10px 14px;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.tabs a:focus-visible,.ren:focus-visible,#renf button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.ren{background:var(--sf);border:1px solid var(--ln);border-radius:9px;min-height:38px;padding:0 12px;cursor:pointer;color:var(--mut);display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.ren:hover{color:var(--ink)}
+#renp{position:absolute;z-index:12;width:min(320px,calc(100vw - 24px));background:var(--sf2);border:1px solid var(--fnt);border-radius:10px;padding:14px;display:none}
+#renp h3{font-size:13.5px;margin:0 0 4px}
+#renp p{margin:0 0 10px;color:var(--mut);font-size:12.5px}
+#renf label{display:block;font-size:12px;color:var(--fnt);margin:8px 0 4px}
+#renf input{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:7px;padding:8px 10px}
+#renf input:focus{outline:2px solid var(--blue);border-color:transparent}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#renf button{min-height:36px;border-radius:7px;padding:0 12px;cursor:pointer;border:1px solid var(--ln);background:none;color:var(--mut);font-weight:500}
+#renf button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.full{grid-column:1/-1}
+.cem{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.stk{display:flex;height:30px;border-radius:6px;overflow:hidden;gap:2px;margin:4px 0 8px}
+.stk i{display:block;height:100%}
+.stk-l{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut)}
+.stk-l span{display:inline-flex;align-items:center;gap:6px}
+.stk-l b{color:var(--ink);font-weight:600}
+.diag{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px;color:var(--mut)}
+.diag li{border-left:2px solid var(--ln);padding-left:10px}
+.diag li.hot{border-color:var(--red)}
+.diag b{color:var(--ink);font-weight:600}
+.diag .sg{color:var(--fnt);font-size:12.5px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.grp span{font-size:12px;color:var(--mut);background:var(--sf2);border-radius:6px;padding:4px 8px}
+.grp b{color:var(--ink);font-weight:600}
+.cz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 34px 70px;align-items:center;gap:10px;font-size:12.5px;padding:6px 0;border-top:1px solid var(--ln)}
+.cz .g{color:var(--fnt);font-size:11.5px}
+.cz .b{height:8px;background:var(--sf2);border-radius:4px;position:relative}
+.cz .b i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--gray)}
+.cz .b i.hot{background:var(--red)}
+.cz .v{text-align:right;font-weight:600}
+.cz .d{text-align:right;font-size:11.5px}
+.hb{display:grid;gap:10px}
+.hb div{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:4px 10px;font-size:12.5px;align-items:center}
+.hb .t{color:var(--mut)}.hb .t small{color:var(--fnt)}
+.hb .v{text-align:right;font-weight:600}
+.hb .b{grid-column:1/-1;height:8px;background:var(--sf2);border-radius:4px;position:relative}
+.hb .b i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--blue)}
+.hb .b i.hot{background:var(--red)}
+.hb .b em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.note{font-size:11.5px;color:var(--fnt);margin-top:8px}
+[hidden]{display:none!important}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs a{flex:none}
+.k8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.k10{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tw{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.t th{color:var(--fnt);font-weight:500;text-align:right;padding:6px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+table.t td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t tr.tot td{font-weight:600;border-top:1px solid var(--fnt)}
+table.t tr.sel td{background:var(--sf2)}
+table.t tr.fut td{color:var(--fnt)}
+.st{display:flex;align-items:center;gap:8px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.area p{margin:6px 0 0;color:var(--mut);font-size:13px}
+.area p b{color:var(--ink);font-weight:600}
+.tl{position:relative;height:74px;margin:4px 8px 0}
+.tl .ax{position:absolute;left:0;right:0;top:30px;height:4px;background:var(--sf2);border-radius:2px}
+.tl .done{position:absolute;left:0;top:30px;height:4px;background:var(--fnt);border-radius:2px}
+.tl .hr{position:absolute;top:44px;font-size:11px;color:var(--fnt);transform:translateX(-50%)}
+.tl .mk{position:absolute;top:18px;width:26px;height:26px;margin-left:-13px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#111315;border:2px solid var(--sf)}
+.tl .now{position:absolute;top:8px;bottom:22px;width:2px;background:var(--ink)}
+.log{display:grid;gap:0}
+.oc{display:grid;grid-template-columns:30px 54px minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--ln);font-size:13px;align-items:start}
+.oc .num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#111315}
+.oc .hh{color:var(--mut);font-weight:600}
+.oc .tx b{font-weight:600}
+.oc .tx p{margin:3px 0 0;color:var(--mut)}
+.oc .tx p span{color:var(--fnt)}
+.pill{font-size:11.5px;border:1px solid var(--ln);border-radius:999px;padding:2px 8px;white-space:nowrap;color:var(--mut)}
+.pill.open{border-color:var(--red);color:var(--red)}
+.oc .rm{background:none;border:0;color:var(--fnt);cursor:pointer;font-size:12px;text-decoration:underline;min-height:32px;padding:0}
+form.add{display:grid;grid-template-columns:110px 150px minmax(0,1fr) minmax(0,1fr) 150px auto;gap:8px;align-items:end;margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}
+form.add label{display:grid;gap:4px;font-size:12px;color:var(--fnt)}
+form.add input,form.add select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:7px;padding:8px 10px;min-height:40px;width:100%}
+form.add button,.copy{min-height:40px;border-radius:7px;padding:0 14px;cursor:pointer;background:var(--ink);color:var(--bg);border:0;font-weight:600}
+form.add input:focus,form.add select:focus{outline:2px solid var(--blue);border-color:transparent}
+pre.turno{white-space:pre-wrap;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:12px 14px;font:13px/1.6 Inter,system-ui,sans-serif;color:var(--ink);margin:0 0 10px}
+.sugs{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sg-c{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px 16px}
+.sg-c h3{font-size:14.5px;margin:8px 0 8px;line-height:1.35}
+.sg-c dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 10px;font-size:13px}
+.sg-c dt{color:var(--fnt)}.sg-c dd{margin:0;color:var(--mut)}
+.sg-c dd b{color:var(--ink);font-weight:600}
+.atag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.ctx{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin-bottom:12px}
+.ctx b{color:var(--ink);font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px;align-items:end;height:110px;margin-top:6px}
+.strip i{display:block;background:var(--blue);border-radius:2px 2px 0 0;opacity:.55}
+.strip i.we{background:var(--sf2);opacity:1}
+.strip i.td{opacity:1;outline:1.5px solid var(--ink)}
+.strip i.pk{opacity:1}
+.sx{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px;font-size:10px;color:var(--fnt);text-align:center;margin-top:3px}
+.phase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;font-size:12.5px}
+.phase div{background:var(--sf2);border-radius:7px;padding:8px 10px;color:var(--mut)}
+.phase b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.wk{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));gap:8px 14px;font-size:12.5px;align-items:center}
+.wk .hd{color:var(--fnt)}
+.wk .cl{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:6px;align-items:center}
+.wk .cl span:first-child{height:8px;background:var(--sf2);border-radius:4px;position:relative}
+.wk .cl span:first-child i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--blue)}
+.wk .cl span:first-child i.best{background:var(--green)}
+.wk .cl span:last-child{text-align:right;font-weight:600}
+@media(max-width:1180px){form.add{grid-template-columns:repeat(2,minmax(0,1fr))}.phase{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.sugs{grid-template-columns:minmax(0,1fr)}.oc{grid-template-columns:30px 48px minmax(0,1fr)}.oc .pill,.oc .rm{grid-column:3}.strip{height:80px}.sx span:nth-child(even){visibility:hidden}.sg-c dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rank{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.cem{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cz{grid-template-columns:minmax(0,1fr) 34px 64px}.cz .b{display:none}.grid{grid-template-columns:minmax(0,1fr)}.span2{grid-column:auto}.rank{grid-template-columns:minmax(0,1fr)}.k-val{font-size:24px}.heat{font-size:9.5px;gap:2px}.heat div{height:22px}.heat .cl span{display:none}}
+
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sf);border-right:1px solid var(--ln);padding:18px 12px 14px;display:flex;flex-direction:column;gap:6px}
+.side .brand{padding:0 6px 6px}
+.side .brand h1{font-size:14.5px}
+.side .brand .sub{font-size:11.5px;line-height:1.35}
+.snav{display:flex;flex-direction:column;gap:2px}
+.snav .grp{font-size:11.5px;color:var(--fnt);margin:14px 10px 4px;font-weight:500}
+.snav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--mut);text-decoration:none;font-weight:500;min-height:38px}
+.snav a:hover{background:var(--sf2);color:var(--ink)}
+.snav a[aria-current=page]{background:var(--sf2);color:var(--ink)}
+.snav a:focus-visible,.themeb:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.snav svg{width:17px;height:17px;flex:none}
+.sfoot{margin-top:auto;display:grid;gap:10px;padding:12px 6px 0;border-top:1px solid var(--ln);font-size:11.5px;color:var(--fnt)}
+.themeb{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:0 12px;min-height:38px;cursor:pointer;color:var(--ink);font-weight:500;font-size:13px}
+.themeb svg{width:16px;height:16px}
+.instb[hidden]{display:none}.instb{margin-bottom:8px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:6px 0 18px}
+.top h2.gt{font-size:28px;font-weight:500;letter-spacing:-.025em;margin:0;line-height:1.15}
+.top .sub{margin-top:4px}
+.wrap{max-width:1480px;padding:20px clamp(12px,2.4vw,32px) 20px}
+.mud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
+.mud li{list-style:none;display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:13px;color:var(--mut)}
+.mud li b{color:var(--ink);font-weight:600}
+.mud ul{display:contents}
+.mud .ic{font-weight:700}
+.imp-lay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cols{display:flex;flex-wrap:wrap;gap:6px}
+.cols code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--sf2);border:1px solid var(--ln);border-radius:6px;padding:3px 7px;color:var(--ink)}
+table.t.ft td,table.t.ft th{text-align:left}
+table.t.ft td.num,table.t.ft th.num{text-align:right}
+table.t.ft td.ds{white-space:normal;min-width:220px;color:var(--mut)}
+table.t.ft td code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.fbtn{background:none;border:0;padding:0;font:inherit;color:var(--blue);cursor:pointer;text-align:left;font-weight:500}
+.fbtn[aria-pressed=true]{color:var(--ink);font-weight:600}
+.fbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+tr.fsel td{background:var(--sf2)}
+.calc-pill{font-size:11px;border-radius:999px;padding:1px 7px;border:1px solid var(--ln);color:var(--mut);margin-left:6px}
+.dfun div{grid-template-columns:minmax(0,1fr) auto}.dfun .v small{color:var(--fnt);font-weight:400;margin-left:6px}
+table.t td.tleft,table.t th.tleft{text-align:left}table.t td small{color:var(--fnt)}table.t td.wrap2{white-space:normal;line-height:1.3}#dtab th:nth-child(4),#dtab th:nth-child(5){white-space:normal}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.rchips button{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:4px 11px;min-height:30px;font-size:12px;color:var(--mut);cursor:pointer}
+.rchips button[aria-pressed=true]{border-color:var(--red);color:var(--ink);background:var(--sf2)}
+.rchips button[aria-pressed=true]::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+.rchips button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.fo-res{margin:0 0 10px;font-size:13px;color:var(--mut);line-height:1.5}.fo-res b{color:var(--ink)}
+.pbar{display:inline-block;width:70px;height:7px;background:var(--sf2);border-radius:4px;vertical-align:middle;margin-left:8px;position:relative;overflow:hidden}.pbar i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:4px}
+table.t td.fone{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.ok-pill{font-size:11.5px;border-radius:999px;padding:2px 8px;border:1px solid var(--green);color:var(--green)}
+@media(max-width:1180px){.mud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.app{display:block}.side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--ln)}
+.side .brand{padding:0;flex:1}.side .brand .sub{display:none}.sfoot{margin:0;padding:0;border:0;display:flex}.sfoot .fic{display:none}.themeb span{display:none}
+.snav{order:3;flex-direction:row;overflow-x:auto;scrollbar-width:none;width:100%;gap:4px}.snav .grp{display:none}.snav a{flex:none;padding:6px 10px;min-height:36px}.snav svg{display:none}
+.top h2.gt{font-size:22px}.imp-lay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.mud{grid-template-columns:minmax(0,1fr)}}
+.shb{margin-left:6px}
+#shp{position:fixed;inset:0;z-index:30;background:rgba(10,12,14,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+#shp.on{display:flex}
+#shp .box{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:12px;width:min(640px,100%);padding:18px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#shp .hd{display:flex;align-items:flex-start;gap:10px}
+#shp h3{font-size:16px;margin:0 0 2px}
+#shp .hd p{margin:0;color:var(--mut);font-size:12.5px}
+#shp .x{margin-left:auto;min-width:36px;min-height:36px;border-radius:8px;border:1px solid var(--ln);background:var(--sf2);color:var(--mut);cursor:pointer;font-size:18px;line-height:1}
+#shp .acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+#shp .acts button{min-height:40px;border-radius:7px;padding:0 14px;cursor:pointer;font-weight:600;font-size:13.5px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink)}
+#shp .acts button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#shp .acts button:focus-visible,#shp .x:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#shmsg{min-height:18px;font-size:12.5px;color:var(--mut);margin:0 0 8px}
+#shimg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--ln);background:#fff}
+#shp h4{font-size:13px;margin:14px 0 6px}
+#shtx{white-space:pre-wrap;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;font:12.5px/1.55 Inter,system-ui,sans-serif;color:var(--ink);margin:0}
+#shp .nt{color:var(--fnt);font-size:12px;margin:8px 0 0}
+@media(max-width:700px){.shb .lbl{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 4 itens: selo de sincronização, comparar, mini gráfico, funil */
+.sync{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--mut);border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:3px 10px 3px 8px;white-space:nowrap;cursor:help}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--green);position:relative;flex:none}
+.sync i::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--green);opacity:0;animation:syncp 2.4s ease-out infinite}
+.sync.ing i{background:var(--blue)}.sync.ing i::after{border-color:var(--blue)}
+.sync b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+@keyframes syncp{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sync i::after{animation:none}}
+.cmpb .sw{width:26px;height:15px;border-radius:999px;background:var(--sf2);border:1px solid var(--ln);position:relative;flex:none;transition:background .15s}
+.cmpb .sw::after{content:"";position:absolute;top:1px;left:1px;width:11px;height:11px;border-radius:50%;background:var(--fnt);transition:transform .15s}
+.cmpb[aria-pressed=true]{color:var(--ink)}
+.cmpb[aria-pressed=true] .sw{background:var(--blue);border-color:var(--blue)}
+.cmpb[aria-pressed=true] .sw::after{transform:translateX(11px);background:#fff}
+.cmpb .lbl small{color:var(--fnt);font-weight:400;margin-left:3px}
+:root.nocmp .k-foot .up,:root.nocmp .k-foot .dn{display:none}
+.kpis .card{container-type:inline-size}
+.k-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-width:0}
+.k-row .k-val{flex:none}
+.spk{flex:1 1 auto;min-width:40px;max-width:96px;height:28px;margin:0 0 5px;overflow:visible}
+@container (max-width:230px){.k-row{flex-direction:column;align-items:stretch;gap:0}.k-row .spk{max-width:none;width:100%;height:22px;margin:2px 0 6px}}
+.spk .ar{fill:var(--blue);opacity:.12}
+.spk .ln{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.spk .pt{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round}
+.funnel2 .fs{grid-template-columns:62px minmax(0,1fr) 92px}
+.funnel2 .fs .b{background:none;display:flex;justify-content:center}
+.funnel2 .fs .b i{border-radius:4px;background:var(--blue)}
+.funnel2 .fs .v small{display:block;font-weight:400;color:var(--fnt);font-size:11px}
+.cvr{display:flex;justify-content:center;margin:-3px 0 -1px}
+.cvr span{font-size:11.5px;color:var(--mut);background:var(--sf2);border:1px solid var(--ln);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.cvr b{color:var(--ink);font-weight:600}
+@media(max-width:720px){.funnel2 .fs{grid-template-columns:56px minmax(0,1fr) 78px}}
+.dfun .v .cvp{display:inline-block;margin-left:8px;font-size:11px;font-weight:600;color:var(--ink);background:var(--sf2);border:1px solid var(--ln);border-radius:999px;padding:0 7px;vertical-align:1px}
+.dfun .v .cvp em{font-style:normal;font-weight:400;color:var(--fnt)}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 12 L6 7 L9 9.5 L14 3" fill="none" style="stroke:var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><h1>Control Desk Inteligente</h1><div class="sub">Real time de cobrança · ativo e receptivo</div></div>
+  </div>
+  <nav class="snav" aria-label="Telas">
+    <div class="grp">Operação</div><a href="#resumo" data-v="resumo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8.5 10 3l7 5.5V17H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Resumo do dia</a><a href="#ativo" data-v="ativo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L13 10.5l4 1.5v3a2 2 0 0 1-2 2A12 12 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Ativo</a><a href="#receptivo" data-v="receptivo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 12V10a6.5 6.5 0 0 1 13 0v2M3.5 12h2.5v4h-2.5zM14 12h2.5v4H14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Receptivo e WFM</a><a href="#telefonia" data-v="telefonia"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16v-3M8 16V10M12 16V7M16 16V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Telefonia</a>
+    <div class="grp">Gestão</div><a href="#diario" data-v="diario"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h9a1 1 0 0 1 1 1v13H6a1 1 0 0 1-1-1zM5 15a1 1 0 0 1 1-1h9M8 7h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Diário de bordo</a><a href="#estrategia" data-v="estrategia"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9zM8 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>Estratégia</a>
+    <div class="grp">Dados</div><a href="#importacao" data-v="importacao"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4M4 13v3h12v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>Importação</a><a href="#fontes" data-v="fontes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4h13v12h-13zM3.5 8h13M3.5 12h13M8 8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Fontes de dados</a>
+  </nav>
+  <div class="sfoot">
+    <button class="themeb instb" id="instb" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 14v2.5h12V14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span id="instl">Instalar app</span></button>
+    <button class="themeb" id="themeb" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="themel">Tema escuro</span></button>
+    <div class="fic"><b style="color:var(--mut);font-weight:600">Dados fictícios</b> · demonstração<br>Portfólio de Vinícius Ribeiro da Silva</div>
+  </div>
+</aside>
+<div class="wrap">
+<div class="top">
+  <div><h2 class="gt" id="gt">Boa tarde</h2><div class="sub" id="gsub">Segunda-feira de exemplo · dados até 15h, do arquivo do discador das 15h00</div><span class="sync" id="sync" title="Na demo a sincronização é simulada a cada 30 s: os dados são fictícios e ficam parados nas 15h."><i aria-hidden="true"></i><span id="synct">Sincronizado há <b>0 s</b></span></span></div>
+  <div class="sp"></div>
+  <div class="chips" role="group" aria-label="Filtrar campanha" id="chips"></div>
+  <button class="ren" id="renb" aria-expanded="false" aria-controls="renp"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5l2.5 2.5L6 12.5H3.5V10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Renomear campanhas</button>
+<button class="ren cmpb" id="cmpb" aria-pressed="true" aria-label="Comparar com período anterior (ontem até 15h)" title="Liga ou desliga a variação contra ontem no mesmo horário em todos os indicadores"><span class="sw" aria-hidden="true"></span><span class="lbl">Comparar<small>com ontem</small></span></button>
+<button class="ren shb" id="shb" aria-label="Resumo para enviar" aria-haspopup="dialog" aria-controls="shp"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2.5M5 5.5l3-3 3 3M3 9v4.5h10V9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lbl">Resumo para enviar</span></button>
+</div>
+
+<main id="v-resumo">
+<section class="kpis" id="kpis" aria-label="Indicadores principais"></section>
+<section class="card" style="margin-bottom:12px" aria-labelledby="t-mud"><div class="h"><h2 id="t-mud">O que mudou desde ontem</h2><div class="sp"></div><small>mesmo horário, até 15h</small></div><ul class="mud" id="mud"></ul></section>
+
+<div class="grid">
+  <section class="card" aria-labelledby="t-meta">
+    <div class="h"><h2 id="t-meta">Meta do dia · acordos</h2><div class="sp"></div><button class="i" data-k="meta" aria-label="Como a meta é calculada">i</button></div>
+    <div id="meta"></div>
+  </section>
+  <section class="card span2" aria-labelledby="t-hr">
+    <div class="h"><h2 id="t-hr">Receptivo · realizado x previsto por hora</h2><div class="sp"></div><small>fila única</small><button class="i" data-k="prev" aria-label="Como ler este gráfico">i</button></div>
+    <div class="stats" id="rstats"></div>
+    <svg class="chart" id="chart" role="img" aria-label="Chamadas previstas e recebidas por hora"></svg>
+    <div class="lg"><span><i class="sw" style="background:var(--blue)"></i>Realizado</span><span><svg width="16" height="8"><line x1="0" y1="4" x2="16" y2="4" style="stroke:var(--ink)" stroke-width="2"/></svg>Previsto</span><span><i class="sw" style="background:var(--sf2)"></i>Ainda por vir</span><span><svg width="18" height="8"><line x1="0" y1="4" x2="18" y2="4" style="stroke:var(--c-ontem)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Ontem</span><span><i class="sw" style="background:var(--red)"></i>Hora com nível de serviço abaixo de 80%</span></div>
+  </section>
+  <section class="card" aria-labelledby="t-fun">
+    <div class="h"><h2 id="t-fun">Ativo · funil até agora</h2><div class="sp"></div><button class="i" data-k="funil" aria-label="Como ler o funil">i</button></div>
+    <div class="funnel funnel2" id="funnel"></div>
+  </section>
+  <section class="card span2" aria-labelledby="t-rk">
+    <div class="h"><h2 id="t-rk">Ranking pela meta até agora</h2><div class="sp"></div>
+      <div class="seg" role="group" aria-label="Ver ranking por" id="rkseg"><button aria-pressed="true" data-v="op">Operadores</button><button aria-pressed="false" data-v="camp">Campanhas</button></div>
+      <button class="i" data-k="rank" aria-label="Como o ranking é colorido">i</button></div>
+    <div class="rank" id="rank"></div>
+    <div class="lg"><span><i class="sw bg-ok"></i>Bateu (100% ou mais)</span><span><i class="sw bg-mid"></i>Perto (90 a 99%)</span><span><i class="sw bg-low"></i>Abaixo de 90%</span></div>
+  </section>
+  <section class="card span2" aria-labelledby="t-ht">
+    <div class="h"><h2 id="t-ht">Receptivo · picos por dia e hora</h2><div class="sp"></div><small>média das últimas 4 semanas</small><button class="i" data-k="heat" aria-label="Como ler o mapa de calor">i</button></div>
+    <div class="heat" id="heat"></div>
+    <div class="scale">menos chamadas <i></i> mais chamadas · contorno = maior pico da semana</div>
+  </section>
+</div>
+
+</main>
+
+<main id="v-telefonia" hidden>
+<section class="kpis k4" id="tkpis" aria-label="Indicadores de telefonia"></section>
+<div class="grid">
+  <section class="card full" aria-labelledby="t-cem">
+    <div class="h"><h2 id="t-cem">O que está segurando o hit rate</h2><div class="sp"></div><small id="cem-sub"></small><button class="i" data-k="cem" aria-label="Como ler este quadro">i</button></div>
+    <div class="cem"><div><div class="stk" id="stk" role="img"></div><div class="stk-l" id="stkl"></div></div><ul class="diag" id="diag"></ul></div>
+  </section>
+  <section class="card span2" aria-labelledby="t-cz">
+    <div class="h"><h2 id="t-cz">Alôs que não chegaram à pessoa certa, por motivo</h2><div class="sp"></div><button class="i" data-k="causas" aria-label="De onde vêm os motivos">i</button></div>
+    <div class="grp" id="grp"></div>
+    <div id="causas"></div>
+  </section>
+  <section class="card span2" aria-labelledby="t-hh">
+    <div class="h"><h2 id="t-hh">Hit rate por hora</h2><div class="sp"></div><button class="i" data-k="hhora" aria-label="Como ler este gráfico">i</button></div>
+    <svg class="chart" id="hchart" role="img" aria-label="Hit rate por hora, hoje e ontem"></svg>
+    <div class="lg"><span><i class="sw" style="background:var(--blue)"></i>Hoje</span><span><svg width="18" height="8"><line x1="0" y1="4" x2="18" y2="4" style="stroke:var(--c-ontem)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Ontem</span><span><i class="sw" style="background:var(--red)"></i>Pior hora de hoje</span></div>
+  </section>
+  <section class="card" aria-labelledby="t-or">
+    <div class="h"><h2 id="t-or">Hit rate por origem do telefone</h2><div class="sp"></div><button class="i" data-k="origem" aria-label="O que é a origem do telefone">i</button></div>
+    <div class="hb" id="origem"></div><div class="note">Traço vertical: hit rate geral.</div>
+  </section>
+  <section class="card" aria-labelledby="t-tp">
+    <div class="h"><h2 id="t-tp">Hit rate por tipo de linha</h2><div class="sp"></div><button class="i" data-k="tipo" aria-label="Celular e fixo">i</button></div>
+    <div class="hb" id="tipo"></div><div class="note">Traço vertical: hit rate geral.</div>
+  </section>
+  <section class="card span2" aria-labelledby="t-rt">
+    <div class="h"><h2 id="t-rt">Falha de linha por rota de saída</h2><div class="sp"></div><small>mudo + caiu ao atender, % dos alôs</small><button class="i" data-k="rota" aria-label="O que é falha de linha">i</button></div>
+    <div class="hb" id="rotas"></div><div class="note">Traço vertical: média das rotas. Vermelho: rota com 1,5 vez a média ou mais.</div>
+  </section>
+  <section class="card full" aria-labelledby="t-fo">
+    <div class="h"><h2 id="t-fo">Telefones com mais tabulações ruins</h2><div class="sp"></div><small id="fo-sub"></small><button class="i" data-k="fones" aria-label="O que conta como tabulação ruim">i</button></div>
+    <div class="rchips" id="rchips" role="group" aria-label="Tabulações que contam como ruins"></div>
+    <p class="fo-res" id="fo-res"></p>
+    <div class="tw"><table class="t" id="fotab"></table></div>
+    <div class="note">Telefones fictícios: o DDD 00 não existe. Toque nas tabulações acima para escolher o que conta como ruim; a escolha fica só neste navegador.</div>
+  </section>
+</div>
+</main>
+
+<main id="v-ativo" hidden>
+<section class="kpis" id="akpis" aria-label="Indicadores do ativo"></section>
+<div class="grid">
+  <section class="card span2" aria-labelledby="t-bu">
+    <div class="h"><h2 id="t-bu">Acordos acumulados x meta</h2><div class="sp"></div><button class="i" data-k="burn" aria-label="Como ler este gráfico">i</button></div>
+    <svg class="chart" id="bchart" role="img" aria-label="Acordos acumulados por hora, meta e projeção"></svg>
+    <div class="lg"><span><i class="sw" style="background:var(--blue)"></i>Hoje</span><span><svg width="18" height="8"><line x1="0" y1="4" x2="18" y2="4" style="stroke:var(--blue)" stroke-width="2" stroke-dasharray="1 3"/></svg>Projeção</span><span><svg width="18" height="8"><line x1="0" y1="4" x2="18" y2="4" style="stroke:var(--c-meta)" stroke-width="1.5" stroke-dasharray="6 3"/></svg>Meta acumulada</span><span><svg width="18" height="8"><line x1="0" y1="4" x2="18" y2="4" style="stroke:var(--c-ontem)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Ontem</span></div>
+  </section>
+  <section class="card span2" aria-labelledby="t-ca">
+    <div class="h"><h2 id="t-ca">Campanhas até agora</h2><div class="sp"></div><small>% da meta esperada às 15h</small></div>
+    <div class="tw"><table class="t" id="ctab"></table></div>
+  </section>
+  <section class="card full" aria-labelledby="t-ah">
+    <div class="h"><h2 id="t-ah">Hora a hora do ativo</h2><div class="sp"></div><small id="ah-sub"></small><button class="i" data-k="ahora" aria-label="Colunas da tabela">i</button></div>
+    <div class="tw"><table class="t" id="atab"></table></div>
+  </section>
+  <section class="card span2" aria-labelledby="t-df">
+    <div class="h"><h2 id="t-df">Do discado ao acordo</h2><div class="sp"></div><small id="df-sub"></small><button class="i" data-k="dfun" aria-label="De onde vem cada etapa">i</button></div>
+    <div class="hb dfun" id="dfun"></div>
+    <div class="note">À direita de cada número: quanto ele é da etapa de cima.</div>
+  </section>
+  <section class="card span2" aria-labelledby="t-dt">
+    <div class="h"><h2 id="t-dt">Tabulações do arquivo do discador</h2><div class="sp"></div><small>até 15h</small><button class="i" data-k="dtab" aria-label="Como as tabulações são agrupadas">i</button></div>
+    <div class="tw"><table class="t" id="dtab"></table></div>
+  </section>
+  <section class="card full" aria-labelledby="t-dr">
+    <div class="h"><h2 id="t-dr">Arquivo do discador por rota</h2><div class="sp"></div><small>colunas do arquivo do discador, somadas até 15h</small><button class="i" data-k="drota" aria-label="Colunas da tabela">i</button></div>
+    <div class="tw"><table class="t" id="drt"></table></div>
+  </section>
+</div>
+</main>
+
+<main id="v-receptivo" hidden>
+<section class="kpis k10" id="rkpis" aria-label="Indicadores do receptivo e WFM"></section>
+<div class="grid">
+  <section class="card full" aria-labelledby="t-dm">
+    <div class="h"><h2 id="t-dm">Dimensionamento por hora: pessoas na posição x necessárias</h2><div class="sp"></div><small>depois das 15h: escala planejada menos 20% de shrinkage</small><button class="i" data-k="dim" aria-label="Como a necessidade é calculada">i</button></div>
+    <svg class="chart" id="dchart" role="img" aria-label="Pessoas na posição e necessárias por hora" style="height:190px"></svg>
+    <div class="lg"><span><i class="sw" style="background:var(--blue)"></i>Disponíveis: logados sem pausa (até 15h)</span><span><i class="sw" style="background:var(--c-plan)"></i>Escala × 80% (depois das 15h)</span><span><i class="sw" style="background:var(--red)"></i>Faltou gente</span><span><svg width="18" height="8"><line x1="0" y1="4" x2="18" y2="4" style="stroke:var(--ink)" stroke-width="2"/></svg>Necessários na posição (80/20)</span></div>
+  </section>
+  <section class="card full" aria-labelledby="t-rh">
+    <div class="h"><h2 id="t-rh">Hora a hora do receptivo e da escala</h2><div class="sp"></div><small>fila única</small><button class="i" data-k="rhora" aria-label="Colunas da tabela">i</button></div>
+    <div class="tw"><table class="t" id="rtab"></table></div>
+  </section>
+</div>
+</main>
+
+<main id="v-diario" hidden>
+<section class="kpis k4" id="areas" aria-label="Situação por área"></section>
+<div class="grid">
+  <section class="card full" aria-labelledby="t-tl">
+    <div class="h"><h2 id="t-tl">Linha do tempo do turno</h2><div class="sp"></div><small>os números ligam a linha às ocorrências abaixo</small></div>
+    <div class="tl" id="tline"></div>
+  </section>
+  <section class="card full" aria-labelledby="t-oc">
+    <div class="h"><h2 id="t-oc">Ocorrências e ações</h2><div class="sp"></div><button class="i" data-k="diario" aria-label="O que registrar">i</button></div>
+    <div class="log" id="oclog"></div>
+    <form class="add" id="ocform" autocomplete="off">
+      <label>Hora<input type="time" id="of-h" min="08:00" max="20:00" required></label>
+      <label>Área<select id="of-a"></select></label>
+      <label>Ocorrência<input id="of-t" maxlength="140" required placeholder="O que aconteceu"></label>
+      <label>Ação tomada<input id="of-c" maxlength="140" placeholder="O que foi feito"></label>
+      <label>Situação<select id="of-s"><option>Em acompanhamento</option><option>Resolvida</option></select></label>
+      <button type="submit">Registrar</button>
+    </form>
+    <div class="note">O que você registrar aqui fica salvo só neste navegador.</div>
+  </section>
+  <section class="card full" aria-labelledby="t-pt">
+    <div class="h"><h2 id="t-pt">Passagem de turno</h2><div class="sp"></div><small>texto pronto para o grupo da supervisão</small></div>
+    <pre class="turno" id="turno"></pre>
+    <button class="copy" id="copyt">Copiar texto</button> <span class="note" id="copied" aria-live="polite"></span>
+  </section>
+</div>
+</main>
+
+<main id="v-estrategia" hidden>
+<div class="h" style="margin-bottom:12px"><div class="seg" role="group" aria-label="Período" id="eseg"><button aria-pressed="true" data-v="dia">Hoje</button><button aria-pressed="false" data-v="semana">Semana</button><button aria-pressed="false" data-v="mes">Mês</button></div><div class="sp"></div><small>Sugestões geradas por regras simples sobre os dados desta demo. Ganhos são estimativas.</small></div>
+<div id="estr"></div>
+</main>
+
+<main id="v-fontes" hidden>
+<section class="kpis k4" id="fkpis" aria-label="Resumo das fontes"></section>
+<div class="grid">
+  <section class="card full" aria-labelledby="t-fl">
+    <div class="h"><h2 id="t-fl">Fontes usadas pela demo</h2><div class="sp"></div><small>mesmas tabelas da planilha cdi-demo-base-ficticia.xlsx</small><button class="i" data-k="fon" aria-label="Como ler as fontes">i</button></div>
+    <div class="tw"><table class="t ft" id="ftl"></table></div>
+    <p class="note">Escolha uma fonte pelo nome para ver o layout das colunas. Os números valem para todas as campanhas, sem o filtro do topo.</p>
+  </section>
+  <section class="card full" aria-labelledby="t-fc" aria-live="polite">
+    <div class="h"><h2 id="t-fc">Layout</h2><div class="sp"></div><small id="fcs"></small></div>
+    <div class="tw"><table class="t ft" id="fct"></table></div>
+    <p class="note" id="fcn"></p>
+  </section>
+</div>
+</main>
+
+<main id="v-importacao" hidden>
+<section class="kpis k4" id="ikpis" aria-label="Situação da importação"></section>
+<div class="grid">
+  <section class="card full" aria-labelledby="t-ih">
+    <div class="h"><h2 id="t-ih">Arquivos carregados hoje</h2><div class="sp"></div><small>um arquivo por hora, exportado do discador</small><button class="i" data-k="imp" aria-label="Como a importação funciona">i</button></div>
+    <div class="tw"><table class="t" id="itab"></table></div>
+  </section>
+</div>
+<div class="imp-lay" style="margin-top:12px">
+  <section class="card" aria-labelledby="t-il">
+    <div class="h"><h2 id="t-il">Colunas esperadas no arquivo</h2></div>
+    <p class="note" style="margin:0 0 8px">Ativo, uma linha por operador e hora</p>
+    <div class="cols"><code>data</code><code>hora</code><code>operador</code><code>campanha</code><code>tabulacao</code><code>discagens</code><code>alo</code><code>cpc</code><code>acordo</code></div>
+    <p class="note" style="margin:12px 0 8px">Discador (layout OLOS), uma linha por hora, campanha, rota, tabulação e telefone</p>
+    <div class="cols" id="icols"></div>
+    <p class="note" style="margin:12px 0 8px">Receptivo, uma linha por fila e hora</p>
+    <div class="cols"><code>fila</code><code>recebidas</code><code>atendidas</code><code>atendidas_20s</code><code>hangup</code><code>abandono_ate_5s</code><code>announcement</code><code>min_escalados</code><code>min_logados</code><code>min_pausa</code><code>min_fora_estado</code><code>tempo_falado</code><code>espera_linha</code><code>pos_atendimento</code><code>tme</code></div>
+  </section>
+  <section class="card" aria-labelledby="t-ir">
+    <div class="h"><h2 id="t-ir">Regras de tratamento</h2></div>
+    <ul class="diag" style="margin:0">
+      <li>HangUp entra como chamada perdida, em grupo próprio. Abandonos de até 5 segundos saem do nível de serviço e do abandono.</li>
+      <li>Announcement entra como anunciadora, em grupo próprio.</li>
+      <li>Tabulações de alô sem a pessoa certa são agrupadas em cadastro, linha, discador e abordagem.</li>
+      <li>Comparações com ontem usam sempre o mesmo horário.</li>
+      <li>Nesta demo, os números são gerados no próprio código, com dados fictícios. A mesma base existe numa planilha Excel com fórmulas.</li>
+    </ul>
+  </section>
+</div>
+</main>
+
+<footer>
+  <span><b>Control Desk Inteligente</b> · projeto de portfólio de <b>Vinícius Ribeiro da Silva</b></span>
+  <span>Todos os números são fictícios, gerados para esta demonstração. Nenhum dado real de cliente, devedor ou empresa.</span>
+</footer>
+</div>
+</div>
+
+<details>
+  <summary>Sobre esta demo: regras de negócio e fórmulas</summary>
+  <p>O Control Desk Inteligente acompanha o real time de uma operação de cobrança, com ativo e receptivo. O analista de Control Desk atualiza o painel a cada arquivo exportado do discador (de hora em hora) e a gerência recebe o print da tela inicial.</p>
+  <table>
+    <thead><tr><th>Indicador</th><th>Fórmula</th><th>O que responde</th></tr></thead>
+    <tbody id="ftab"></tbody>
+  </table>
+  <ul>
+    <li>Comparação com ontem sempre no mesmo horário (até 15h), para não comparar dia parcial com dia fechado.</li>
+    <li>Tabulações do discador: HangUp conta como chamada perdida e Announcement como anunciadora, cada uma em grupo próprio.</li>
+    <li>Metas diárias fixas por campanha, com ajuste manual pelo analista. A meta até agora segue a curva de discagem do dia, com a queda do almoço.</li>
+    <li>Operação fictícia: 3 campanhas, 24 operadores com nomes inventados, turno das 8h às 20h. O botão Renomear campanhas troca os nomes; eles ficam guardados só neste navegador.</li>
+    <li>Arquivo do discador: segue o layout de exportação do OLOS por hora (Database, CampaignId, DispositionId, Data, Route, Qtd_CallId, Mês, Útil, Tabulação, Campanha, Organização, Tipo Campanha, Tipo Rotas, chamadas solicitadas, realizadas e transferidas, Muda, Queda, outros motivos e CPC), com uma coluna nova de telefone. Transferidas ao operador são o alô. Somados, batem com as discagens, alôs e CPC das outras abas.</li>
+    <li>Telefones com mais tabulações ruins: por padrão contam número inexistente, mensagem da operadora, fax, silêncio, linha ruim e chamada negada. Os telefones são fictícios, com DDD 00.</li>
+    <li>Aba Telefonia: os motivos são as tabulações das chamadas atendidas que não chegaram à pessoa certa, agrupadas em cadastro, linha, discador e abordagem.</li>
+    <li>Abas Ativo e Receptivo e WFM: o mesmo dia, hora a hora. As pessoas necessárias na posição usam uma conta simplificada (chamadas × TMA ÷ 3.600 ÷ 85%); a escala soma 20% de shrinkage. Em produção seria Erlang C.</li>
+    <li>Fórmulas do receptivo e do WFM no uso mais comum do mercado: nível de serviço e abandono sem os abandonos curtos (até 5 s), TMA com tempo falado, espera em linha e pós-atendimento, ocupação sobre o tempo logado sem pausas, conformidade (horas cumpridas) separada de aderência (estado certo na hora certa) e absenteísmo em horas. Nomes e cortes variam de empresa para empresa.</li>
+    <li>Aba Diário de bordo: as ocorrências automáticas saem dos números da tela. As que você registrar ficam só neste navegador.</li>
+    <li>Aba Estratégia: sugestões geradas por regras simples sobre os dados fictícios, não por IA. Os ganhos são estimativas.</li>
+  </ul>
+</details>
+</div>
+<div id="pop" role="dialog" aria-modal="false"></div>
+<div id="shp" role="dialog" aria-modal="true" aria-labelledby="shh"><div class="box">
+<div class="hd"><div><h3 id="shh">Resumo para enviar</h3><p>Imagem com os números do dia e o diário de bordo, para mandar por e-mail, WhatsApp ou Teams. Respeita o filtro de campanha.</p></div><button class="x" id="shx" aria-label="Fechar">×</button></div>
+<div class="acts"><button class="pri" id="shdl">Baixar imagem</button><button id="shci" hidden>Copiar imagem</button><button id="shsh" hidden>Compartilhar</button><button id="shct">Copiar texto</button></div>
+<p id="shmsg" role="status" aria-live="polite"></p>
+<img id="shimg" alt="Resumo do dia em imagem">
+<h4>Texto para colar no e-mail ou na conversa</h4>
+<pre id="shtx"></pre>
+<p class="nt">A imagem sai sempre no tema claro, que lê melhor no e-mail e no celular. Se o botão de baixar não funcionar aqui, segure ou clique com o botão direito na imagem para salvar.</p>
+</div></div>
+<div id="renp" role="dialog" aria-labelledby="renh"><h3 id="renh">Renomear campanhas</h3><p>Use o nome que a sua operação usa. Fica salvo neste navegador.</p><form id="renf"></form></div>
+<div id="tip"></div>
+
+<script>
+{
+const L2={"#2C3136": "#E6E8EB", "#6B7178": "#8A9097", "#22262A": "#EEF0F3", "#3A4046": "#CDD2D8", "#EF5350": "#D93636", "#5B8DEF": "#3E6FD8", "#C9CDD2": "#9AA0A6", "#9AA0A6": "#6B7178", "#E8EAED": "#14171A", "#4A5056": "#C2C7CE"};const C=h=>document.documentElement.dataset.cdi==='dark'?h:(L2[h]||h);
+const nf=new Intl.NumberFormat('pt-BR');
+const n=x=>nf.format(Math.round(x));
+const pc=(x,d=1)=>(x*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const pp=x=>(x>=0?'+':'−')+Math.abs(x*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' p.p.';
+const rel=x=>(x>=0?'+':'−')+Math.abs(x*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const HRS=[8,9,10,11,12,13,14,15,16,17,18,19];
+const DONE=7; // 8h a 14h fechadas, foto das 15h
+const W=[.8,1,1.05,1,.7,.75,1,1,.95,.9,.8,.6];
+const WSUM=W.reduce((a,b)=>a+b,0), FRAC=W.slice(0,DONE).reduce((a,b)=>a+b,0)/WSUM;
+const CAMP=[{id:'A',alo:.31,hit:.47,conv:.085,meta:120},{id:'B',alo:.27,hit:.42,conv:.10,meta:110},{id:'C',alo:.34,hit:.52,conv:.07,meta:120}];
+const DEFN=['Campanha A','Campanha B','Campanha C'],LS='cdi-demo-campanhas';
+let CN=DEFN.slice();
+try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(Array.isArray(v)&&v.length===3)CN=v.map((x,i)=>typeof x==='string'&&x.trim()?x.trim().slice(0,28):DEFN[i])}catch(e){}
+const cn=id=>CN[CAMP.findIndex(c=>c.id===id)];
+const NAMES=['Ana P.','Bruno S.','Carla M.','Diego R.','Elisa T.','Fábio L.','Gabriela N.','Heitor C.','Isabela F.','João V.','Karen A.','Lucas B.','Marina O.','Nicolas D.','Olívia G.','Pedro H.','Queila J.','Rafael K.','Sabrina E.','Tiago Q.','Ursula Z.','Vitor I.','Wanda U.','Yuri X.'];
+const sk=rng(7);
+const OPS=NAMES.map((nm,i)=>({nm,c:CAMP[i%3],skill:.72+sk()*.56}));
+
+function day(seed,f){
+  const r=rng(seed);
+  return OPS.map(o=>HRS.map((_,h)=>{
+    const disc=Math.round(115*W[h]*(.9+.2*r()));
+    const alo=Math.round(disc*o.c.alo*f.alo*(.92+.16*r()));
+    const cpc=Math.round(alo*o.c.hit*f.hit*(.9+.2*r()));
+    const ac=Math.floor(cpc*o.c.conv*f.conv*o.skill*(.85+.3*r())+r());
+    return {disc,alo,cpc,ac};
+  }));
+}
+const HOJE=day(101,{alo:1,hit:1.03,conv:1.02});
+const ONTEM=day(202,{alo:1.04,hit:.98,conv:.99});
+
+// Receptivo
+const PREV=[120,205,262,236,168,184,248,226,182,148,108,66];
+const ESC=[13,21,26,24,16,18,25,23,19,15,12,8];
+const rr=rng(303);
+function recv(r,lo,sp,upto){return PREV.map((p,h)=>{if(h>=upto)return null;const rec=Math.round(p*(lo+sp*r()));const ns=Math.min(.95,Math.max(.6,.865-(rec/p-1)*1.6+(r()-.5)*.06));const att=Math.round(rec*ns);const hang=Math.round(rec*(.025+.12*(1-ns)*r()+.01));const ann=Math.round(rec*.02*r());const esc=ESC[h]*60;const log=Math.round(esc*(.86+.11*r()));return{rec,att,hang,ann,esc,log}})}
+const RH=recv(rr,.93,.17,DONE);
+const RO=recv(rng(404),.9,.16,12);
+// WFM: abandonos curtos (até 5 s), atendidas, minutos em pausa e minutos fora do estado previsto na escala
+const xr=rng(777);
+RH.concat(RO).forEach(r=>{if(!r)return;r.hc=Math.round(r.hang*(.30+.15*xr()));r.atd=r.rec-r.hang-r.ann;r.pau=Math.round(r.log*(.08+.04*xr()));r.fora=Math.round(r.log*(.03+.04*xr()))});
+const SHR=.2,ABS={f:2,hf:6,atr:55,sai:25};
+const f1=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
+
+// Mapa de calor
+const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb'],DF=[1.22,1.06,1,.96,.9,.55];
+const hr=rng(505);
+const HEAT=DAYS.map((d,i)=>HRS.map((h,j)=>(i===5&&h>=14)?null:Math.round(PREV[j]*DF[i]*(.93+.14*hr()))));
+
+let camp='all',rkv='op';
+const sum=(arr,k)=>arr.reduce((a,b)=>a+b[k],0);
+function ativo(data){
+  const t={disc:0,alo:0,cpc:0,ac:0};
+  data.forEach((hs,i)=>{if(camp!=='all'&&OPS[i].c.id!==camp)return;hs.slice(0,DONE).forEach(x=>{t.disc+=x.disc;t.alo+=x.alo;t.cpc+=x.cpc;t.ac+=x.ac})});
+  return t;
+}
+function recep(rows){const v=rows.slice(0,DONE);const o={};['rec','att','hang','ann','esc','log','hc','atd','pau','fora'].forEach(k=>o[k]=sum(v,k));return o}
+
+function metaTot(){return CAMP.filter(c=>camp==='all'||c.id===camp).reduce((a,c)=>a+c.meta,0)}
+
+const S={};
+function calc(){
+  S.a=ativo(HOJE);S.ao=ativo(ONTEM);S.r=recep(RH);S.ro=recep(RO);
+  S.alo=S.a.alo/S.a.disc;S.hit=S.a.cpc/S.a.alo;S.conv=S.a.ac/S.a.cpc;
+  S.aloO=S.ao.alo/S.ao.disc;S.hitO=S.ao.cpc/S.ao.alo;S.convO=S.ao.ac/S.ao.cpc;
+  S.ns=S.r.att/(S.r.rec-S.r.hc);S.nsO=S.ro.att/(S.ro.rec-S.ro.hc);S.ab=(S.r.hang-S.r.hc)/(S.r.rec-S.r.hc);S.abO=(S.ro.hang-S.ro.hc)/(S.ro.rec-S.ro.hc);
+  S.cf=S.r.log/S.r.esc;S.cfO=S.ro.log/S.ro.esc;S.ad=(S.r.log-S.r.fora)/S.r.esc;S.adO=(S.ro.log-S.ro.fora)/S.ro.esc;
+  S.meta=metaTot();S.esp=S.meta*FRAC;S.proj=S.a.ac/FRAC;
+}
+
+const INFO={
+  disc:()=>({t:'Discagens',f:'soma das discagens do discador',c:`${n(S.a.disc)} discagens das 8h às 15h`,p:'Volume de tentativas do ativo. Sozinho não diz se a operação vai bem; serve de base para as taxas.'}),
+  alo:()=>({t:'Taxa de alô',f:'alô ÷ discagens (tentativas)',c:`${n(S.a.alo)} ÷ ${n(S.a.disc)} = ${pc(S.alo)}`,p:'Quanto das tentativas de ligação foi atendido. Conta tentativas, não clientes: o mesmo telefone pode ser discado várias vezes. Cai quando o mailing está saturado ou a ligação toca em horário ruim.'}),
+  hit:()=>({t:'Hit rate',f:'CPC ÷ alô',c:`${n(S.a.cpc)} ÷ ${n(S.a.alo)} = ${pc(S.hit)}`,p:'Das chamadas atendidas, quantas eram a pessoa certa (CPC, contato com a pessoa certa). A aba Telefonia mostra o que segura essa taxa.'}),
+  conv:()=>({t:'Conversão',f:'acordos ÷ CPC',c:`${n(S.a.ac)} ÷ ${n(S.a.cpc)} = ${pc(S.conv)}`,p:'Dos contatos com a pessoa certa, quantos viraram acordo. É onde o operador faz diferença.'}),
+  ns:()=>({t:'Nível de serviço 80/20',f:'atendidas em até 20 s ÷ (recebidas − abandonos curtos)',c:`${n(S.r.att)} ÷ (${n(S.r.rec)} − ${n(S.r.hc)}) = ${pc(S.ns)}`,p:'Meta: 80% das chamadas atendidas em até 20 segundos. Abandono curto é quem desligou em até 5 segundos, antes de dar tempo de atender, e por isso sai da conta. HangUp (perdida) e Announcement (anunciadora) ficam em grupos próprios.'}),
+  cf:()=>({t:'Conformidade à escala',f:'minutos logados ÷ minutos escalados',c:`${n(S.r.log)} ÷ ${n(S.r.esc)} min = ${pc(S.cf)}`,p:'Mostra se a equipe do receptivo cumpriu as horas da escala. Não diz se cada pessoa estava no estado certo na hora certa: isso é a aderência. Referência desta demo: 90%.'}),
+  ad:()=>({t:'Aderência à escala',f:'minutos no estado certo na hora certa ÷ minutos escalados',c:`(${n(S.r.log)} − ${n(S.r.fora)} min fora do estado) ÷ ${n(S.r.esc)} min = ${pc(S.ad)}`,p:'Fora do estado é estar logado mas fazendo outra coisa que não a da escala, como pausa fora do horário ou volta atrasada do intervalo. Referência desta demo: 85%.'}),
+  meta:()=>({t:'Meta do dia',f:'esperado até agora = meta do dia × % da curva já passada',c:`${n(S.meta)} × ${pc(FRAC)} = ${n(S.esp)} acordos`,p:`A curva tem a queda do almoço, então às 15h o esperado não é metade da meta. Projeção no ritmo atual: ${n(S.a.ac)} ÷ ${pc(FRAC)} = ${n(S.proj)}. A meta é fixa por campanha e o analista pode ajustar.`}),
+  prev:()=>({t:'Previsto x realizado',f:'desvio = recebidas ÷ previstas − 1',c:`${n(S.r.rec)} ÷ ${n(PREV.slice(0,DONE).reduce((a,b)=>a+b,0))} − 1 = ${rel(S.r.rec/PREV.slice(0,DONE).reduce((a,b)=>a+b,0)-1)}`,p:'Barras cinza: previsão do dimensionamento. Azul: chamadas recebidas. Tracejado: ontem. Barra vermelha: hora em que o nível de serviço ficou abaixo de 80%. Depois das 15h só existe a previsão.'}),
+  funil:()=>({t:'Funil do ativo',f:'discagens → alô → CPC → acordos',c:`${pc(S.alo)} · ${pc(S.hit)} · ${pc(S.conv)}`,p:'Cada passagem é uma das três taxas do ativo. O funil mostra em que etapa a operação perde mais.'}),
+  rank:()=>({t:'Ranking pela meta',f:'% da meta = acordos ÷ meta esperada até agora',c:`meta individual = meta da campanha ÷ 8 operadores, × ${pc(FRAC)} às 15h`,p:'Verde: bateu (100% ou mais). Cinza: perto (90 a 99%). Vermelho: abaixo de 90%, pede atenção do Control Desk.'}),
+  heat:()=>({t:'Mapa de calor',f:'média de chamadas recebidas por dia da semana e hora',c:'últimas 4 semanas, fila do receptivo',p:'Mostra os picos para o dimensionamento: segunda de manhã e o retorno do almoço concentram as chamadas. Domingo a operação não abre e sábado vai até as 14h.'})
+};
+
+function kpis(){
+  const K=[
+    {k:'disc',l:'Discagens',v:n(S.a.disc),d:rel(S.a.disc/S.ao.disc-1),g:S.a.disc>=S.ao.disc,ref:'ativo'},
+    {k:'alo',l:'Taxa de alô',v:pc(S.alo),d:pp(S.alo-S.aloO),g:S.alo>=S.aloO,ref:'alô ÷ discagens'},
+    {k:'hit',l:'Hit rate',v:pc(S.hit),d:pp(S.hit-S.hitO),g:S.hit>=S.hitO,ref:'CPC ÷ alô'},
+    {k:'conv',l:'Conversão',v:pc(S.conv),d:pp(S.conv-S.convO),g:S.conv>=S.convO,ref:'acordos ÷ CPC'},
+    {k:'ns',l:'Nível de serviço',v:pc(S.ns),d:pp(S.ns-S.nsO),g:S.ns>=S.nsO,ref:'meta 80%',bad:S.ns<.8},
+    {k:'cf',l:'Conformidade',v:pc(S.cf),d:pp(S.cf-S.cfO),g:S.cf>=S.cfO,ref:'meta 90%',bad:S.cf<.9}
+  ];
+  document.getElementById('kpis').innerHTML=K.map(x=>`<div class="card"><div class="k-top"><span>${x.l}</span><button class="i" data-k="${x.k}" aria-label="Fórmula de ${x.l}">i</button></div><div class="k-val${x.bad?' bad':''}">${x.v}</div><div class="k-foot"><span class="${x.g?'up':'dn'}">${x.g?'▲':'▼'} ${x.d} <span style="color:var(--fnt)">vs ontem</span></span><span>${x.ref}</span></div></div>`).join('');
+}
+
+function meta(){
+  const pct=S.a.ac/S.meta,esp=S.esp/S.meta,falta=Math.max(0,S.meta-S.a.ac),ok=S.proj>=S.meta;
+  document.getElementById('meta').innerHTML=`<div class="meta-n">${n(S.a.ac)} <span>de ${n(S.meta)} acordos · ${pc(pct,0)}</span></div>
+  <div class="bar" aria-hidden="true"><i style="width:${Math.min(100,pct*100)}%"></i><em style="left:calc(${esp*100}% - 1px)"></em></div>
+  <div class="legend"><span>realizado</span><span>▍ esperado até 15h</span></div>
+  <div class="rows">
+   <div><span>Faltam</span><b>${n(falta)}</b></div>
+   <div><span>Esperado até agora</span><b>${n(S.esp)} <span class="${S.a.ac>=S.esp?'ok':'low'}" style="font-weight:500">(${S.a.ac>=S.esp?'+':'−'}${n(Math.abs(S.a.ac-S.esp))})</span></b></div>
+   <div><span>Projeção no ritmo atual</span><b class="${ok?'ok':'low'}">${n(S.proj)}</b></div>
+  </div>`;
+}
+
+function funnel(){
+  const st=[['Discagens',S.a.disc],['Alô',S.a.alo],['CPC',S.a.cpc],['Acordos',S.a.ac]],rt=[['taxa de alô',S.alo],['hit rate',S.hit],['conversão',S.conv]];
+  document.getElementById('funnel').innerHTML=st.map((s,i)=>`<div class="fs"><span class="t">${s[0]}</span><span class="b"><i style="width:${Math.max(1.2,Math.sqrt(s[1]/S.a.disc)*100)}%"></i></span><span class="v">${n(s[1])}<small>${i?pc(s[1]/S.a.disc,s[1]/S.a.disc<.1?1:0)+' do total':'100%'}</small></span></div>${i<3?`<div class="cvr"><span>↓ <b>${pc(rt[i][1])}</b> ${rt[i][0]}</span></div>`:''}`).join('')+`<div class="rate" style="padding:6px 0 0">Entre as barras, quanto passa de uma etapa para a outra. Largura em raiz quadrada, para os acordos aparecerem.</div>`;
+}
+
+function cls(p){return p>=1?'ok':p>=.9?'mid':'low'}
+function rank(){
+  let rows;
+  if(rkv==='op'){
+    rows=OPS.map((o,i)=>{if(camp!=='all'&&o.c.id!==camp)return null;const ac=HOJE[i].slice(0,DONE).reduce((a,b)=>a+b.ac,0);const m=o.c.meta/8*FRAC;return{nm:o.nm,c:cn(o.c.id),ac,p:ac/m}}).filter(Boolean);
+  }else{
+    rows=CAMP.filter(c=>camp==='all'||c.id===camp).map(c=>{const ac=OPS.reduce((a,o,i)=>o.c===c?a+HOJE[i].slice(0,DONE).reduce((s,b)=>s+b.ac,0):a,0);return{nm:cn(c.id),c:'',ac,p:ac/(c.meta*FRAC)}});
+  }
+  rows.sort((a,b)=>b.p-a.p);
+  document.getElementById('rank').innerHTML=rows.map((r,i)=>{const k=cls(r.p);return`<div class="rk" title="${esc(r.c?r.nm+' · '+r.c:r.nm)}"><span class="n">${i+1}</span><span class="nm">${esc(r.nm)}</span><span class="b"><i class="bg-${k}" style="width:${Math.min(100,r.p/1.4*100)}%"></i></span><span class="p ${k}">${pc(r.p,0)}</span></div>`}).join('');
+}
+
+function heat(){
+  const all=HEAT.flat().filter(v=>v!=null),mx=Math.max(...all),mn=Math.min(...all);
+  let h='<div class="hh"></div>'+HRS.map(x=>`<div class="hh">${x}h</div>`).join('');
+  HEAT.forEach((row,i)=>{h+=`<div class="lb">${DAYS[i]}</div>`+row.map((v,j)=>{if(v==null)return'<div class="cl na" title="fechado">–</div>';const a=.08+.87*(v-mn)/(mx-mn);return`<div class="cl${v===mx?' mx':''}" style="background:rgba(91,141,239,${a.toFixed(2)});color:${a>.5?'#fff':'var(--mut)'}" title="${DAYS[i]} ${HRS[j]}h: ${n(v)} chamadas"><span>${v}</span></div>`}).join('')});
+  document.getElementById('heat').innerHTML=h;
+}
+
+function rstats(){
+  const prevSum=PREV.slice(0,DONE).reduce((a,b)=>a+b,0);
+  document.getElementById('rstats').innerHTML=`<span>Recebidas <b>${n(S.r.rec)}</b> de ${n(prevSum)} previstas (${rel(S.r.rec/prevSum-1)})</span><span>Abandono <b>${pc(S.ab)}</b></span><span>Anunciadora <b>${n(S.r.ann)}</b></span>`;
+}
+
+const svg=document.getElementById('chart'),tip=document.getElementById('tip');
+function draw(){
+  const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;
+  const pl=34,pr=6,pt=10,pb=20,iw=w-pl-pr,ih=h-pt-pb;
+  const mx=Math.ceil(Math.max(...PREV,...RO.map(x=>x.rec),...RH.filter(Boolean).map(x=>x.rec))/50)*50;
+  const bw=iw/12,y=v=>pt+ih-ih*v/mx;
+  let s='';
+  for(let t=0;t<=mx;t+=100){s+=`<line x1="${pl}" x2="${w-pr}" y1="${y(t)}" y2="${y(t)}" stroke="${C('#2C3136')}"/><text x="${pl-6}" y="${y(t)+4}" fill="${C('#6B7178')}" font-size="11" text-anchor="end">${t}</text>`}
+  PREV.forEach((p,i)=>{const x=pl+i*bw;
+    const r=RH[i];if(r){const bad=r.att/r.rec<.8;s+=`<rect x="${x+bw*.24}" y="${y(r.rec)}" width="${bw*.52}" height="${pt+ih-y(r.rec)}" rx="2" fill="${bad?C('#EF5350'):C('#5B8DEF')}"/>`}else{s+=`<rect x="${x+bw*.24}" y="${y(p)}" width="${bw*.52}" height="${pt+ih-y(p)}" rx="2" fill="${C('#22262A')}"/>`}
+    s+=`<line x1="${x+bw*.12}" x2="${x+bw*.88}" y1="${y(p)}" y2="${y(p)}" stroke="${C('#E8EAED')}" stroke-width="2" pointer-events="none"/>`;
+    s+=`<text x="${x+bw/2}" y="${h-5}" fill="${C('#6B7178')}" font-size="11" text-anchor="middle">${HRS[i]}h</text>`;
+    s+=`<rect x="${x}" y="${pt}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}"/>`});
+  s+=`<polyline fill="none" stroke="${C('#C9CDD2')}" stroke-width="1.5" stroke-dasharray="4 3" points="${RO.map((r,i)=>`${pl+i*bw+bw/2},${y(r.rec)}`).join(' ')}" pointer-events="none"/>`;
+  const nx=pl+DONE*bw;s+=`<line x1="${nx}" x2="${nx}" y1="${pt}" y2="${pt+ih}" stroke="${C('#9AA0A6')}" stroke-dasharray="2 3" pointer-events="none"/><text x="${nx+4}" y="${pt+9}" fill="${C('#9AA0A6')}" font-size="11" pointer-events="none">agora</text>`;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+svg.addEventListener('pointermove',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null){tip.style.display='none';return}const k=+i,r=RH[k],o=RO[k];
+  tip.innerHTML=`<b>${HRS[k]}h às ${HRS[k]+1}h</b><br>Previsto: ${n(PREV[k])}<br>`+(r?`Recebidas: ${n(r.rec)}<br>Nível de serviço: ${pc(r.att/r.rec)}<br>Perdidas: ${n(r.hang)}<br>`:'Ainda não aconteceu<br>')+`Ontem: ${n(o.rec)}`;
+  tip.style.display='block';const tx=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=tx+'px';tip.style.top=(e.clientY+14)+'px'});
+svg.addEventListener('pointerleave',()=>tip.style.display='none');
+
+const pop=document.getElementById('pop');let popK=null;
+function openPop(b){const k=b.dataset.k;if(popK===k&&pop.style.display==='block'){closePop();return}const d=INFO[k]();
+  pop.innerHTML=`<h3>${d.t}</h3><code>${d.f}</code><code>${d.c}</code><p>${d.p}</p>`;pop.style.display='block';popK=k;
+  const r=b.getBoundingClientRect();let l=r.right+scrollX-pop.offsetWidth;l=Math.max(12,Math.min(l,document.documentElement.clientWidth-pop.offsetWidth-12));
+  pop.style.left=l+'px';pop.style.top=(r.bottom+scrollY+8)+'px';b.setAttribute('aria-expanded','true')}
+function closePop(){pop.style.display='none';popK=null;document.querySelectorAll('.i[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'))}
+document.addEventListener('click',e=>{const b=e.target.closest('.i');if(b){openPop(b);return}if(!pop.contains(e.target))closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+
+// ---------- Telefonia ----------
+const CAUSAS=[
+ {k:'ter',l:'Terceiro atende (conhece o titular)',g:'Cadastro'},
+ {k:'des',l:'Desconhece o titular',g:'Cadastro'},
+ {k:'cxp',l:'Caixa postal não detectada',g:'Discador'},
+ {k:'mud',l:'Mudo, sem áudio',g:'Linha'},
+ {k:'cai',l:'Caiu ao atender',g:'Linha'},
+ {k:'rec',l:'Recusou se identificar',g:'Abordagem'}];
+const CW={A:[.30,.32,.14,.12,.08,.04],B:[.27,.44,.11,.09,.06,.03],C:[.33,.22,.12,.18,.12,.03]};
+const CWO={A:[.35,.27,.14,.11,.08,.05],B:[.29,.39,.12,.10,.07,.03],C:[.34,.23,.13,.14,.12,.04]};
+const ORIG=[{l:'Cadastro do cliente',s:{A:.52,B:.38,C:.56},m:1.18},{l:'Enriquecimento de bureau',s:{A:.36,B:.50,C:.32},m:.74},{l:'Telefone de referência',s:{A:.12,B:.12,C:.12},m:.92}];
+const TIPO=[{l:'Celular',s:{A:.8,B:.82,C:.7},m:1.07},{l:'Fixo',s:{A:.2,B:.18,C:.3},m:.72}];
+const ROTA=[{l:'Rota 1',r:'ROTA1',tp:'Autenticada',s:.45,f:.7,a:1.03,hf:1.01,ln:.85},{l:'Rota 2',r:'ROTA2',tp:'Autenticada',s:.35,f:.8,a:1.02,hf:1,ln:1},{l:'Rota 3',r:'ROTA3',tp:'Não Autenticada',s:.20,f:2.4,a:.9,hf:.97,ln:1.8}];
+function split(tot,w){const sw=w.reduce((a,b)=>a+b,0),raw=w.map(x=>tot*x/sw),fl=raw.map(Math.floor);let left=tot-fl.reduce((a,b)=>a+b,0);raw.map((x,i)=>[x-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([_,i])=>{if(left>0){fl[i]++;left--}});return fl}
+function campTot(data,id){const t={alo:0,cpc:0};data.forEach((hs,i)=>{if(OPS[i].c.id!==id)return;hs.slice(0,DONE).forEach(x=>{t.alo+=x.alo;t.cpc+=x.cpc})});return t}
+const ids=()=>CAMP.filter(c=>camp==='all'||c.id===camp).map(c=>c.id);
+function causas(data,W){const v=CAUSAS.map(()=>0);ids().forEach(id=>{const t=campTot(data,id);split(t.alo-t.cpc,W[id]).forEach((x,i)=>v[i]+=x)});return v}
+function segs(list){ // alôs e CPC por segmento, somando exatamente
+  const out=list.map(()=>({alo:0,cpc:0}));
+  ids().forEach(id=>{const t=campTot(HOJE,id),H=t.cpc/t.alo,den=list.reduce((a,o)=>a+o.s[id]*o.m,0);const al=split(t.alo,list.map(o=>o.s[id]));const cp=split(t.cpc,list.map((o,i)=>al[i]*H*o.m/den));al.forEach((x,i)=>{out[i].alo+=x;out[i].cpc+=cp[i]})});
+  return out;
+}
+// ---------- Arquivo do discador: layout OLOS por hora (mesmas colunas do arquivo modelo) + coluna Telefone ----------
+const TABS=[
+ {id:1,c:'NoAnswer',l:'Não atendeu',g:'Não atendeu',w:481862},
+ {id:2,c:'BadNumber',l:'Número inexistente',g:'Número ou linha ruim',w:219765,bad:1,fam:'n'},
+ {id:3,c:'CarrierMessage',l:'Mensagem da operadora',g:'Número ou linha ruim',w:261914,bad:1,fam:'n'},
+ {id:4,c:'Announcement',l:'Anunciadora',g:'Anunciadora',w:131398},
+ {id:5,c:'Silence',l:'Silêncio',g:'Número ou linha ruim',w:109417,bad:1,ln:1,fam:'l'},
+ {id:6,c:'BadLine',l:'Linha ruim',g:'Número ou linha ruim',w:109870,bad:1,ln:1,fam:'l'},
+ {id:7,c:'Busy',l:'Ocupado',g:'Não atendeu',w:218014},
+ {id:8,c:'HangUp',l:'Chamada perdida',g:'Chamada perdida',w:130993},
+ {id:9,c:'DeniedCall',l:'Chamada negada',g:'Número ou linha ruim',w:87133,bad:1,ln:1,fam:'l'},
+ {id:10,c:'NoDisposition',l:'Sem tabulação',g:'Discador',w:87617},
+ {id:11,c:'FAX',l:'Fax',g:'Número ou linha ruim',w:43578,bad:1,fam:'n'},
+ {id:12,c:'InternalCongestion',l:'Congestionamento interno',g:'Discador',w:65731,ln:1},
+ {id:13,c:'AGENT',l:'Transferida ao operador',g:'Atendida',w:0}];
+const AG=12;
+const DCAMP={A:{cid:101,org:'Organização Alfa',db:'ExportData'},B:{cid:201,org:'Organização Beta',db:'ExportData'},C:{cid:301,org:'Organização Gama',db:'ExportData_POA'}};
+const DDATA='14/12/2026',DMES='12/2026';
+const LSR='cdi-demo-ruins';
+let RUIM=new Set(TABS.filter(t=>t.bad).map(t=>t.id-1));
+try{const v=JSON.parse(localStorage.getItem(LSR)||'null');if(Array.isArray(v)&&v.every(x=>Number.isInteger(x)&&x>=0&&x<AG))RUIM=new Set(v)}catch(e){}
+function buildDisc(){
+  const r=rng(909),pr=rng(919),used=new Set(),rows=new Map(),PH=[],AGG={};
+  const fone=()=>{let s;do{const a=Math.floor(pr()*10000),b=Math.floor(pr()*10000);s=`(00) 9${String(a).padStart(4,'0')}-${String(b).padStart(4,'0')}`}while(used.has(s));used.add(s);return s};
+  CAMP.forEach(c=>{
+    const id=c.id,ops=OPS.map((o,i)=>o.c.id===id?i:-1).filter(i=>i>=0);
+    const hs=HRS.slice(0,DONE).map((_,h)=>{const t={disc:0,alo:0,cpc:0};ops.forEach(i=>{const x=HOJE[i][h];t.disc+=x.disc;t.alo+=x.alo;t.cpc+=x.cpc});return t});
+    const ct=campTot(HOJE,id),cz=split(ct.alo-ct.cpc,CW[id]),wa=hs.map(x=>x.alo);
+    const mudH=split(cz[3],wa),caiH=split(cz[4],wa),outH=split(Math.round(ct.alo*.009),wa);
+    // telefones do mailing: muitos normais, alguns com problema e poucos crônicos (o discador insiste neles)
+    const tot=hs.reduce((a,x)=>a+x.disc,0),N=Math.round(tot/2.7),nc=42,nb=Math.round(N*.12);
+    const pool=k=>{const a=[];for(let i=0;i<k;i++){const p={f:fone(),c:id,n:new Array(13).fill(0)};PH.push(p);a.push(p)}return a};
+    const chr=pool(nc),BT=TABS.map((t,j)=>t.bad?j:-1).filter(j=>j>=0),chrT={};BT.forEach(j=>chrT[j]=[]);chr.forEach((p,i)=>chrT[BT[i%BT.length]].push(p));const bad=pool(nb),nor=pool(N-nc-nb);
+    const any=a=>a[Math.floor(r()*a.length)],skew=a=>a[Math.floor(a.length*Math.pow(r(),1.3))];
+    const pick=tb=>{const u=r();
+      if(tb.bad)return u<(tb.ln?.34:.22)?skew(chrT[tb.id-1]):u<.62?any(bad):any(nor);
+      if(tb.id===13)return u<.93?any(nor):any(bad);
+      return u<.8?any(nor):u<.97?any(bad):any(chr)};
+    const A={tab:TABS.map(()=>({sol:0,rea:0})),rota:ROTA.map(()=>({sol:0,rea:0,tr:0,cpc:0,mud:0,cai:0,out:0}))};AGG[id]=A;
+    const put=(h,k,j,p,o)=>{const key=h+'|'+k+'|'+j+'|'+p.f;let x=rows.get(key);if(!x){x={c:id,h,k,j,f:p.f,q:0,tr:0,cpc:0,mud:0,cai:0,out:0};rows.set(key,x)}
+      x.q++;p.n[j]++;if(j===AG){x.tr++;if(o)x[o]++}};
+    hs.forEach((t,h)=>{
+      const dr=split(t.disc,ROTA.map(x=>x.s*(.95+.1*r())));
+      const ar=split(t.alo,ROTA.map((x,k)=>dr[k]*x.a)),cr=split(t.cpc,ROTA.map((x,k)=>ar[k]*x.hf));
+      const mr=split(mudH[h],ROTA.map((x,k)=>ar[k]*x.f)),qr=split(caiH[h],ROTA.map((x,k)=>ar[k]*x.f)),or=split(outH[h],ar);
+      ROTA.forEach((x,k)=>{
+        const tq=split(dr[k]-ar[k],TABS.slice(0,AG).map(tb=>tb.w*(tb.ln?x.ln:1)*(.9+.2*r())));
+        tq.forEach((q,j)=>{for(let i=0;i<q;i++)put(h,k,j,pick(TABS[j]));A.tab[j].sol+=q;A.tab[j].rea+=TABS[j].c==='NoDisposition'?0:q;A.rota[k].sol+=q;A.rota[k].rea+=TABS[j].c==='NoDisposition'?0:q});
+        const oc=[];for(let i=0;i<cr[k];i++)oc.push('cpc');for(let i=0;i<mr[k];i++)oc.push('mud');for(let i=0;i<qr[k];i++)oc.push('cai');for(let i=0;i<or[k];i++)oc.push('out');while(oc.length<ar[k])oc.push('');
+        for(let i=oc.length-1;i>0;i--){const z=Math.floor(r()*(i+1));[oc[i],oc[z]]=[oc[z],oc[i]]}
+        oc.forEach(o=>put(h,k,AG,pick(TABS[AG]),o));
+        A.tab[AG].sol+=ar[k];A.tab[AG].rea+=ar[k];const R=A.rota[k];R.sol+=ar[k];R.rea+=ar[k];R.tr+=ar[k];R.cpc+=cr[k];R.mud+=mr[k];R.cai+=qr[k];R.out+=or[k];
+      });
+    });
+  });
+  const list=[...rows.values()].sort((a,b)=>a.h-b.h||a.c.localeCompare(b.c)||a.k-b.k||a.j-b.j||a.f.localeCompare(b.f));
+  return{rows:list,ph:PH,agg:AGG};
+}
+const DB=buildDisc();
+function dagg(){const t={tab:TABS.map(()=>({sol:0,rea:0})),rota:ROTA.map(()=>({sol:0,rea:0,tr:0,cpc:0,mud:0,cai:0,out:0}))};
+  ids().forEach(id=>{const A=DB.agg[id];A.tab.forEach((x,j)=>{t.tab[j].sol+=x.sol;t.tab[j].rea+=x.rea});A.rota.forEach((x,k)=>{for(const q in x)t.rota[k][q]+=x[q]})});
+  t.sol=t.tab.reduce((a,x)=>a+x.sol,0);t.rea=t.tab.reduce((a,x)=>a+x.rea,0);['tr','cpc','mud','cai','out'].forEach(q=>t[q]=t.rota.reduce((a,x)=>a+x[q],0));return t}
+function fones(){const set=ids();return DB.ph.filter(p=>set.includes(p.c)).map(p=>{const tent=p.n.reduce((a,b)=>a+b,0);let rb=0,top=-1,tv=0;p.n.forEach((v,j)=>{if(RUIM.has(j)){rb+=v;if(v>tv){tv=v;top=j}}});return{f:p.f,c:p.c,tent,rb,top,tv}}).filter(p=>p.tent>0)}
+const DCOLS=['Database','CampaignId','DispositionId','Data','Route','Qtd_CallId','Mês','Útil','Tabulação','Campanha','Organização','Tipo Campanha','Tipo Rotas','Chamadas Solicitadas','Chamadas Realizadas','Chamadas Transferidas a PA ou Robos','Muda','Queda','Outros Motivos de Chamada Interrupida','CPC','Telefone'];
+function drow(x,util){const D=DCAMP[x.c],tb=TABS[x.j],ro=ROTA[x.k];return[D.db,D.cid,tb.id,`${DDATA} ${String(HRS[x.h]).padStart(2,'0')}:00`,ro.r,x.q,DMES,util,tb.c,`${D.cid} - ${cn(x.c)}`,D.org,'Discador',ro.tp,x.q,tb.c==='NoDisposition'?0:x.q,x.tr,x.mud,x.cai,x.out,x.cpc,x.f]}
+const T={};
+function tcalc(){
+  T.cz=causas(HOJE,CW);T.czo=causas(ONTEM,CWO);
+  T.sem=S.a.alo-S.a.cpc;T.semo=S.ao.alo-S.ao.cpc;
+  T.pc=CAUSAS.map((c,i)=>T.cz[i]/S.a.alo);T.pco=CAUSAS.map((c,i)=>T.czo[i]/S.ao.alo);
+  T.grp={};CAUSAS.forEach((c,i)=>T.grp[c.g]=(T.grp[c.g]||0)+T.pc[i]);
+  T.top=T.pc.indexOf(Math.max(...T.pc));
+  T.linha=(T.cz[3]+T.cz[4])/S.a.alo;T.linhao=(T.czo[3]+T.czo[4])/S.ao.alo;
+  T.cxp=T.cz[2]/S.a.alo;T.cxpo=T.czo[2]/S.ao.alo;
+  T.orig=segs(ORIG);T.tipo=segs(TIPO);
+  T.d=dagg();T.rota=T.d.rota.map(x=>({alo:x.tr,f:x.mud+x.cai}));
+  T.hh=HRS.map((_,h)=>{let a=0,c=0,ao=0,co=0;HOJE.forEach((hs,i)=>{if(camp!=='all'&&OPS[i].c.id!==camp)return;a+=hs[h].alo;c+=hs[h].cpc;ao+=ONTEM[i][h].alo;co+=ONTEM[i][h].cpc});return{h:h<DONE?c/a:null,o:co/ao}});
+  T.camps=null;if(camp==='all'){T.camps=CAMP.map(c=>{const t=campTot(HOJE,c.id);return{id:c.id,hit:t.cpc/t.alo}}).sort((a,b)=>a.hit-b.hit)}
+}
+const per100=x=>Math.round(x*100);
+function telefonia(){
+  tcalc();
+  const K=[
+    {k:'hit',l:'Hit rate',v:pc(S.hit),d:pp(S.hit-S.hitO),g:S.hit>=S.hitO,ref:'CPC ÷ alô'},
+    {k:'sem',l:'Alôs sem a pessoa certa',v:n(T.sem),d:pc(T.sem/S.a.alo)+' dos alôs',g:null,ref:'alô − CPC'},
+    {k:'linha',l:'Falha de linha',v:pc(T.linha),d:pp(T.linha-T.linhao),g:T.linha<=T.linhao,ref:'mudo + caiu ÷ alô',bad:T.linha>.12},
+    {k:'cxp',l:'Caixa postal não detectada',v:pc(T.cxp),d:pp(T.cxp-T.cxpo),g:T.cxp<=T.cxpo,ref:'÷ alô'}];
+  document.getElementById('tkpis').innerHTML=K.map(x=>`<div class="card"><div class="k-top"><span>${x.l}</span><button class="i" data-k="${x.k}" aria-label="Fórmula de ${x.l}">i</button></div><div class="k-val${x.bad?' bad':''}">${x.v}</div><div class="k-foot">${x.g===null?`<span>${x.d}</span>`:`<span class="${x.g?'up':'dn'}">${x.d.startsWith('−')?'▼':'▲'} ${x.d} <span style="color:var(--fnt)">vs ontem</span></span>`}<span>${x.ref}</span></div></div>`).join('');
+  // de cada 100 alôs
+  const c100=per100(S.hit),parts=CAUSAS.map((c,i)=>({l:c.l,v:T.pc[i],i})).sort((a,b)=>b.v-a.v);
+  document.getElementById('cem-sub').textContent=camp==='all'?'todas as campanhas, até 15h':cn(camp)+', até 15h';
+  const stk=document.getElementById('stk');
+  stk.setAttribute('aria-label',`De cada 100 alôs, ${c100} chegam à pessoa certa`);
+  stk.innerHTML=`<i style="width:${S.hit*100}%;background:var(--green)" title="Pessoa certa: ${per100(S.hit)} de 100"></i>`+parts.map(p=>`<i style="width:${p.v*100}%;background:${p.i===T.top?'var(--red)':C('#4A5056')}" title="${p.l}: ${per100(p.v)} de 100"></i>`).join('');
+  document.getElementById('stkl').innerHTML=`<span><i class="sw bg-ok"></i>Pessoa certa <b>${c100}</b></span>`+parts.map(p=>`<span><i class="sw" style="background:${p.i===T.top?'var(--red)':C('#4A5056')}"></i>${p.l} <b>${per100(p.v)}</b></span>`).join('');
+  const G=Object.entries(T.grp).sort((a,b)=>b[1]-a[1]),top=CAUSAS[T.top];
+  const lines=[`<li>De cada 100 alôs, <b>${c100} chegam à pessoa certa</b> e ${100-c100} não chegam.</li>`,
+    `<li class="hot">O maior freio é o <b>${G[0][0].toLowerCase()}</b>: ${per100(G[0][1])} de cada 100 alôs. A maior causa sozinha é <b>${top.l.toLowerCase()}</b>, com ${per100(T.pc[T.top])} de 100 (${pp(T.pc[T.top]-T.pco[T.top])} contra ontem).</li>`];
+  const ow=T.orig.map((o,i)=>({l:ORIG[i].l,h:o.cpc/o.alo,a:o.alo})).sort((a,b)=>a.h-b.h)[0];
+  lines.push(`<li>Telefones de <b>${ow.l.toLowerCase()}</b> têm o pior hit rate: ${pc(ow.h)}, em ${n(ow.a)} alôs.</li>`);
+  const rmx=T.rota.map((r,i)=>({l:ROTA[i].l,p:r.f/r.alo})).sort((a,b)=>b.p-a.p),ravg=(T.cz[3]+T.cz[4])/S.a.alo;
+  if(rmx[0].p>=ravg*1.5)lines.push(`<li class="hot">A <b>${rmx[0].l}</b> tem ${pc(rmx[0].p)} dos alôs mudos ou derrubados, contra ${pc(ravg)} na média. É problema de linha, não de cadastro.</li>`);
+  {const F5=fones().filter(p=>p.rb>=5),t5=F5.reduce((a,p)=>a+p.tent,0);if(F5.length)lines.push(`<li><b>${n(F5.length)} telefones</b> tiveram 5 ou mais tabulações ruins hoje e ocuparam ${n(t5)} discagens (${pc(t5/T.d.sol)}). A lista está no fim desta aba.</li>`)}
+  if(T.camps)lines.push(`<li>Menor hit rate entre as campanhas: <b>${esc(cn(T.camps[0].id))}</b>, com ${pc(T.camps[0].hit)}.</li>`);
+  lines.push(`<li class="sg">Sugestão, a partir destes números: ${G[0][0]==='Cadastro'?'revisar a higienização e a prioridade dos telefones de bureau no mailing':'abrir chamado da rota com a operadora'}${rmx[0].p>=ravg*1.5&&G[0][0]==='Cadastro'?' e abrir chamado da '+rmx[0].l+' com a operadora':''}.</li>`);
+  document.getElementById('diag').innerHTML=lines.join('');
+  // motivos
+  document.getElementById('grp').innerHTML=G.map(([g,v])=>`<span>${g} <b>${per100(v)}</b> de 100</span>`).join('');
+  const mx=Math.max(...T.pc);
+  document.getElementById('causas').innerHTML=parts.map(p=>{const d=T.pc[p.i]-T.pco[p.i];return`<div class="cz"><span>${p.l}<br><span class="g">${CAUSAS[p.i].g} · ${n(T.cz[p.i])} alôs</span></span><span class="b"><i class="${p.i===T.top?'hot':''}" style="width:${p.v/mx*100}%"></i></span><span class="v">${per100(p.v)}</span><span class="d ${d>.0005?'low':'dn'}">${pp(d)}</span></div>`}).join('')+'<div class="note">Número: a cada 100 alôs. À direita: variação contra ontem; vermelho quando piorou.</div>';
+  // origem e tipo
+  const hb=(el,list,arr,base)=>{const mxh=Math.max(...arr.map(o=>o.cpc/o.alo),base);document.getElementById(el).innerHTML=arr.map((o,i)=>{const h=o.cpc/o.alo;return`<div><span class="t">${list[i].l} <small>· ${n(o.alo)} alôs</small></span><span class="v ${h<base*.85?'low':''}">${pc(h)}</span><span class="b"><i class="${h<base*.85?'hot':''}" style="width:${h/mxh*100}%"></i><em style="left:calc(${base/mxh*100}% - 1px)"></em></span></div>`}).join('')};
+  hb('origem',ORIG,T.orig,S.hit);hb('tipo',TIPO,T.tipo,S.hit);
+  const rp=T.rota.map(r=>r.f/r.alo),rmax=Math.max(...rp,ravg);
+  document.getElementById('rotas').innerHTML=T.rota.map((r,i)=>{const p=rp[i],hot=p>=ravg*1.5;return`<div><span class="t">${ROTA[i].l} <small>· ${n(r.alo)} alôs · ${n(r.f)} com falha</small></span><span class="v ${hot?'low':''}">${pc(p)}</span><span class="b"><i class="${hot?'hot':''}" style="width:${p/rmax*100}%"></i><em style="left:calc(${ravg/rmax*100}% - 1px)"></em></span></div>`}).join('');
+  drawH();
+}
+const hsvg=document.getElementById('hchart');
+function drawH(){
+  const w=hsvg.clientWidth,h=hsvg.clientHeight;if(!w||!T.hh)return;
+  const pl=38,pr=8,pt=12,pb=20,iw=w-pl-pr,ih=h-pt-pb,vals=T.hh.flatMap(x=>[x.h,x.o]).filter(v=>v!=null);
+  const lo=Math.floor(Math.min(...vals)*20)/20-.05,hi=Math.ceil(Math.max(...vals)*20)/20+.05,bw=iw/12;
+  const x=i=>pl+i*bw+bw/2,y=v=>pt+ih-ih*(v-lo)/(hi-lo);
+  let s='';for(let t=Math.ceil(lo*20)/20;t<=hi+1e-9;t+=.05){s+=`<line x1="${pl}" x2="${w-pr}" y1="${y(t)}" y2="${y(t)}" stroke="${C('#2C3136')}"/><text x="${pl-6}" y="${y(t)+4}" fill="${C('#6B7178')}" font-size="11" text-anchor="end">${Math.round(t*100)}%</text>`}
+  HRS.forEach((hr,i)=>{s+=`<text x="${x(i)}" y="${h-5}" fill="${C('#6B7178')}" font-size="11" text-anchor="middle">${hr}h</text>`});
+  s+=`<polyline fill="none" stroke="${C('#C9CDD2')}" stroke-width="1.5" stroke-dasharray="4 3" points="${T.hh.map((v,i)=>`${x(i)},${y(v.o)}`).join(' ')}"/>`;
+  const td=T.hh.slice(0,DONE),wi=td.map(v=>v.h).indexOf(Math.min(...td.map(v=>v.h)));
+  s+=`<polyline fill="none" stroke="${C('#5B8DEF')}" stroke-width="2.5" stroke-linejoin="round" points="${td.map((v,i)=>`${x(i)},${y(v.h)}`).join(' ')}"/>`;
+  td.forEach((v,i)=>{s+=`<circle cx="${x(i)}" cy="${y(v.h)}" r="${i===wi?5:3}" fill="${i===wi?C('#EF5350'):C('#5B8DEF')}"><title>${HRS[i]}h: ${pc(v.h)} (ontem ${pc(T.hh[i].o)})</title></circle>`});
+  s+=`<text x="${x(wi)}" y="${y(td[wi].h)+18}" fill="${C('#EF5350')}" font-size="11" text-anchor="middle">${pc(td[wi].h)}</text>`;
+  const nx=pl+DONE*bw;s+=`<line x1="${nx}" x2="${nx}" y1="${pt}" y2="${pt+ih}" stroke="${C('#9AA0A6')}" stroke-dasharray="2 3"/><text x="${nx+4}" y="${pt+9}" fill="${C('#9AA0A6')}" font-size="11">agora</text>`;
+  hsvg.setAttribute('viewBox',`0 0 ${w} ${h}`);hsvg.innerHTML=s;
+}
+const hro=new ResizeObserver(drawH);hro.observe(hsvg);
+Object.assign(INFO,{
+  sem:()=>({t:'Alôs sem a pessoa certa',f:'alô − CPC',c:`${n(S.a.alo)} − ${n(S.a.cpc)} = ${n(T.sem)}`,p:'Chamadas atendidas que não viraram contato com a pessoa certa. É o que o hit rate deixa de fora.'}),
+  linha:()=>({t:'Falha de linha',f:'(mudo + caiu ao atender) ÷ alô',c:`${n(T.cz[3]+T.cz[4])} ÷ ${n(S.a.alo)} = ${pc(T.linha)}`,p:'Problema de telefonia, não de cadastro: a chamada foi atendida mas o áudio não passou ou a ligação caiu. Acima de 12% fica vermelho nesta demo.'}),
+  cxp:()=>({t:'Caixa postal não detectada',f:'caixa postal que chegou ao operador ÷ alô',c:`${n(T.cz[2])} ÷ ${n(S.a.alo)} = ${pc(T.cxp)}`,p:'O discador deveria barrar a secretária eletrônica antes de passar ao operador. Se sobe, vale revisar a detecção do discador.'}),
+  cem:()=>({t:'De cada 100 alôs',f:'motivo ÷ alô × 100',c:`pessoa certa: ${n(S.a.cpc)} ÷ ${n(S.a.alo)} × 100 = ${per100(S.hit)}`,p:'A barra divide as chamadas atendidas. Verde é o hit rate; o vermelho é o motivo que mais tira alôs da pessoa certa. As frases ao lado saem dos números da tela.'}),
+  causas:()=>({t:'Motivos',f:'tabulação ÷ alô × 100',c:'cadastro · linha · discador · abordagem',p:'Cada alô que não é CPC recebe uma tabulação do operador ou do discador. Cadastro: telefone de outra pessoa. Linha: mudo ou queda. Discador: caixa postal que passou. Abordagem: a pessoa não quis se identificar.'}),
+  hhora:()=>({t:'Hit rate por hora',f:'CPC da hora ÷ alô da hora',c:'hoje até 15h; ontem o dia inteiro',p:'Mostra em que hora a qualidade do contato cai. A pior hora de hoje fica em vermelho.'}),
+  origem:()=>({t:'Origem do telefone',f:'CPC ÷ alô de cada origem',c:'cadastro · bureau · referência',p:'De onde veio o número no mailing. Telefone de bureau costuma ter hit rate menor, porque nem sempre é do titular. Vermelho: 15% ou mais abaixo da média.'}),
+  tipo:()=>({t:'Tipo de linha',f:'CPC ÷ alô de celular e de fixo',c:'celular · fixo',p:'Fixo é atendido mais por terceiros da casa ou da empresa. Vermelho: 15% ou mais abaixo da média.'}),
+  rota:()=>({t:'Rota de saída',f:'(mudo + caiu) ÷ alô da rota',c:'rotas fictícias',p:'A rota é o caminho da ligação pela operadora. Se uma rota concentra mudo e queda, o problema é de telefonia e o caminho é abrir chamado com a operadora.'})
+});
+
+
+// ---------- Detalhe: ativo e receptivo ----------
+const AREAS={Ativo:'#5B8DEF',Receptivo:'#4FB3BF',WFM:'#A78BFA',Telefonia:'#E0A84F'};
+const ALOG=[22,22,21,21,14,15,22,22,21,21,20,16],APLAN=[24,24,24,24,16,16,24,24,24,24,22,18];
+const wr=rng(606),tr6=rng(888),ns0=r=>r.att/r.rec;
+const RD=PREV.map((p,h)=>{const r=RH[h],tma=Math.round((ns0=>ns0<.8?262:226)(RH[h]?RH[h].att/RH[h].rec:1)+34*wr());
+  const nec=Math.ceil((r?r.rec:p)*tma/3600/.85),escN=Math.ceil(nec/(1-SHR));
+  const hold=Math.round(tma*(.05+.03*tr6())),pos=Math.round(tma*(.14+.04*tr6())),fal=tma-hold-pos;
+  if(!r)return{h,p,esc:ESC[h],nec,escN,tma,fal,hold,pos,fut:true};
+  const logA=r.log/60,disp=(r.log-r.pau)/60,ns=r.att/(r.rec-r.hc);
+  return{h,p,rec:r.rec,atd:r.atd,ns,ab:(r.hang-r.hc)/(r.rec-r.hc),tma,fal,hold,pos,tme:Math.round(7+Math.max(0,.9-ns0(r))*170+4*wr()),esc:ESC[h],log:logA,disp,nec,escN,cf:r.log/r.esc,ad:(r.log-r.fora)/r.esc,oc:r.atd*tma/60/(r.log-r.pau)}});
+const FALTAS={Ativo:[2,24],Receptivo:[2,28]};
+function hourAtivo(data,h){const t={disc:0,alo:0,cpc:0,ac:0};data.forEach((hs,i)=>{if(camp!=='all'&&OPS[i].c.id!==camp)return;const x=hs[h];t.disc+=x.disc;t.alo+=x.alo;t.cpc+=x.cpc;t.ac+=x.ac});return t}
+const share=()=>camp==='all'?1:1/3;
+function ativoTab(){
+  const lg=ALOG.slice(0,DONE).reduce((a,b)=>a+b,0)*share();
+  const K=[
+   {k:'ad-at',l:'Conformidade do ativo',v:pc(ALOG.slice(0,DONE).reduce((a,b)=>a+b,0)/APLAN.slice(0,DONE).reduce((a,b)=>a+b,0)),d:`${FALTAS.Ativo[0]} faltas de ${FALTAS.Ativo[1]}`,g:null,ref:'logados ÷ escalados'},
+   {k:'disc',l:'Discagens por operador-hora',v:n(S.a.disc/lg),d:'média até 15h',g:null,ref:'discagens ÷ horas logadas'},
+   {k:'cpc',l:'CPC',v:n(S.a.cpc),d:rel(S.a.cpc/S.ao.cpc-1),g:S.a.cpc>=S.ao.cpc,ref:'pessoa certa'},
+   {k:'conv',l:'Acordos por operador-hora',v:(S.a.ac/lg).toLocaleString('pt-BR',{maximumFractionDigits:2,minimumFractionDigits:2}),d:'média até 15h',g:null,ref:'acordos ÷ horas logadas'},
+   {k:'alo',l:'Taxa de alô',v:pc(S.alo),d:pp(S.alo-S.aloO),g:S.alo>=S.aloO,ref:'alô ÷ discagens'},
+   {k:'hit',l:'Hit rate',v:pc(S.hit),d:pp(S.hit-S.hitO),g:S.hit>=S.hitO,ref:'CPC ÷ alô'}];
+  document.getElementById('akpis').innerHTML=kcards(K);
+  // campanhas
+  let tr='<thead><tr><th>Campanha</th><th>Discagens</th><th>Alô</th><th>Hit rate</th><th>Conversão</th><th>Acordos</th><th>Esperado</th><th>% esperado</th><th>Projeção</th><th>Meta</th></tr></thead><tbody>';
+  CAMP.forEach(c=>{const t={disc:0,alo:0,cpc:0,ac:0};HOJE.forEach((hs,i)=>{if(OPS[i].c!==c)return;hs.slice(0,DONE).forEach(x=>{t.disc+=x.disc;t.alo+=x.alo;t.cpc+=x.cpc;t.ac+=x.ac})});const e=c.meta*FRAC,p=t.ac/e,pr=t.ac/FRAC;
+    tr+=`<tr class="${camp===c.id?'sel':''}"><td>${esc(cn(c.id))}</td><td>${n(t.disc)}</td><td>${pc(t.alo/t.disc)}</td><td>${pc(t.cpc/t.alo)}</td><td>${pc(t.ac/t.cpc)}</td><td>${n(t.ac)}</td><td>${n(e)}</td><td class="${cls(p)}">${pc(p,0)}</td><td class="${pr>=c.meta?'ok':'low'}">${n(pr)}</td><td>${n(c.meta)}</td></tr>`});
+  document.getElementById('ctab').innerHTML=tr+'</tbody>';
+  // hora a hora
+  let cum=0,cumM=0,cumW=0,h='<thead><tr><th>Hora</th><th>Logados</th><th>Discagens</th><th>Disc./op.</th><th>Alô</th><th>Hit rate</th><th>CPC</th><th>Conversão</th><th>Acordos</th><th>Acumulado</th><th>Meta acum.</th><th>Diferença</th></tr></thead><tbody>';
+  HRS.forEach((hr,i)=>{cumW+=W[i];const mA=S.meta*cumW/WSUM;const lgd=Math.round(ALOG[i]*share());
+    if(i>=DONE){h+=`<tr class="fut"><td>${hr}h</td><td>${Math.round(APLAN[i]*share())} na escala</td><td colspan="7">ainda não aconteceu</td><td></td><td>${n(mA)}</td><td></td></tr>`;return}
+    const t=hourAtivo(HOJE,i);cum+=t.ac;const d=Math.round(cum-mA);
+    h+=`<tr><td>${hr}h</td><td>${lgd}</td><td>${n(t.disc)}</td><td>${n(t.disc/lgd)}</td><td>${pc(t.alo/t.disc)}</td><td>${pc(t.cpc/t.alo)}</td><td>${n(t.cpc)}</td><td>${pc(t.ac/t.cpc)}</td><td>${n(t.ac)}</td><td>${n(cum)}</td><td>${n(mA)}</td><td class="${d>=0?'ok':'low'}">${d>0?'+':d<0?'−':''}${n(Math.abs(d))}</td></tr>`});
+  h+=`<tr class="tot"><td>Até 15h</td><td></td><td>${n(S.a.disc)}</td><td></td><td>${pc(S.alo)}</td><td>${pc(S.hit)}</td><td>${n(S.a.cpc)}</td><td>${pc(S.conv)}</td><td>${n(S.a.ac)}</td><td>${n(S.a.ac)}</td><td>${n(S.esp)}</td><td class="${S.a.ac>=S.esp?'ok':'low'}">${S.a.ac>=S.esp?'+':'−'}${n(Math.abs(S.a.ac-S.esp))}</td></tr>`;
+  document.getElementById('atab').innerHTML=h+'</tbody>';
+  document.getElementById('ah-sub').textContent=camp==='all'?'todas as campanhas':cn(camp);
+  drawB();
+}
+function kcards(K){return K.map(x=>`<div class="card"><div class="k-top"><span>${x.l}</span><button class="i" data-k="${x.k}" aria-label="Fórmula de ${x.l}">i</button></div><div class="k-val${x.bad?' bad':''}">${x.v}</div><div class="k-foot">${x.g===null?`<span>${x.d}</span>`:`<span class="${x.g?'up':'dn'}">${x.d.startsWith('−')?'▼':'▲'} ${x.d} <span style="color:var(--fnt)">vs ontem</span></span>`}<span>${x.ref}</span></div></div>`).join('')}
+const bsvg=document.getElementById('bchart');
+function axes(svg,w,h,pl,pt,ih,mx,step,fmt){let s='';for(let t=0;t<=mx+1e-9;t+=step){const y=pt+ih-ih*t/mx;s+=`<line x1="${pl}" x2="${w-6}" y1="${y}" y2="${y}" stroke="${C('#2C3136')}"/><text x="${pl-6}" y="${y+4}" fill="${C('#6B7178')}" font-size="11" text-anchor="end">${fmt(t)}</text>`}return s}
+function drawB(){const w=bsvg.clientWidth,h=bsvg.clientHeight;if(!w)return;const pl=38,pt=12,pb=20,iw=w-pl-6,ih=h-pt-pb,bw=iw/12;
+  let c=0,co=0,cw=0;const hoje=[],ont=[],met=[];HRS.forEach((_,i)=>{cw+=W[i];met.push(S.meta*cw/WSUM);co+=hourAtivo(ONTEM,i).ac;ont.push(co);if(i<DONE){c+=hourAtivo(HOJE,i).ac;hoje.push(c)}});
+  const mx=Math.ceil(Math.max(S.meta,S.proj,co)/100)*100,X=i=>pl+(i+1)*bw,Y=v=>pt+ih-ih*v/mx;
+  let s=axes(bsvg,w,h,pl,pt,ih,mx,100,n);HRS.forEach((hr,i)=>s+=`<text x="${X(i)}" y="${h-5}" fill="${C('#6B7178')}" font-size="11" text-anchor="middle">${hr+1}h</text>`);
+  const pl2=a=>a.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+  s+=`<polyline fill="none" stroke="${C('#9AA0A6')}" stroke-width="1.5" stroke-dasharray="6 3" points="${pl2(met)}"/><polyline fill="none" stroke="${C('#C9CDD2')}" stroke-width="1.5" stroke-dasharray="4 3" points="${pl2(ont)}"/>`;
+  const rate=S.a.ac/FRAC,proj=HRS.map((_,i)=>{let ww=0;for(let j=0;j<=i;j++)ww+=W[j];return rate*ww/WSUM}).slice(DONE-1);
+  s+=`<polyline fill="none" stroke="${C('#5B8DEF')}" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round" points="${proj.map((v,k)=>`${X(DONE-1+k)},${Y(v)}`).join(' ')}"/>`;
+  s+=`<polyline fill="none" stroke="${C('#5B8DEF')}" stroke-width="2.5" points="${pl2(hoje)}"/>`;hoje.forEach((v,i)=>s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${C('#5B8DEF')}"><title>até ${HRS[i]+1}h: ${n(v)} acordos (meta ${n(met[i])})</title></circle>`);
+  s+=`<text x="${X(11)-4}" y="${Y(S.meta)-6}" fill="${C('#9AA0A6')}" font-size="11" text-anchor="end">meta ${n(S.meta)}</text><text x="${X(11)-4}" y="${Y(S.proj)+(S.proj>S.meta?-18:16)}" fill="${C('#5B8DEF')}" font-size="11" text-anchor="end">projeção ${n(S.proj)}</text>`;
+  bsvg.setAttribute('viewBox',`0 0 ${w} ${h}`);bsvg.innerHTML=s}
+new ResizeObserver(drawB).observe(bsvg);
+
+function recTab(){
+  const d=RD.slice(0,DONE),A=S.r.atd,wa=k=>d.reduce((a,x)=>a+x[k]*x.atd,0)/A,tma=wa('tma'),tme=wa('tme'),oc=d.reduce((a,x)=>a+x.tma*x.atd,0)/60/(S.r.log-S.r.pau);
+  const prevSum=PREV.slice(0,DONE).reduce((a,b)=>a+b,0),gaps=d.filter(x=>x.disp<x.nec).length,absH=ABS.f*ABS.hf*60+ABS.atr+ABS.sai,ab=absH/S.r.esc,shr=1-(S.r.log-S.r.pau)/S.r.esc;
+  const tR=Math.round(tma),hR=Math.round(wa('hold')),pR=Math.round(wa('pos')),fR=tR-hR-pR;
+  const K=[
+   {k:'prev',l:'Recebidas',v:n(S.r.rec),d:`${rel(S.r.rec/prevSum-1)} do previsto`,g:null,ref:`previsto ${n(prevSum)}`},
+   {k:'ns',l:'Nível de serviço',v:pc(S.ns),d:pp(S.ns-S.nsO),g:S.ns>=S.nsO,ref:'meta 80%',bad:S.ns<.8},
+   {k:'ab',l:'Abandono',v:pc(S.ab),d:pp(S.ab-S.abO),g:S.ab<=S.abO,ref:'sem abandono curto'},
+   {k:'tma',l:'TMA',v:`${Math.floor(tR/60)}min${String(tR%60).padStart(2,'0')}s`,d:'falado + espera + pós',g:null,ref:''},
+   {k:'tme',l:'TME',v:`${Math.round(tme)}s`,d:'tempo médio de espera',g:null,ref:''},
+   {k:'oc',l:'Ocupação',v:pc(oc),d:'atendimento ÷ logado sem pausa',g:null,ref:'ideal 80 a 88%',bad:oc>.92},
+   {k:'cf',l:'Conformidade',v:pc(S.cf),d:pp(S.cf-S.cfO),g:S.cf>=S.cfO,ref:'meta 90%',bad:S.cf<.9},
+   {k:'ad',l:'Aderência',v:pc(S.ad),d:pp(S.ad-S.adO),g:S.ad>=S.adO,ref:'meta 85%',bad:S.ad<.85},
+   {k:'abs',l:'Absenteísmo',v:pc(ab),d:`${f1(absH/60)} h de ${f1(S.r.esc/60)} h escaladas`,g:null,ref:'faltas, atrasos e saídas'},
+   {k:'shr',l:'Shrinkage',v:pc(shr),d:`planejado ${pc(SHR,0)}`,g:null,ref:'escalado fora da posição',bad:shr>SHR}];
+  document.getElementById('rkpis').innerHTML=kcards(K);
+  let h='<thead><tr><th>Hora</th><th>Previsto</th><th>Recebidas</th><th>Desvio</th><th>NS 20s</th><th>Abandono</th><th>TMA</th><th>TME</th><th>Escala</th><th>Logados</th><th>Disponíveis</th><th>Na posição</th><th>Conformidade</th><th>Aderência</th><th>Ocupação</th></tr></thead><tbody>';
+  RD.forEach((x,i)=>{if(x.fut){h+=`<tr class="fut"><td>${HRS[i]}h</td><td>${n(x.p)}</td><td colspan="6">ainda não aconteceu</td><td class="${x.esc<x.escN?'low':''}">${x.esc}</td><td colspan="2">precisa de ${x.escN} na escala</td><td>${x.nec}</td><td></td><td></td><td></td></tr>`;return}
+    h+=`<tr><td>${HRS[i]}h</td><td>${n(x.p)}</td><td>${n(x.rec)}</td><td>${rel(x.rec/x.p-1)}</td><td class="${x.ns<.8?'low':''}">${pc(x.ns)}</td><td>${pc(x.ab)}</td><td>${x.tma}s</td><td>${x.tme}s</td><td>${x.esc}</td><td>${f1(x.log)}</td><td class="${x.disp<x.nec?'low':''}">${f1(x.disp)}</td><td>${x.nec}</td><td class="${x.cf<.9?'low':''}">${pc(x.cf)}</td><td class="${x.ad<.85?'low':''}">${pc(x.ad)}</td><td>${pc(x.oc)}</td></tr>`});
+  h+=`<tr class="tot"><td>Até 15h</td><td>${n(prevSum)}</td><td>${n(S.r.rec)}</td><td>${rel(S.r.rec/prevSum-1)}</td><td class="${S.ns<.8?'low':''}">${pc(S.ns)}</td><td>${pc(S.ab)}</td><td>${tR}s</td><td>${Math.round(tme)}s</td><td></td><td></td><td></td><td></td><td>${pc(S.cf)}</td><td>${pc(S.ad)}</td><td>${pc(oc)}</td></tr>`;
+  document.getElementById('rtab').innerHTML=h+'</tbody>';
+  T.rec={tma,tme,oc,gaps,absH,ab,shr,tR,hR,pR,fR};drawD();
+}
+const dsvg=document.getElementById('dchart');
+function drawD(){const w=dsvg.clientWidth,h=dsvg.clientHeight;if(!w)return;const pl=34,pt=12,pb=20,iw=w-pl-6,ih=h-pt-pb,bw=iw/12;
+  const mx=Math.ceil(Math.max(...RD.map(x=>Math.max(x.nec,x.fut?x.esc*(1-SHR):x.disp)))/5)*5,Y=v=>pt+ih-ih*v/mx;
+  let s=axes(dsvg,w,h,pl,pt,ih,mx,5,v=>v);
+  RD.forEach((x,i)=>{const X=pl+i*bw,v=x.fut?x.esc*(1-SHR):x.disp,low=v<x.nec;
+    s+=`<rect x="${X+bw*.2}" y="${Y(v)}" width="${bw*.6}" height="${pt+ih-Y(v)}" rx="3" fill="${low?C('#EF5350'):x.fut?C('#3A4046'):C('#5B8DEF')}"><title>${HRS[i]}h: ${x.fut?'escala '+x.esc+' × '+pc(1-SHR,0)+' = '+f1(v)+' na posição':'disponíveis '+f1(v)+' (logados sem pausa)'} · necessários na posição ${x.nec}</title></rect>`;
+    s+=`<line x1="${X+bw*.1}" x2="${X+bw*.9}" y1="${Y(x.nec)}" y2="${Y(x.nec)}" stroke="${C('#E8EAED')}" stroke-width="2"/>`;
+    s+=`<text x="${X+bw/2}" y="${h-5}" fill="${C('#6B7178')}" font-size="11" text-anchor="middle">${HRS[i]}h</text>`});
+  const nx=pl+DONE*bw;s+=`<line x1="${nx}" x2="${nx}" y1="${pt}" y2="${pt+ih}" stroke="${C('#9AA0A6')}" stroke-dasharray="2 3"/><text x="${nx+4}" y="${pt+9}" fill="${C('#9AA0A6')}" font-size="11">agora</text>`;
+  dsvg.setAttribute('viewBox',`0 0 ${w} ${h}`);dsvg.innerHTML=s}
+new ResizeObserver(drawD).observe(dsvg);
+
+// ---------- Diário de bordo ----------
+const LSD='cdi-demo-diario';
+let MY=[];try{const v=JSON.parse(localStorage.getItem(LSD)||'[]');if(Array.isArray(v))MY=v.filter(o=>o&&typeof o.h==='string'&&/^\d\d:\d\d$/.test(o.h)).slice(0,50)}catch(e){}
+function autoOc(){
+  const L=[],nsBad=RD.filter(x=>!x.fut&&x.ns<.8);
+  L.push({h:'08:05',a:'WFM',t:`Abertura do turno: ${FALTAS.Ativo[1]+FALTAS.Receptivo[1]-FALTAS.Ativo[0]-FALTAS.Receptivo[0]} de ${FALTAS.Ativo[1]+FALTAS.Receptivo[1]} pessoas logadas, ${FALTAS.Ativo[0]+FALTAS.Receptivo[0]} faltas avisadas.`,c:'Supervisão avisada; 1 operador do ativo cobre o receptivo das 10h às 12h.',s:'Resolvida'});
+  nsBad.forEach((x,k)=>L.push({h:`${String(HRS[x.h]).padStart(2,'0')}:55`,a:'Receptivo',t:`Nível de serviço fechou a hora em ${pc(x.ns)}: ${n(x.rec)} recebidas para ${n(x.p)} previstas, ${f1(x.disp)} pessoas disponíveis para ${x.nec} necessárias na posição.`,c:['Pausas do intervalo seguinte remanejadas para depois do pico.','Ativo cedeu 2 operadores para a fila por 1 hora.','Operador multiskill puxado do ativo e pausa do café adiada em 15 minutos.'][k%3],s:'Resolvida'}));
+  const rp=T.rota.map((r,i)=>({l:ROTA[i].l,p:r.f/r.alo})).sort((a,b)=>b.p-a.p),avg=(T.cz[3]+T.cz[4])/S.a.alo;
+  if(rp[0].p>=avg*1.5)L.push({h:'11:20',a:'Telefonia',t:`${rp[0].l} com ${pc(rp[0].p)} dos alôs mudos ou derrubados (média ${pc(avg)}).`,c:'Chamado aberto com a operadora; tráfego da rota reduzido pela metade.',s:'Em acompanhamento'});
+  const ow=T.orig.map((o,i)=>({l:ORIG[i].l,h:o.cpc/o.alo})).sort((a,b)=>a.h-b.h)[0];
+  L.push({h:'13:10',a:'Ativo',t:`Hit rate de telefones de ${ow.l.toLowerCase()} em ${pc(ow.h)}, contra ${pc(S.hit)} no geral.`,c:'Mailing reordenado: telefones de cadastro primeiro a partir das 13h30.',s:'Em acompanhamento'});
+  L.push({h:'14:50',a:'Ativo',t:`Parcial das 15h: ${n(S.a.ac)} acordos para ${n(S.esp)} esperados; projeção de ${n(S.proj)} para meta de ${n(S.meta)}.`,c:'Print do resumo enviado à gerência.',s:'Resolvida'});
+  return L;
+}
+function diario(){
+  const st=(ok,warn)=>ok?['Dentro do esperado','var(--green)']:warn?['Atenção','var(--gray)']:['Alerta','var(--red)'];
+  const rp=T.rota.map(r=>r.f/r.alo),avg=(T.cz[3]+T.cz[4])/S.a.alo,badR=rp.some(p=>p>=avg*1.5);
+  const A=[
+    ['Ativo',st(S.a.ac>=S.esp,S.a.ac>=S.esp*.95),`<b>${n(S.a.ac)}</b> acordos para ${n(S.esp)} esperados. Projeção <b>${n(S.proj)}</b>.`],
+    ['Receptivo',st(S.ns>=.8&&RD.filter(x=>!x.fut&&x.ns<.8).length<2,S.ns>=.8),`NS <b>${pc(S.ns)}</b>, ${RD.filter(x=>!x.fut&&x.ns<.8).length} horas abaixo de 80%. Abandono <b>${pc(S.ab)}</b>.`],
+    ['WFM',st(S.cf>=.92&&S.ad>=.85,S.cf>=.9&&S.ad>=.85),`Conformidade <b>${pc(S.cf)}</b>, aderência <b>${pc(S.ad)}</b>, absenteísmo <b>${pc(T.rec.ab)}</b>. ${T.rec.gaps} horas com menos gente na posição que o necessário.`],
+    ['Telefonia',st(!badR,false),`Falha de linha <b>${pc(T.linha)}</b>. ${badR?'Uma rota acima de 1,5 vez a média.':'Rotas dentro da média.'}`]];
+  document.getElementById('areas').innerHTML=A.map(([a,[l,c],t])=>`<div class="card area"><div class="k-top"><span class="atag"><i class="dot" style="background:${AREAS[a]}"></i>${a}</span></div><div class="st" style="margin-top:8px"><i class="dot" style="background:${c}"></i>${l}</div><p>${t}</p></div>`).join('');
+  const all=[...autoOc().map(o=>({...o,auto:true})),...MY.map((o,i)=>({...o,idx:i}))].sort((a,b)=>a.h.localeCompare(b.h));
+  const pos=hm=>{const[hh,mm]=hm.split(':').map(Number);return Math.max(0,Math.min(100,((hh+mm/60)-8)/12*100))};
+  let tl='<div class="ax"></div><div class="done" style="width:'+pos('15:00')+'%"></div><div class="now" style="left:'+pos('15:00')+'%"></div>';
+  for(let h=8;h<=20;h+=2)tl+=`<span class="hr" style="left:${pos(String(h).padStart(2,'0')+':00')}%">${h}h</span>`;
+  all.forEach((o,i)=>tl+=`<span class="mk" style="left:${pos(o.h)}%;top:${i%2?6:30}px;background:${AREAS[o.a]||C('#9AA0A6')}" title="${esc(o.h+' · '+o.a+': '+o.t)}">${i+1}</span>`);
+  document.getElementById('tline').innerHTML=tl;
+  document.getElementById('oclog').innerHTML=all.map((o,i)=>`<div class="oc"><span class="num" style="background:${AREAS[o.a]||C('#9AA0A6')}">${i+1}</span><span class="hh">${esc(o.h)}</span><div class="tx"><b>${esc(o.a)}</b> · ${esc(o.t)}${o.c?`<p><span>Ação:</span> ${esc(o.c)}</p>`:''}</div><span>${o.auto?'':`<button class="rm" data-rm="${o.idx}">remover</button> `}<span class="pill ${o.s==='Em acompanhamento'?'open':''}">${esc(o.s)}</span></span></div>`).join('');
+  const pend=all.filter(o=>o.s==='Em acompanhamento');
+  document.getElementById('turno').textContent=
+`Passagem de turno · 15h · dados fictícios
+Ativo: ${n(S.a.ac)} acordos para ${n(S.esp)} esperados (meta do dia ${n(S.meta)}, projeção ${n(S.proj)}). Alô ${pc(S.alo)}, hit rate ${pc(S.hit)}, conversão ${pc(S.conv)}.
+Receptivo: ${n(S.r.rec)} recebidas, NS ${pc(S.ns)}, abandono ${pc(S.ab)}, TMA ${T.rec.tR}s.
+WFM: conformidade ${pc(S.cf)}, aderência ${pc(S.ad)}, absenteísmo do receptivo ${pc(T.rec.ab)} em horas, ${FALTAS.Ativo[0]+FALTAS.Receptivo[0]} faltas no turno, ${T.rec.gaps} horas com menos gente na posição que o necessário.
+Telefonia: falha de linha ${pc(T.linha)}, caixa postal não detectada ${pc(T.cxp)}.
+Pendências (${pend.length}): ${pend.length?pend.map(o=>o.a+' · '+o.t).join(' | '):'nenhuma'}`;
+}
+document.getElementById('of-a').innerHTML=Object.keys(AREAS).map(a=>`<option>${a}</option>`).join('');
+document.getElementById('of-h').value='15:00';
+document.getElementById('ocform').addEventListener('submit',e=>{e.preventDefault();const h=document.getElementById('of-h').value,t=document.getElementById('of-t').value.trim();if(!/^\d\d:\d\d$/.test(h)||!t)return;
+  MY.push({h,a:document.getElementById('of-a').value,t:t.slice(0,140),c:document.getElementById('of-c').value.trim().slice(0,140),s:document.getElementById('of-s').value});
+  try{localStorage.setItem(LSD,JSON.stringify(MY))}catch(err){}document.getElementById('of-t').value='';document.getElementById('of-c').value='';diario()});
+document.getElementById('oclog').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;MY.splice(+b.dataset.rm,1);try{localStorage.setItem(LSD,JSON.stringify(MY))}catch(err){}diario()});
+document.getElementById('copyt').addEventListener('click',async()=>{const m=document.getElementById('copied');try{await navigator.clipboard.writeText(document.getElementById('turno').textContent);m.textContent='Copiado.'}catch(e){m.textContent='Não deu para copiar aqui; selecione o texto acima.'}});
+
+// ---------- Estratégia ----------
+let ev='dia';
+const DOW=['Seg','Ter','Qua','Qui','Sex','Sáb'];
+const dr=rng(707);
+const WEEK=DOW.map((d,i)=>({d,alo:[.33,.31,.31,.30,.28,.24][i]+(dr()-.5)*.01,hit:[.47,.49,.50,.49,.47,.44][i]+(dr()-.5)*.01,conv:[.078,.089,.091,.085,.079,.068][i]+(dr()-.5)*.004}));
+const MDAYS=31,TODAY=14,WE=new Set([5,6,12,13,19,20,26,27]);
+const MONTH=Array.from({length:MDAYS},(_,i)=>{const d=i+1;if(WE.has(d))return null;let v=1;if(d>=5&&d<=9)v=1.32-(d-5)*.04;else if(d>=20&&d<=22)v=1.22;else if(d>=26)v=.86;else if(d<=2)v=.92;return+(v*(.94+.12*dr())).toFixed(3)});
+const DU=MONTH.filter(v=>v!=null).length,DUP=MONTH.slice(0,TODAY-1).filter(v=>v!=null).length;
+function sug(x){return`<article class="sg-c"><span class="atag"><i class="dot" style="background:${AREAS[x.a]}"></i>${x.a}</span><h3>${x.t}</h3><dl><dt>Evidência</dt><dd>${x.e}</dd><dt>Ação</dt><dd>${x.c}</dd>${x.g?`<dt>Ganho estimado</dt><dd>${x.g}</dd>`:''}</dl></article>`}
+function estrategia(){
+  const conv=S.conv,rest=(1-FRAC)/FRAC;let out='';
+  if(ev==='dia'){
+    const rp=T.rota.map((r,i)=>({l:ROTA[i].l,alo:r.alo,p:r.f/r.alo})),worst=rp.slice().sort((a,b)=>b.p-a.p)[0],oth=rp.filter(r=>r!==worst),po=oth.reduce((a,r)=>a+r.p*r.alo,0)/oth.reduce((a,r)=>a+r.alo,0);
+    const gR=worst.alo*(worst.p-po)*S.hit*conv*rest;
+    const o=T.orig.map((x,i)=>({l:ORIG[i].l,alo:x.alo,h:x.cpc/x.alo})),cad=o[0],bur=o[1],gB=.3*bur.alo*(cad.h-bur.h)*conv*rest;
+    const td=T.hh.slice(0,DONE).map((v,i)=>({h:HRS[i],v:v.h})),best=td.slice().sort((a,b)=>b.v-a.v)[0],wst=td.slice().sort((a,b)=>a.v-b.v)[0];
+    const gap=RD.filter(x=>x.fut&&x.esc<x.escN),cmp=CAMP.map(c=>{let ac=0;HOJE.forEach((hs,i)=>{if(OPS[i].c===c)ac+=hs.slice(0,DONE).reduce((a,b)=>a+b.ac,0)});return{id:c.id,p:ac/(c.meta*FRAC),proj:ac/FRAC,meta:c.meta}}).sort((a,b)=>a.p-b.p)[0];
+    out+=`<div class="ctx"><span>Hoje: <b>segunda-feira de exemplo</b></span><span>Foto das <b>15h</b></span><span>Projeção <b>${n(S.proj)}</b> para meta de <b>${n(S.meta)}</b></span></div><div class="sugs">`;
+    out+=sug({a:'Telefonia',t:`Tirar tráfego da ${worst.l} até a operadora resolver`,e:`<b>${pc(worst.p)}</b> dos alôs da ${worst.l} ficam mudos ou caem, contra <b>${pc(po)}</b> nas outras rotas.`,c:`Mandar as discagens da ${worst.l} para as outras rotas e cobrar o chamado aberto às 11h20.`,g:`<b>+${n(gR)}</b> acordos até as 20h, se a ${worst.l} ficar igual às outras.`});
+    out+=sug({a:'Ativo',t:'Ligar primeiro para os telefones do cadastro',e:`Hit rate do cadastro <b>${pc(cad.h)}</b> contra <b>${pc(bur.h)}</b> dos telefones de bureau (${n(bur.alo)} alôs hoje).`,c:'Reordenar o mailing: cadastro e referência antes do bureau nas próximas horas.',g:`<b>+${n(gB)}</b> acordos até as 20h, trocando 30% dos alôs de bureau por cadastro.`});
+    out+=sug({a:'Receptivo',t:gap.length?`Reforçar a fila às ${gap.map(x=>HRS[x.h]+'h').join(', ')}`:'Escala da tarde cobre a previsão',e:gap.length?gap.map(x=>`${HRS[x.h]}h: ${x.esc} na escala para ${x.escN} necessários`).join('; ')+`, já contando ${pc(SHR,0)} de shrinkage.`:`Nenhuma hora da tarde com escala abaixo do necessário, já contando ${pc(SHR,0)} de shrinkage.`,c:gap.length?`Passar ${Math.max(...gap.map(x=>x.escN-x.esc))} operadores do ativo para a fila nessas horas e segurar pausas até o pico passar.`:'Manter as pausas como estão.',g:gap.length?'NS acima de 80% nessas horas, se o volume vier como previsto.':''});
+    out+=sug({a:'Ativo',t:cmp.p>=1?`${esc(cn(cmp.id))} é a campanha com menos folga`:`Atenção à ${esc(cn(cmp.id))}`,e:cmp.p>=1?`Todas estão acima do esperado. A ${esc(cn(cmp.id))} está em <b>${pc(cmp.p,0)}</b>, com projeção de <b>${n(cmp.proj)}</b> para meta de <b>${n(cmp.meta)}</b>.`:`É a campanha mais longe da meta: <b>${pc(cmp.p,0)}</b> do esperado até agora, projeção de <b>${n(cmp.proj)}</b> para meta de <b>${n(cmp.meta)}</b>.`,c:`Feedback rápido com os operadores dela abaixo de 90% no ranking. A melhor hora de hit hoje foi ${best.h}h (${pc(best.v)}) e a pior ${wst.h}h (${pc(wst.v)}).`,g:''});
+    out+='</div>';
+  }else if(ev==='semana'){
+    const DN={Seg:'a segunda',Ter:'a terça',Qua:'a quarta',Qui:'a quinta',Sex:'a sexta',Sáb:'o sábado'};const bc=WEEK.slice().sort((a,b)=>b.conv-a.conv).slice(0,2).sort((a,b)=>DOW.indexOf(a.d)-DOW.indexOf(b.d)),wa=WEEK.slice(0,5).sort((a,b)=>a.alo-b.alo)[0];
+    const hm=HEAT.map((r,i)=>({d:DAYS[i],v:Math.max(...r.filter(v=>v!=null)),h:HRS[r.indexOf(Math.max(...r.filter(v=>v!=null)))],t:r.reduce((a,b)=>a+(b||0),0)})).sort((a,b)=>b.t-a.t);
+    const mx={alo:Math.max(...WEEK.map(x=>x.alo)),hit:Math.max(...WEEK.map(x=>x.hit)),conv:Math.max(...WEEK.map(x=>x.conv))};
+    out+=`<section class="card" style="margin-bottom:12px"><div class="h"><h2>Ativo por dia da semana</h2><div class="sp"></div><small>média das últimas 4 semanas</small></div><div class="wk"><span class="hd"></span><span class="hd">Taxa de alô</span><span class="hd">Hit rate</span><span class="hd">Conversão</span>${WEEK.map(x=>`<span>${x.d}</span>${['alo','hit','conv'].map(k=>`<span class="cl"><span><i class="${x[k]===mx[k]?'best':''}" style="width:${x[k]/mx[k]*100}%"></i></span><span>${pc(x[k])}</span></span>`).join('')}`).join('')}</div></section><div class="sugs">`;
+    out+=sug({a:'Ativo',t:`Mailing de renegociação n${DN[bc[0].d]} e n${DN[bc[1].d]}`,e:`Conversão de <b>${pc(bc[0].conv)}</b> e <b>${pc(bc[1].conv)}</b>, contra <b>${pc(WEEK.reduce((a,x)=>a+x.conv,0)/6)}</b> na média da semana.`,c:'Guardar os lotes de maior valor e as ofertas de renegociação para esses dois dias.',g:''});
+    out+=sug({a:'WFM',t:`Escala reforçada n${DN[hm[0].d]} de manhã`,e:`É o dia com mais chamadas no receptivo; o pico é às <b>${hm[0].h}h</b>, com <b>${n(hm[0].v)}</b> chamadas em média.`,c:'Evitar folgas e treinamentos nesse dia; pausas só depois das 11h.',g:''});
+    out+=sug({a:'Ativo',t:`Usar ${DN[wa.d]} à tarde para feedback e treinamento`,e:`Menor taxa de alô entre os dias úteis: <b>${pc(wa.alo)}</b>, contra <b>${pc(WEEK.slice(0,5).reduce((a,x)=>a+x.alo,0)/5)}</b> na média.`,c:'Concentrar feedbacks individuais e reciclagem nesse dia, quando cada hora fora do discador custa menos.',g:''});
+    out+=sug({a:'Receptivo',t:'Sábado com turno curto e fila única',e:`Sábado recebe cerca de <b>${pc(HEAT[5].reduce((a,v,j)=>a+(v||0),0)/HEAT[0].reduce((a,v,j)=>a+(HEAT[5][j]!=null?v:0),0),0)}</b> do volume da segunda no mesmo horário e fecha às 14h.`,c:'Escalar só o receptivo no sábado e deixar o ativo para os dias úteis.',g:''});
+    out+='</div>';
+  }else{
+    const metaM=S.meta*DU,realiz=Math.round(S.meta*DUP*.985),ate=realiz+S.a.ac,rest2=DU-DUP-1,need=(metaM-realiz-S.proj)/Math.max(1,rest2),pace=(realiz)/Math.max(1,DUP);
+    const pk=MONTH.map((v,i)=>({d:i+1,v})).filter(x=>x.v!=null),avg=pk.reduce((a,x)=>a+x.v,0)/pk.length,mxv=Math.max(...pk.map(x=>x.v));
+    const top=pk.slice().sort((a,b)=>b.v-a.v).slice(0,3).map(x=>x.d).sort((a,b)=>a-b);
+    out+=`<div class="ctx"><span>Dia útil <b>${DUP+1} de ${DU}</b></span><span>Meta do mês <b>${n(metaM)}</b> acordos</span><span>Feito até ontem <b>${n(realiz)}</b> · hoje até 15h <b>${n(S.a.ac)}</b></span><span>Precisa de <b>${n(need)}</b> por dia útil restante, média até aqui <b>${n(pace)}</b></span></div>
+    <section class="card" style="margin-bottom:12px"><div class="h"><h2>Conversão do ativo por dia do mês</h2><div class="sp"></div><small>índice, média de 3 meses = 1,00 · contorno = hoje</small></div>
+    <div class="strip">${MONTH.map((v,i)=>v==null?`<i class="we" style="height:6%" title="dia ${i+1}: fim de semana"></i>`:`<i class="${i+1===TODAY?'td':''} ${v>=avg*1.15?'pk':''}" style="height:${v/mxv*100}%" title="dia ${i+1}: ${v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}"></i>`).join('')}</div>
+    <div class="sx">${MONTH.map((_,i)=>`<span>${i+1}</span>`).join('')}</div>
+    <div class="phase"><div><b>Dias 1 a 4</b>Antes do salário: alô bom, pouco dinheiro.</div><div><b>Dias 5 a 9</b>Depois do quinto dia útil: pico de acordos à vista.</div><div><b>Dias 10 a 19</b>Meio do mês: régua por faixa de atraso e renegociação.</div><div><b>Dia 20 em diante</b>Adiantamento e fechamento: promessas e quebras.</div></div></section><div class="sugs">`;
+    out+=sug({a:'Ativo',t:'Concentrar acordos à vista nos dias de pico',e:`Dias ${top.join(', ')} têm conversão <b>${pc(mxv/avg-1,0)}</b> acima da média do mês.`,c:'Programar os lotes de maior valor e as ofertas de desconto à vista para esses dias.',g:''});
+    out+=sug({a:'Ativo',t:need>pace?'Ritmo abaixo do necessário para a meta do mês':'Ritmo suficiente para a meta do mês',e:`Precisa de <b>${n(need)}</b> acordos por dia útil daqui para frente; a média até ontem foi <b>${n(pace)}</b>.`,c:need>pace?'Antecipar o mailing do dia 20 e reforçar o ativo nos dias de pico restantes.':'Manter a régua e usar a folga para testar oferta nova em um lote pequeno.',g:need>pace?`Faltam cerca de <b>${n((need-pace)*rest2)}</b> acordos no ritmo atual.`:''});
+    out+=sug({a:'Ativo',t:'Campanha de quebra de acordo na última semana',e:'Promessas feitas nos dias 5 a 9 vencem no fim do mês; a conversão dos últimos dias é a menor do mês.',c:'Separar um lote só com promessas vencidas e ligar nos dias 26 a 31.',g:''});
+    out+=sug({a:'WFM',t:'Planejar folgas e treinamentos nos dias 10 a 19',e:'É o trecho do mês sem pico de conversão nem de volume.',c:'Concentrar férias, banco de horas e reciclagem nesses dias.',g:''});
+    out+='</div>';
+  }
+  document.getElementById('estr').innerHTML=out;
+}
+document.getElementById('eseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ev=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));estrategia()});
+
+Object.assign(INFO,{
+  'ad-at':()=>({t:'Conformidade do ativo',f:'horas logadas ÷ horas escaladas',c:`${ALOG.slice(0,DONE).reduce((a,b)=>a+b,0)} ÷ ${APLAN.slice(0,DONE).reduce((a,b)=>a+b,0)} horas`,p:'Inclui a escala menor do almoço. Faltas entram como horas não logadas. A aderência (estado certo na hora certa) pede o registro de pausas por operador, que o arquivo do ativo desta demo não traz.'}),
+  cpc:()=>({t:'CPC',f:'contatos com a pessoa certa',c:`${n(S.a.cpc)} até 15h`,p:'Base da conversão: só um CPC pode virar acordo.'}),
+  burn:()=>({t:'Acordos acumulados',f:'projeção = acordos até agora ÷ % da curva já passada',c:`${n(S.a.ac)} ÷ ${pc(FRAC)} = ${n(S.proj)}`,p:'A meta acumulada segue a curva de discagem, com a queda do almoço. Linha cheia: hoje. Pontilhada: para onde o ritmo leva.'}),
+  ahora:()=>({t:'Hora a hora do ativo',f:'Disc./op. = discagens ÷ logados',c:'Diferença = acumulado − meta acumulada',p:'As horas depois das 15h mostram só a escala e a meta que ainda vem.'}),
+  ab:()=>({t:'Abandono',f:'(HangUp − abandonos curtos) ÷ (recebidas − abandonos curtos)',c:`(${n(S.r.hang)} − ${n(S.r.hc)}) ÷ (${n(S.r.rec)} − ${n(S.r.hc)}) = ${pc(S.ab)}`,p:'Abandono curto é quem desligou em até 5 segundos, antes de dar tempo de atender. Ele sai das duas contas, como no nível de serviço. HangUp é a chamada perdida, em grupo próprio.'}),
+  tma:()=>({t:'TMA',f:'(tempo falado + espera em linha + pós-atendimento) ÷ atendidas',c:`${T.rec.fR}s + ${T.rec.hR}s + ${T.rec.pR}s = ${T.rec.tR} segundos por atendimento`,p:'Espera em linha é quando o operador põe o cliente em espera durante o atendimento. O TMA entra no cálculo de quantas pessoas a fila precisa.'}),
+  tme:()=>({t:'TME',f:'tempo de espera na fila ÷ atendidas',c:`${Math.round(T.rec.tme)} segundos`,p:'Sobe quando falta gente logada.'}),
+  oc:()=>({t:'Ocupação',f:'atendidas × TMA ÷ tempo logado disponível (sem pausas)',c:`${n(S.r.atd)} × ${T.rec.tR}s ÷ (${n(S.r.log)} − ${n(S.r.pau)} min de pausa) = ${pc(T.rec.oc)}`,p:'Só conta o trabalho das chamadas atendidas: chamada abandonada não ocupa ninguém. Acima de 90% a equipe não respira e o TMA tende a subir. Abaixo de 75% sobra gente.'}),
+  abs:()=>({t:'Absenteísmo',f:'(faltas + atrasos + saídas antecipadas) ÷ horas escaladas',c:`(${ABS.f} faltas × ${ABS.hf} h + ${ABS.atr} min de atraso + ${ABS.sai} min de saída) ÷ ${f1(S.r.esc/60)} h = ${pc(T.rec.ab)}`,p:'Medido em horas, até as 15h, só no receptivo. Em horas, um atraso de 2 horas pesa mais que um de 5 minutos.'}),
+  shr:()=>({t:'Shrinkage',f:'1 − minutos disponíveis ÷ minutos escalados',c:`1 − (${n(S.r.log)} − ${n(S.r.pau)}) ÷ ${n(S.r.esc)} = ${pc(T.rec.shr)}`,p:`Tudo o que tira da posição quem estava na escala: pausas, faltas, atrasos e treinamento. A escala da tarde foi montada com ${pc(SHR,0)} de shrinkage.`}),
+  dim:()=>({t:'Necessários',f:'na posição = chamadas × TMA ÷ 3.600 ÷ 85% de ocupação; na escala = na posição ÷ (1 − 20% de shrinkage)',c:'arredondado para cima',p:'Na posição são as pessoas atendendo ao mesmo tempo. Para montar a escala é preciso somar o shrinkage (pausas, treinamento e faltas), senão ela sai curta. Conta simplificada para a demo; em produção usaria Erlang C com a meta 80/20.'}),
+  rhora:()=>({t:'Hora a hora do receptivo',f:'Desvio = recebidas ÷ previsto − 1; Disponíveis = logados sem pausa',c:'Vermelho: NS abaixo de 80%, conformidade abaixo de 90%, aderência abaixo de 85% ou menos gente disponível que o necessário na posição',p:'Depois das 15h a tabela mostra a escala planejada contra a escala necessária, que já soma 20% de shrinkage.'}),
+  diario:()=>({t:'Diário de bordo',f:'hora · área · ocorrência · ação · situação',c:'ativo, receptivo, WFM e telefonia',p:'Registro do que aconteceu no turno e do que foi feito. As ocorrências automáticas saem dos números da tela; as suas ficam salvas neste navegador.'})
+});
+
+// ---------- v4: O que mudou, importação, tema, título ----------
+function mudou(){
+  const nsBad=RD.filter(x=>!x.fut&&x.ns<.8).length,acd=S.a.ac/S.ao.ac-1;
+  const it=[
+    {g:S.hit>=S.hitO,t:`<b>Hit rate ${pp(S.hit-S.hitO)}</b>: ${pc(S.hit)} hoje, contra ${pc(S.hitO)} ontem.`},
+    {g:S.a.ac>=S.ao.ac,t:`<b>Acordos ${rel(acd)}</b>: ${n(S.a.ac)} até 15h, contra ${n(S.ao.ac)} ontem.`},
+    {g:S.ns>=S.nsO,t:`<b>Nível de serviço ${pp(S.ns-S.nsO)}</b>: ${pc(S.ns)}, com ${nsBad} ${nsBad===1?'hora':'horas'} abaixo de 80%.`},
+    {g:S.alo>=S.aloO,t:`<b>Taxa de alô ${pp(S.alo-S.aloO)}</b>: ${pc(S.alo)}, contra ${pc(S.aloO)} ontem.`}];
+  document.getElementById('mud').innerHTML=it.map(x=>`<li><span class="ic ${x.g?'up':'low'}">${x.g?'▲':'▼'}</span><span>${x.t}</span></li>`).join('');
+}
+function importacao(){
+  const rows=HRS.slice(0,DONE).map((h,i)=>{let disc=0;HOJE.forEach(hs=>disc+=hs[i].disc);return{h,disc,rec:RH[i].rec}});
+  rows.forEach((r,i)=>r.dl=DB.rows.filter(x=>x.h===i).length);
+  const lin=rows.length*(OPS.length+1)+DB.rows.length;
+  document.getElementById('icols').innerHTML=DCOLS.map(c=>`<code>${esc(c)}</code>`).join('');
+  document.getElementById('ikpis').innerHTML=kcards([
+    {k:'imp',l:'Arquivos carregados',v:n(rows.length),d:'das 9h00 às 15h00',g:null,ref:'1 por hora'},
+    {k:'imp',l:'Última carga',v:'15h00',d:'dados até 14h59',g:null,ref:'próxima às 16h00'},
+    {k:'imp',l:'Linhas lidas',v:n(lin),d:`${OPS.length} operadores + 1 fila + discador`,g:null,ref:''},
+    {k:'imp',l:'Erros de leitura',v:'0',d:'nenhuma linha descartada',g:null,ref:''}]);
+  let t='<thead><tr><th>Carga</th><th>Arquivo</th><th>Período</th><th>Linhas</th><th>Discagens</th><th>Recebidas</th><th>Situação</th></tr></thead><tbody>';
+  rows.slice().reverse().forEach(r=>{const hh=String(r.h+1).padStart(2,'0');t+=`<tr><td>${hh}h00</td><td>discador_seg_${hh}00.csv</td><td>${r.h}h00 às ${r.h}h59</td><td>${n(OPS.length+1+r.dl)}</td><td>${n(r.disc)}</td><td>${n(r.rec)}</td><td><span class="ok-pill">Carregado</span></td></tr>`});
+  document.getElementById('itab').innerHTML=t+'</tbody>';
+}
+// ---------- Fontes de dados ----------
+let fsel='olos';
+function fontesDef(){
+  const c0=camp;camp='all';const so=segs(ORIG),st=segs(TIPO);camp=c0;
+  const czA=split(campTot(HOJE,'A').alo-campTot(HOJE,'A').cpc,CW.A),czAo=split(campTot(ONTEM,'A').alo-campTot(ONTEM,'A').cpc,CWO.A);
+  const h0=HOJE[0][0],r0=RH[0],d0=RD[0],o0=RO[0];
+  const I='Inteiro',X='Texto',P='Percentual',D='Decimal',B='Sim/Não';
+  const r0x=drow(DB.rows[0],DUP+1),DD=['Base de origem da exportação','Código da campanha no discador','Código da tabulação, de 1 a 13','Data e hora da exportação','Rota de saída da ligação','Quantidade de chamadas (CallId) da linha','Mês de referência','Número do dia útil no mês','Tabulação do discador','Código e nome da campanha','Cliente ou carteira','Discador, Locator, URA ou Agente Digital','Autenticada ou Não Autenticada','Tentativas pedidas ao discador','Tentativas que saíram; 0 em NoDisposition','Atendidas e passadas ao operador: é o alô','Transferidas sem áudio','Transferidas que caíram ao atender','Outras interrupções da chamada','Contato com a pessoa certa','Coluna nova: telefone discado, fictício (DDD 00)'],DT=[X,I,I,X,X,I,X,I,X,X,X,X,X,I,I,I,I,I,I,I,X];
+  return [
+  {id:'olos',nm:'Arquivo do discador (layout OLOS)',aba:'Discador_base',gr:'1 linha por hora, campanha, rota, tabulação e telefone',lin:DB.rows.length,ln:`${n(DB.rows.length)} linhas de hoje, das 8h às 14h59: ${CAMP.length} campanhas, ${ROTA.length} rotas, ${TABS.length} tabulações e ${n(new Set(DB.rows.map(x=>x.f)).size)} telefones`,at:'1 arquivo por hora',cols:DCOLS.map((c,i)=>[c,DT[i],String(typeof r0x[i]==='number'&&r0x[i]>=1000?n(r0x[i]):r0x[i]),DD[i]])},
+  {id:'ativo',nm:'Produção por operador · ativo',aba:'Ativo_base',gr:'1 linha por operador e hora',lin:OPS.length*DONE+OPS.length*HRS.length,ln:`${OPS.length} operadores × ${DONE} horas de hoje + ${OPS.length} × ${HRS.length} horas de ontem`,at:'1 arquivo por hora',cols:[
+    ['Dia',X,'Hoje','Hoje ou Ontem'],['Hora',I,HRS[0],'Início da hora: 8 = das 8h00 às 8h59'],['Operador',X,OPS[0].nm,'Nome fictício do operador'],['Campanha',X,cn(OPS[0].c.id),'Campanha do operador'],
+    ['Discagens',I,n(h0.disc),'Tentativas feitas pelo discador'],['Alô',I,n(h0.alo),'Chamadas atendidas por alguém'],['CPC',I,n(h0.cpc),'Contato com a pessoa certa'],['Acordos',I,n(h0.ac),'Acordos fechados na hora'],['Até 15h',B,'Sim','Marca as horas que entram na comparação com ontem']]},
+  {id:'rec',nm:'Discador · receptivo de hoje',aba:'Receptivo',gr:'1 linha por hora (fila única)',lin:HRS.length,ln:`${HRS.length} horas, das 8h às 19h; das 15h em diante só previsto, escala e TMA previsto`,at:'1 arquivo por hora',cols:[
+    ['Hora',I,HRS[0],'Início da hora'],['Previsto',I,n(PREV[0]),'Chamadas previstas pelo dimensionamento'],['Recebidas',I,n(r0.rec),'Chamadas que entraram na fila'],['Atendidas',I,n(r0.atd),'Chamadas atendidas pelo operador'],['Atendidas até 20s',I,n(r0.att),'Atendidas em até 20 segundos'],
+    ['HangUp (perdida)',I,n(r0.hang),'Chamada perdida, em grupo próprio'],['Abandonos curtos (até 5s)',I,n(r0.hc),'Parte do HangUp: desligou em até 5 segundos'],['Announcement (anunciadora)',I,n(r0.ann),'Anunciadora, em grupo próprio'],['Minutos escalados',I,n(r0.esc),'Minutos que a escala previu'],['Minutos logados',I,n(r0.log),'Minutos que a equipe ficou logada'],
+    ['Minutos em pausa',I,n(r0.pau),'Pausas dentro do tempo logado'],['Minutos fora do estado',I,n(r0.fora),'Logado, mas fora do que a escala mandava'],['Escalados (pessoas)',I,n(ESC[0]),'Pessoas na escala da hora'],
+    ['Tempo falado (s)',I,n(d0.fal),'Média por atendida, em segundos'],['Espera em linha (s)',I,n(d0.hold),'Cliente em espera durante o atendimento'],['Pós-atendimento (s)',I,n(d0.pos),'Registro depois da ligação'],['TME (s)',I,n(d0.tme),'Tempo médio de espera na fila, em segundos'],
+    ['TMA (s)',I,n(d0.tma),'Falado + espera em linha + pós-atendimento',1],['NS 80/20',P,pc(d0.ns),'Atendidas até 20s ÷ (recebidas − abandonos curtos)',1],['Abandono',P,pc(d0.ab),'(HangUp − curtos) ÷ (recebidas − curtos)',1],
+    ['Conformidade',P,pc(d0.cf),'Minutos logados ÷ minutos escalados',1],['Aderência',P,pc(d0.ad),'(Logados − fora do estado) ÷ escalados',1],['Logados (pessoas)',D,f1(d0.log),'Minutos logados ÷ 60',1],['Disponíveis (pessoas)',D,f1(d0.disp),'(Logados − pausa) ÷ 60',1],
+    ['Necessários na posição',I,n(d0.nec),'Recebidas × TMA ÷ 3.600 ÷ 85%',1],['Escala necessária',I,n(d0.escN),'Na posição ÷ (1 − 20% de shrinkage)',1],['Ocupação',P,pc(d0.oc),'Atendidas × TMA ÷ 60 ÷ (logados − pausa)',1],['Desvio do previsto',P,pc(r0.rec/PREV[0]-1),'Recebidas ÷ previsto − 1',1]]},
+  {id:'reco',nm:'Discador · receptivo de ontem',aba:'Receptivo_ontem',gr:'1 linha por hora',lin:HRS.length,ln:`${HRS.length} horas, das 8h às 19h`,at:'1 vez por dia',cols:[
+    ['Hora',I,HRS[0],'Início da hora'],['Previsto',I,n(PREV[0]),'Chamadas previstas'],['Recebidas',I,n(o0.rec),'Chamadas que entraram na fila'],['Atendidas até 20s',I,n(o0.att),'Atendidas em até 20 segundos'],
+    ['HangUp (perdida)',I,n(o0.hang),'Chamada perdida'],['Abandonos curtos (até 5s)',I,n(o0.hc),'Desligou em até 5 segundos'],['Announcement (anunciadora)',I,n(o0.ann),'Anunciadora'],['Minutos escalados',I,n(o0.esc),'Minutos que a escala previu'],['Minutos logados',I,n(o0.log),'Minutos logados'],['Minutos fora do estado',I,n(o0.fora),'Logado, mas fora do que a escala mandava'],
+    ['NS 80/20',P,pc(o0.att/(o0.rec-o0.hc)),'Atendidas até 20s ÷ (recebidas − abandonos curtos)',1],['Abandono',P,pc((o0.hang-o0.hc)/(o0.rec-o0.hc)),'(HangUp − curtos) ÷ (recebidas − curtos)',1],['Conformidade',P,pc(o0.log/o0.esc),'Minutos logados ÷ minutos escalados',1],['Aderência',P,pc((o0.log-o0.fora)/o0.esc),'(Logados − fora do estado) ÷ escalados',1]]},
+  {id:'esc',nm:'Escala do ativo (WFM)',aba:'WFM_ativo',gr:'1 linha por hora',lin:HRS.length,ln:`${HRS.length} horas; logados só até as 15h`,at:'1 vez por dia',cols:[
+    ['Hora',I,HRS[0],'Início da hora'],['Escalados',I,n(APLAN[0]),'Operadores na escala'],['Logados',I,n(ALOG[0]),'Operadores logados (vazio nas horas que não fecharam)'],['Conformidade',P,pc(ALOG[0]/APLAN[0]),'Logados ÷ escalados',1]]},
+  {id:'metas',nm:'Metas do dia',aba:'Metas (linhas 5 a 7)',gr:'1 linha por campanha',lin:CAMP.length,ln:`${CAMP.length} campanhas`,at:'Manual',cols:[
+    ['Campanha',X,cn(CAMP[0].id),'Nome da campanha'],['Meta do dia (acordos)',I,n(CAMP[0].meta),'Acordos esperados no dia']]},
+  {id:'curva',nm:'Curva de discagem',aba:'Metas (linhas 12 a 23)',gr:'1 linha por hora',lin:HRS.length,ln:`${HRS.length} horas`,at:'Manual',cols:[
+    ['Hora',I,HRS[0],'Início da hora'],['Peso da curva',D,W[0].toLocaleString('pt-BR',{minimumFractionDigits:2}),'Peso da hora no dia (almoço pesa menos)'],
+    ['Peso acumulado',D,W[0].toLocaleString('pt-BR',{minimumFractionDigits:2}),'Soma dos pesos até a hora',1],['% da curva acumulada',P,pc(W[0]/WSUM),'Peso acumulado ÷ soma dos pesos',1]]},
+  {id:'tab',nm:'Tabulações dos alôs sem CPC',aba:'Telefonia (linhas 5 a 22)',gr:'1 linha por campanha e motivo',lin:CAMP.length*CAUSAS.length,ln:`${CAMP.length} campanhas × ${CAUSAS.length} motivos`,at:'1 arquivo por hora',cols:[
+    ['Campanha',X,cn('A'),'Campanha'],['Motivo',X,CAUSAS[0].l,'Tabulação do operador'],['Grupo',X,CAUSAS[0].g,'Cadastro, Linha, Discador ou Abordagem'],['Alôs hoje',I,n(czA[0]),'Alôs com esse motivo até 15h'],['Alôs ontem',I,n(czAo[0]),'Mesmo motivo, ontem até 15h']]},
+  {id:'tel',nm:'Telefone por origem, tipo e rota',aba:'Telefonia (blocos de baixo)',gr:'1 linha por segmento',lin:ORIG.length+TIPO.length+ROTA.length,ln:`${ORIG.length} origens + ${TIPO.length} tipos + ${ROTA.length} rotas, em 3 blocos; o bloco de rota soma Transferidas, Muda e Queda do arquivo do discador`,at:'1 arquivo por hora',cols:[
+    ['Segmento',X,ORIG[0].l,'Origem, tipo de telefone ou rota'],['Alôs',I,n(so[0].alo),'Alôs do segmento até 15h'],['CPC ou falha de linha',I,n(so[0].cpc),'CPC nos blocos de origem e tipo; mudo + caiu no bloco de rota'],['Taxa',P,pc(so[0].cpc/so[0].alo),'CPC ou falha ÷ alôs',1]]},
+  {id:'heat',nm:'Histórico do receptivo',aba:'Mapa_calor',gr:'1 linha por dia da semana',lin:DAYS.length,ln:`${DAYS.length} dias, de segunda a sábado`,at:'1 vez por semana',cols:[
+    ['Dia',X,DAYS[0],'Dia da semana'],[`${HRS[0]}h a ${HRS[HRS.length-1]}h (${HRS.length} colunas)`,I,n(HEAT[0][0]),'Média de chamadas recebidas na hora, últimas 4 semanas; sábado vai até as 14h'],['Total',I,n(HEAT[0].reduce((a,b)=>a+(b||0),0)),'Soma do dia',1]],nc:HRS.length+2},
+  {id:'week',nm:'Histórico do ativo por dia da semana',aba:'Estrategia_base (linhas 5 a 10)',gr:'1 linha por dia da semana',lin:WEEK.length,ln:`${WEEK.length} dias, de segunda a sábado`,at:'1 vez por semana',cols:[
+    ['Dia da semana',X,WEEK[0].d,'Dia da semana'],['Taxa de alô',P,pc(WEEK[0].alo),'Média das últimas 4 semanas'],['Hit rate',P,pc(WEEK[0].hit),'Média das últimas 4 semanas'],['Conversão',P,pc(WEEK[0].conv),'Média das últimas 4 semanas']]},
+  {id:'month',nm:'Índice de conversão do mês',aba:'Estrategia_base (linhas 15 a 45)',gr:'1 linha por dia do mês',lin:MONTH.length,ln:`${MONTH.length} dias; vazio nos fins de semana`,at:'1 vez por mês',cols:[
+    ['Dia do mês',I,1,'Dia do calendário'],['Índice de conversão',D,MONTH[0].toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),'1,00 = conversão média de 3 meses'],['Dia útil?',B,MONTH[0]==null?'Não':'Sim','Sim quando o dia tem ativo',1]]}
+  ];
+}
+function fontes(){
+  const F=fontesDef(),nc=f=>f.nc||f.cols.length,nf=f=>f.cols.filter(c=>!c[4]).length+(f.nc?f.nc-f.cols.length:0);
+  if(!F.some(f=>f.id===fsel))fsel=F[0].id;
+  const totL=F.reduce((a,f)=>a+f.lin,0),totC=F.reduce((a,f)=>a+nc(f),0),totCalc=F.reduce((a,f)=>a+nc(f)-nf(f),0);
+  document.getElementById('fkpis').innerHTML=kcards([
+    {k:'fon',l:'Fontes de dados',v:n(F.length),d:'tabelas que alimentam a tela',g:null,ref:''},
+    {k:'fon',l:'Linhas',v:n(totL),d:'somando todas as fontes',g:null,ref:''},
+    {k:'fon',l:'Colunas',v:n(totC),d:`${n(totC-totCalc)} da fonte e ${n(totCalc)} calculadas`,g:null,ref:''},
+    {k:'fon',l:'Planilha',v:'15 abas',d:'mesma base, com fórmulas',g:null,ref:'xlsx'}]);
+  let t='<thead><tr><th>Fonte</th><th>Aba na planilha</th><th>Cada linha é</th><th class="num">Linhas</th><th class="num">Colunas</th><th>Atualização</th></tr></thead><tbody>';
+  F.forEach(f=>{const c=nc(f),cf=nf(f);t+=`<tr${f.id===fsel?' class="fsel"':''}><td><button class="fbtn" data-f="${f.id}" aria-pressed="${f.id===fsel}">${esc(f.nm)}</button></td><td><code>${esc(f.aba)}</code></td><td>${esc(f.gr)}</td><td class="num">${n(f.lin)}</td><td class="num">${n(c)}${c>cf?` <small style="color:var(--fnt)">(${cf} + ${c-cf} calc.)</small>`:''}</td><td>${esc(f.at)}</td></tr>`});
+  t+=`</tbody><tfoot><tr><td><b>Total</b></td><td></td><td></td><td class="num"><b>${n(totL)}</b></td><td class="num"><b>${n(totC)}</b></td><td></td></tr></tfoot>`;
+  document.getElementById('ftl').innerHTML=t;
+  const f=F.find(x=>x.id===fsel);
+  document.getElementById('t-fc').textContent='Layout · '+f.nm;
+  document.getElementById('fcs').textContent=`${n(f.lin)} linhas × ${n(nc(f))} colunas · aba ${f.aba}`;
+  let u='<thead><tr><th class="num">#</th><th>Coluna</th><th>Tipo</th><th>Exemplo (1ª linha)</th><th>Descrição</th></tr></thead><tbody>';
+  let k=1;f.cols.forEach(c=>{const span=(f.nc&&c[0].includes('colunas'))?f.nc-f.cols.length+1:1;const num=span>1?`${k}–${k+span-1}`:k;k+=span;
+    u+=`<tr><td class="num">${num}</td><td><code>${esc(c[0])}</code>${c[4]?'<span class="calc-pill">calculada</span>':''}</td><td>${c[4]?'Fórmula · ':''}${esc(c[1])}</td><td>${esc(c[2])}</td><td class="ds">${esc(c[3])}</td></tr>`});
+  document.getElementById('fct').innerHTML=u+'</tbody>';
+  document.getElementById('fcn').textContent='Linhas: '+f.ln+'. Colunas calculadas vêm de fórmulas na planilha; as outras chegam prontas da fonte.';
+}
+document.getElementById('ftl').addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(!b)return;fsel=b.dataset.f;fontes();const nb=document.querySelector(`#ftl .fbtn[data-f="${fsel}"]`);if(nb)nb.focus()});
+INFO.fon=()=>({t:'Fontes de dados',f:'linhas e colunas de cada tabela que a tela usa',c:'colunas da fonte + colunas calculadas por fórmula',p:'São as mesmas tabelas da planilha cdi-demo-base-ficticia.xlsx. Abas como Ativo_resumo, Ranking, Dicionario e Conferencia são resultados, não fontes. Dados fictícios.'});
+INFO.imp=()=>({t:'Importação',f:'1 arquivo por hora, exportado do discador',c:'discador por hora, campanha, rota, tabulação e telefone · ativo por operador e hora · receptivo por fila e hora',p:'Cada carga soma a hora fechada ao painel. Nesta demo, os arquivos e os números são fictícios.'});
+const TITLES={resumo:'Boa tarde',ativo:'Ativo',receptivo:'Receptivo e WFM',telefonia:'Telefonia',diario:'Diário de bordo',estrategia:'Estratégia',importacao:'Importação',fontes:'Fontes de dados'};
+const themeb=document.getElementById('themeb');
+function themeUI(){const dk=document.documentElement.dataset.cdi==='dark';themeb.setAttribute('aria-pressed',dk);document.getElementById('themel').textContent=dk?'Tema claro':'Tema escuro'}
+themeb.addEventListener('click',()=>{const dk=document.documentElement.dataset.cdi!=='dark';if(dk)document.documentElement.dataset.cdi='dark';else delete document.documentElement.dataset.cdi;try{localStorage.setItem('cdi-demo-tema',dk?'dark':'light')}catch(e){}themeUI();render();heat();route()});
+themeUI();
+
+const chips=document.getElementById('chips');
+function drawChips(){chips.innerHTML=[['all','Todas'],...CAMP.map(c=>[c.id,cn(c.id)])].map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]===camp}">${esc(c[1])}</button>`).join('')}
+drawChips();
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;camp=b.dataset.c;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));closePop();render()});
+document.getElementById('rkseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rkv=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rank()});
+
+document.getElementById('ftab').innerHTML=[['Taxa de alô','alô ÷ discagens (tentativas)','Quanto das tentativas foi atendido'],['Hit rate','CPC ÷ alô','Das atendidas, quantas eram a pessoa certa'],['Conversão','acordos ÷ CPC','Dos contatos certos, quantos viraram acordo'],['Nível de serviço','atendidas em até 20 s ÷ (recebidas − abandonos curtos)','Meta 80/20 do receptivo'],['Conformidade','minutos logados ÷ minutos escalados','Se a equipe cumpriu as horas da escala'],['Aderência','minutos no estado certo na hora certa ÷ minutos escalados','Se cada pessoa estava onde a escala mandava'],['Abandono','(HangUp − abandonos curtos) ÷ (recebidas − abandonos curtos)','Chamadas perdidas, sem as de até 5 s'],['Meta até agora','meta do dia × % da curva já passada','Quanto já devia estar feito a esta hora']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+// ---------- Arquivo do discador na aba Ativo ----------
+function discTab(){
+  const d=T.d||dagg(),S1=d.sol;
+  document.getElementById('df-sub').textContent=camp==='all'?'todas as campanhas, até 15h':cn(camp)+', até 15h';
+  const st=[['Chamadas solicitadas','Chamadas Solicitadas',d.sol],['Chamadas realizadas','Chamadas Realizadas',d.rea],['Transferidas ao operador (alô)','Chamadas Transferidas a PA ou Robos',d.tr],['CPC, pessoa certa','CPC',d.cpc],['Acordos','base por operador',S.a.ac]];
+  document.getElementById('dfun').innerHTML=st.map((x,i)=>`<div><span class="t">${x[0]} <small>· ${x[1]}</small></span><span class="v">${n(x[2])}${i?`<span class="cvp">${pc(x[2]/st[i-1][2])} <em>da anterior</em></span>`:''}</span><span class="b"><i style="width:${Math.max(.6,x[2]/S1*100)}%"></i></span></div>`).join('');
+  const ord=TABS.map((t,j)=>({t,j,...d.tab[j]})).sort((a,b)=>b.sol-a.sol);
+  let h='<thead><tr><th>Tabulação</th><th class="tleft">Grupo</th><th>Solicitadas</th><th>% do total</th><th>Realizadas</th></tr></thead><tbody>';
+  ord.forEach(x=>{h+=`<tr><td class="wrap2">${x.t.l}<br><small>${x.t.c}</small></td><td class="tleft wrap2">${x.t.g}</td><td>${n(x.sol)}</td><td>${pc(x.sol/S1)}</td><td>${n(x.rea)}</td></tr>`});
+  h+=`<tr class="tot"><td>Total</td><td></td><td>${n(S1)}</td><td>100,0%</td><td>${n(d.rea)}</td></tr>`;
+  document.getElementById('dtab').innerHTML=h+'</tbody>';
+  const avg=(d.mud+d.cai)/d.tr;
+  let r='<thead><tr><th>Rota</th><th class="tleft">Tipo</th><th>Solicitadas</th><th>Realizadas</th><th>Transferidas</th><th>Taxa de alô</th><th>CPC</th><th>Hit rate</th><th>Muda</th><th>Queda</th><th>Outros</th><th>Falha de linha</th></tr></thead><tbody>';
+  d.rota.forEach((x,k)=>{const f=(x.mud+x.cai)/x.tr;r+=`<tr><td>${ROTA[k].r}</td><td class="tleft">${ROTA[k].tp}</td><td>${n(x.sol)}</td><td>${n(x.rea)}</td><td>${n(x.tr)}</td><td>${pc(x.tr/x.sol)}</td><td>${n(x.cpc)}</td><td>${pc(x.cpc/x.tr)}</td><td>${n(x.mud)}</td><td>${n(x.cai)}</td><td>${n(x.out)}</td><td class="${f>=avg*1.5?'low':''}">${pc(f)}</td></tr>`});
+  r+=`<tr class="tot"><td>Total</td><td></td><td>${n(d.sol)}</td><td>${n(d.rea)}</td><td>${n(d.tr)}</td><td>${pc(d.tr/d.sol)}</td><td>${n(d.cpc)}</td><td>${pc(d.cpc/d.tr)}</td><td>${n(d.mud)}</td><td>${n(d.cai)}</td><td>${n(d.out)}</td><td>${pc(avg)}</td></tr>`;
+  document.getElementById('drt').innerHTML=r+'</tbody>';
+}
+// ---------- Telefones com mais tabulações ruins (aba Telefonia) ----------
+const FTOP=12;
+function sugFone(p){if(p.rb<5)return'Acompanhar';const c=TABS[p.top].c;
+  if(c==='FAX')return'Tirar do mailing: é fax';
+  if(c==='BadNumber'||c==='CarrierMessage')return p.rb/p.tent>=.8?'Tirar do mailing e revisar cadastro':'Revisar cadastro';
+  if(c==='Silence'||c==='BadLine'||c==='DeniedCall')return'Testar por outra rota';
+  return'Limitar a 3 tentativas por dia'}
+function fonesTab(){
+  document.getElementById('rchips').innerHTML=TABS.slice(0,AG).map((t,j)=>`<button type="button" data-j="${j}" aria-pressed="${RUIM.has(j)}" title="${t.c}">${t.l}</button>`).join('');
+  document.getElementById('fo-sub').textContent=camp==='all'?'todas as campanhas, até 15h':cn(camp)+', até 15h';
+  const F=fones(),tb=F.reduce((a,p)=>a+p.rb,0),sol=F.reduce((a,p)=>a+p.tent,0);
+  const res=document.getElementById('fo-res'),tab=document.getElementById('fotab');
+  if(!RUIM.size){res.innerHTML='Nenhuma tabulação marcada como ruim. Marque pelo menos uma acima.';tab.innerHTML='';return}
+  const top=F.filter(p=>p.rb>0).sort((a,b)=>b.rb-a.rb||b.rb/b.tent-a.rb/a.tent||a.f.localeCompare(b.f)).slice(0,FTOP),st=top.reduce((a,p)=>a+p.rb,0);
+  const n1=F.filter(p=>p.rb>0).length,F5=F.filter(p=>p.rb>=5),t5=F5.reduce((a,p)=>a+p.tent,0);
+  res.innerHTML=`<b>${n(n1)} de ${n(F.length)} telefones</b> discados tiveram pelo menos uma tabulação ruim, somando ${n(tb)} (${pc(tb/sol)} das discagens). Os ${top.length} da lista concentram ${n(st)} delas. <b>${n(F5.length)} telefones</b> tiveram 5 ou mais e ocuparam ${n(t5)} discagens.`;
+  let h='<thead><tr><th class="num">#</th><th class="tleft">Telefone</th><th class="tleft">Campanha</th><th>Tentativas</th><th>Ruins</th><th>% ruins</th><th class="tleft">Mais frequente</th><th class="tleft">Sugestão</th></tr></thead><tbody>';
+  top.forEach((p,i)=>{const q=p.rb/p.tent;h+=`<tr><td>${i+1}</td><td class="tleft fone">${p.f}</td><td class="tleft">${esc(cn(p.c))}</td><td>${n(p.tent)}</td><td><b>${n(p.rb)}</b></td><td>${pc(q,0)}<span class="pbar"><i style="width:${q*100}%"></i></span></td><td class="tleft">${TABS[p.top].l} <small>${n(p.tv)}×</small></td><td class="tleft">${sugFone(p)}</td></tr>`});
+  tab.innerHTML=h+'</tbody>';
+}
+document.getElementById('rchips').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(!b)return;const j=+b.dataset.j;RUIM.has(j)?RUIM.delete(j):RUIM.add(j);
+  try{localStorage.setItem(LSR,JSON.stringify([...RUIM].sort((a,b)=>a-b)))}catch(_){}
+  telefonia();fonesTab();const nb=document.querySelector(`#rchips button[data-j="${j}"]`);if(nb)nb.focus()});
+INFO.dfun=()=>{const d=T.d||dagg();return{t:'Do discado ao acordo',f:'solicitadas → realizadas → transferidas → CPC → acordos',c:`${n(d.sol)} → ${n(d.rea)} → ${n(d.tr)} → ${n(d.cpc)} → ${n(S.a.ac)}`,p:'As quatro primeiras etapas são colunas do arquivo do discador, somadas. Realizadas = solicitadas menos as chamadas sem tabulação (NoDisposition). Transferidas ao operador são o alô. Acordos vêm da base por operador.'}};
+INFO.dtab=()=>({t:'Tabulações do discador',f:'soma de Chamadas Solicitadas por tabulação',c:`${TABS.length} tabulações em 7 grupos`,p:'HangUp é chamada perdida e Announcement é anunciadora, cada uma em grupo próprio. Número ou linha ruim junta número inexistente, mensagem da operadora, fax, silêncio, linha ruim e chamada negada. As tabulações do Locator (LOC_) só aparecem em campanha Locator; aqui as 3 campanhas são de discador.'});
+INFO.drota=()=>({t:'Arquivo do discador por rota',f:'Taxa de alô = Transferidas ÷ Solicitadas · Hit = CPC ÷ Transferidas · Falha de linha = (Muda + Queda) ÷ Transferidas',c:'rotas fictícias; vermelho = 1,5 vez a média ou mais',p:'Muda e Queda são as transferidas que chegaram sem áudio ou caíram ao atender. Se uma rota concentra as duas, o caminho é abrir chamado com a operadora.'});
+INFO.fones=()=>({t:'Tabulações ruins por telefone',f:'tentativas do telefone com tabulação marcada como ruim',c:`marcadas agora: ${[...RUIM].sort((a,b)=>a-b).map(j=>TABS[j].c).join(', ')||'nenhuma'}`,p:'Ruim é a tabulação que indica problema no número ou na linha, não a ausência do cliente. Não atendeu, ocupado, chamada perdida e anunciadora ficam de fora por padrão. Um telefone que repete a mesma tabulação ruim gasta discagem que iria para números bons. Telefones fictícios, com DDD 00.'});
+function render(){calc();kpis();meta();funnel();rank();rstats();telefonia();ativoTab();discTab();fonesTab();recTab();diario();estrategia();mudou();importacao();fontes()}
+
+// renomear campanhas
+const renp=document.getElementById('renp'),renb=document.getElementById('renb'),renf=document.getElementById('renf');
+function openRen(){closePop();renf.innerHTML=CAMP.map((c,i)=>`<label for="cn${i}">Campanha ${i+1}</label><input id="cn${i}" maxlength="28" autocomplete="off">`).join('')+`<div class="btns"><button type="submit" class="pri">Salvar</button><button type="button" data-a="def">Voltar ao padrão</button><button type="button" data-a="x">Cancelar</button></div>`;
+  CAMP.forEach((c,i)=>document.getElementById('cn'+i).value=CN[i]);
+  renp.style.display='block';const r=renb.getBoundingClientRect();let l=r.right+scrollX-renp.offsetWidth;l=Math.max(12,Math.min(l,document.documentElement.clientWidth-renp.offsetWidth-12));renp.style.left=l+'px';renp.style.top=(r.bottom+scrollY+8)+'px';renb.setAttribute('aria-expanded','true');document.getElementById('cn0').focus()}
+function closeRen(){renp.style.display='none';renb.setAttribute('aria-expanded','false')}
+function applyNames(v){CN=v;try{localStorage.setItem(LS,JSON.stringify(CN))}catch(e){}drawChips();render();closeRen();renb.focus()}
+renb.addEventListener('click',e=>{e.stopPropagation();renp.style.display==='block'?closeRen():openRen()});
+renf.addEventListener('submit',e=>{e.preventDefault();applyNames(CAMP.map((c,i)=>{const v=document.getElementById('cn'+i).value.trim().slice(0,28);return v||DEFN[i]}))});
+renf.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='def')applyNames(DEFN.slice());if(a==='x'){closeRen();renb.focus()}});
+document.addEventListener('click',e=>{if(renp.style.display==='block'&&!renp.contains(e.target)&&e.target!==renb)closeRen()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&renp.style.display==='block'){closeRen();renb.focus()}});
+
+// abas
+const VIEWS=['resumo','ativo','receptivo','telefonia','diario','estrategia','importacao','fontes'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'resumo';VIEWS.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);document.getElementById('gt').textContent=TITLES[v];document.querySelectorAll('.snav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));closePop();requestAnimationFrame(()=>{draw();drawH();drawB();drawD()})}
+addEventListener('hashchange',route);
+
+render();heat();route();
+
+// ---------- 4 itens: sincronização, comparar, mini gráfico ----------
+(()=>{const el=document.getElementById('sync'),tx=document.getElementById('synct');let t=0;
+  const tick=()=>{t++;if(t>=30){el.classList.add('ing');tx.textContent='Sincronizando…';setTimeout(()=>{t=0;el.classList.remove('ing');tx.innerHTML='Sincronizado há <b>0 s</b>'},900);return}
+    if(!el.classList.contains('ing'))tx.innerHTML=`Sincronizado há <b>${t} s</b>`};
+  setInterval(tick,1000)})();
+(()=>{const b=document.getElementById('cmpb'),R=document.documentElement;
+  const set=on=>{b.setAttribute('aria-pressed',on);R.classList.toggle('nocmp',!on);try{localStorage.setItem('cdi-cmp',on?'1':'0')}catch(e){}};
+  let on=true;try{on=localStorage.getItem('cdi-cmp')!=='0'}catch(e){}set(on);
+  b.addEventListener('click',()=>set(b.getAttribute('aria-pressed')!=='true'))})();
+function spkSer(cid,k){
+  const H=[...Array(DONE).keys()],at=i=>hourAtivo(HOJE,i),lg=i=>ALOG[i]*share(),rd=q=>H.map(i=>RD[i][q]);
+  const A={disc:i=>cid==='akpis'?at(i).disc/lg(i):at(i).disc,alo:i=>{const t=at(i);return t.alo/t.disc},hit:i=>{const t=at(i);return t.cpc/t.alo},
+    conv:i=>{const t=at(i);return cid==='akpis'?t.ac/lg(i):t.ac/t.cpc},cpc:i=>at(i).cpc,sem:i=>{const t=at(i);return t.alo-t.cpc},'ad-at':i=>ALOG[i]/APLAN[i]};
+  if(A[k])return H.map(A[k]);
+  if(k==='prev')return rd('rec');
+  if(['ns','ab','tma','tme','oc','cf','ad'].includes(k))return rd(k);
+  return null}
+const SPKH='8h às 14h';
+function spkSvg(v){const w=76,h=28,mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,X=i=>(i/(v.length-1))*w,Y=x=>h-3-(x-mn)/r*(h-6);
+  const pts=v.map((x,i)=>`${X(i).toFixed(1)},${Y(x).toFixed(1)}`).join(' ');
+  return `<svg class="spk" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><title>Tendência hora a hora, ${SPKH}</title><polygon class="ar" points="0,${h} ${pts} ${w},${h}"/><polyline class="ln" points="${pts}" vector-effect="non-scaling-stroke"/><polyline class="pt" points="${X(v.length-1).toFixed(1)},${Y(v[v.length-1]).toFixed(1)} ${X(v.length-1).toFixed(1)},${Y(v[v.length-1]).toFixed(1)}" vector-effect="non-scaling-stroke"/></svg>`}
+function spkDecor(box){box.querySelectorAll('.card').forEach(c=>{if(c.querySelector('.k-row'))return;const b=c.querySelector('.k-top .i[data-k]'),kv=c.querySelector('.k-val');if(!b||!kv)return;
+  let v=null;try{v=spkSer(box.id,b.dataset.k)}catch(e){v=null}if(!v||v.length<2||v.some(x=>!isFinite(x)))return;
+  const row=document.createElement('div');row.className='k-row';kv.replaceWith(row);row.appendChild(kv);row.insertAdjacentHTML('beforeend',spkSvg(v))})}
+['kpis','tkpis','akpis','rkpis'].forEach(id=>{const box=document.getElementById(id);if(!box)return;spkDecor(box);new MutationObserver(()=>spkDecor(box)).observe(box,{childList:true})});
+
+// ---------- Resumo para enviar ----------
+const shp=document.getElementById('shp'),shb=document.getElementById('shb'),shimg=document.getElementById('shimg'),shmsg=document.getElementById('shmsg');
+function shAlerts(){
+  const A=[],nsH=RD.filter(x=>!x.fut&&x.ns<.8);
+  if(S.proj>=S.meta)A.push({g:1,t:`Projeção de ${n(S.proj)} acordos passa a meta do dia (${n(S.meta)}).`});
+  else A.push({g:0,t:`Projeção de ${n(S.proj)} acordos fica abaixo da meta do dia (${n(S.meta)}).`});
+  if(nsH.length){const w=nsH.slice().sort((a,b)=>a.ns-b.ns)[0];A.push({g:0,t:`${nsH.length} ${nsH.length===1?'hora':'horas'} com nível de serviço abaixo de 80%; a pior foi às ${HRS[RD.indexOf(w)]}h, com ${pc(w.ns)}.`})}
+  if(T.rec.gaps)A.push({g:0,t:`${T.rec.gaps} ${T.rec.gaps===1?'hora':'horas'} no receptivo com menos gente na posição que o necessário.`});
+  const ops=OPS.map((o,i)=>{if(camp!=='all'&&o.c.id!==camp)return null;const ac=HOJE[i].slice(0,DONE).reduce((a,b)=>a+b.ac,0);return ac/(o.c.meta/8*FRAC)}).filter(x=>x!=null),low=ops.filter(p=>p<.9).length;
+  if(low)A.push({g:0,t:`${low} de ${ops.length} operadores abaixo de 90% da meta esperada até agora.`});
+  if(T.rota&&!shDia().pend.some(o=>o.a==='Telefonia')){const rp=T.rota.map((r,i)=>({l:ROTA[i].l,p:r.f/r.alo})).sort((a,b)=>b.p-a.p);if(rp[0].p>.12)A.push({g:0,t:`${rp[0].l}: ${pc(rp[0].p)} dos alôs ficam mudos ou caem.`})}
+  return A.slice(0,5);
+}
+function shDia(){const all=[...autoOc(),...MY].sort((a,b)=>a.h.localeCompare(b.h)),pend=all.filter(o=>o.s==='Em acompanhamento'),res=all.filter(o=>o.s!=='Em acompanhamento');
+  const pick=[...pend,...res.slice().reverse()].slice(0,5);return{all,pend,res,pick,rest:all.length-pick.length}}
+function shCampLabel(){return camp==='all'?'Todas as campanhas':cn(camp)}
+function shText(){
+  const A=shAlerts(),dt=S.a.ac-S.esp,D=shDia(),dl=o=>`- ${o.h} · ${o.a}: ${o.t}${o.c?' Ação: '+o.c:''}`;
+  return `Control Desk Inteligente · resumo até 15h
+Segunda-feira de exemplo · ${shCampLabel()} · dados fictícios
+
+Ativo
+Acordos: ${n(S.a.ac)} para ${n(S.esp)} esperados até agora (${dt>=0?'+':'−'}${n(Math.abs(dt))}). Meta do dia ${n(S.meta)}, projeção ${n(S.proj)}.
+Taxa de alô ${pc(S.alo)} (${pp(S.alo-S.aloO)} vs ontem) · hit rate ${pc(S.hit)} (${pp(S.hit-S.hitO)}) · conversão ${pc(S.conv)} (${pp(S.conv-S.convO)}).
+
+Receptivo e WFM
+${n(S.r.rec)} recebidas · nível de serviço ${pc(S.ns)} (meta 80%) · abandono ${pc(S.ab)} · TMA ${Math.floor(T.rec.tR/60)}min${String(T.rec.tR%60).padStart(2,'0')}s · ocupação ${pc(T.rec.oc)}.
+Conformidade ${pc(S.cf)} · aderência ${pc(S.ad)} · absenteísmo ${pc(T.rec.ab)} em horas.
+
+Pontos de atenção
+${A.map(a=>'- '+a.t).join('\n')}
+
+Diário de bordo (${D.all.length} ${D.all.length===1?'ocorrência':'ocorrências'}: ${D.pend.length} em acompanhamento, ${D.res.length} ${D.res.length===1?'resolvida':'resolvidas'})
+${D.pend.length?'Em acompanhamento:\n'+D.pend.map(dl).join('\n')+'\n':''}${D.res.length?'Resolvidas:\n'+D.res.map(dl).join('\n'):''}`;
+}
+function shDraw(){
+  const W=1080,P=56,FF='Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  const K={bg:'#F6F7F9',sf:'#FFFFFF',ln:'#E3E6EA',ink:'#14171A',mut:'#5C636B',fnt:'#868C93',blue:'#3E6FD8',green:'#1E8E57',red:'#D93636',gray:'#CDD2D8'};
+  const A=shAlerts(),cv=document.createElement('canvas'),x=cv.getContext&&cv.getContext('2d');if(!x)return null;
+  const meas=document.createElement('canvas').getContext('2d');
+  function wrap(t,font,mw){meas.font=font;const w=t.split(' '),L=[];let l='';w.forEach(v=>{const tt=l?l+' '+v:v;if(meas.measureText(tt).width>mw&&l){L.push(l);l=v}else l=tt});if(l)L.push(l);return L}
+  const AF='400 25px '+FF,AL=A.map(a=>wrap(a.t,AF,W-2*P-80));
+  const D=shDia(),OF='400 22px '+FF,CF='400 20px '+FF,IW=W-2*P-48;
+  const DI=D.pick.map(o=>({o,t:wrap(o.t,OF,IW),c:o.c?wrap('Ação: '+o.c,CF,IW):[]}));
+  const dH=DI.reduce((s,d)=>s+36+d.t.length*30+d.c.length*28+22,0)+(D.rest?40:0)+24;
+  const aH=AL.reduce((s,l)=>s+l.length*34+18,0)+70;
+  const H=P+90+60+150+18+150+60+150+18+150+60+aH+60+dH+30;
+  cv.width=W;cv.height=H;
+  const rr=(X,Y,w,h,r,f,st)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=2;x.stroke()}};
+  const T_=(t,X,Y,font,c,al)=>{x.font=font;x.fillStyle=c;x.textAlign=al||'left';x.textBaseline='alphabetic';x.fillText(t,X,Y)};
+  x.fillStyle=K.bg;x.fillRect(0,0,W,H);
+  let y=P;
+  T_('Control Desk Inteligente',P,y+38,'700 38px '+FF,K.ink);
+  x.font='600 20px '+FF;const pw=x.measureText('Dados fictícios').width+32;rr(W-P-pw,y+6,pw,40,20,K.sf,K.ln);T_('Dados fictícios',W-P-pw/2,y+33,'600 20px '+FF,K.mut,'center');
+  T_(`Resumo do dia até 15h · Segunda-feira de exemplo · ${shCampLabel()}`,P,y+78,'400 22px '+FF,K.mut);
+  y+=90;
+  const sec=t=>{T_(t.toUpperCase(),P,y+40,'700 19px '+FF,K.fnt);y+=60};
+  const tiles=(L)=>{const g=18,w=(W-2*P-g*(L.length-1))/L.length;L.forEach((t,i)=>{const X=P+i*(w+g);rr(X,y,w,150,16,K.sf,K.ln);T_(t.l,X+24,y+40,'500 21px '+FF,K.mut);T_(t.v,X+24,y+92,'700 44px '+FF,t.bad?K.red:K.ink);if(t.d)T_(t.d,X+24,y+130,'500 19px '+FF,t.c||K.mut)});y+=150};
+  const dv=(a,b,good)=>({d:`${a>=b?'▲':'▼'} ${pp(a-b)} vs ontem`,c:(good?a>=b:a<=b)?K.green:K.red});
+  sec('Ativo');
+  rr(P,y,W-2*P,150,16,K.sf,K.ln);
+  T_('Acordos até 15h',P+24,y+40,'500 21px '+FF,K.mut);
+  T_(n(S.a.ac),P+24,y+92,'700 44px '+FF,K.ink);x.font='700 44px '+FF;const aw=x.measureText(n(S.a.ac)).width;
+  T_(`de ${n(S.meta)} · esperado ${n(S.esp)} · projeção ${n(S.proj)}`,P+24+aw+14,y+90,'500 22px '+FF,K.mut);
+  const bx=P+24,bw=W-2*P-48,by=y+112;rr(bx,by,bw,14,7,'#EEF0F3');const pr=Math.min(1,S.a.ac/S.meta);if(pr>0)rr(bx,by,Math.max(14,bw*pr),14,7,S.a.ac>=S.esp?K.green:K.red);x.fillStyle=K.ink;x.fillRect(bx+bw*(S.esp/S.meta)-2,by-6,4,26);
+  y+=150+18;
+  tiles([{l:'Taxa de alô',v:pc(S.alo),...dv(S.alo,S.aloO,1)},{l:'Hit rate',v:pc(S.hit),...dv(S.hit,S.hitO,1)},{l:'Conversão',v:pc(S.conv),...dv(S.conv,S.convO,1)}]);
+  sec('Receptivo e WFM');
+  tiles([{l:'Nível de serviço',v:pc(S.ns),bad:S.ns<.8,...dv(S.ns,S.nsO,1)},{l:'Abandono',v:pc(S.ab),...dv(S.ab,S.abO,0)},{l:'TMA',v:`${Math.floor(T.rec.tR/60)}min${String(T.rec.tR%60).padStart(2,'0')}s`,d:'falado + espera + pós'}]);
+  y+=18;
+  tiles([{l:'Ocupação',v:pc(T.rec.oc),d:'ideal 80 a 88%'},{l:'Conformidade',v:pc(S.cf),bad:S.cf<.9,...dv(S.cf,S.cfO,1)},{l:'Aderência',v:pc(S.ad),bad:S.ad<.85,...dv(S.ad,S.adO,1)}]);
+  sec('Pontos de atenção');
+  rr(P,y,W-2*P,aH-60,16,K.sf,K.ln);let ay=y+44;
+  A.forEach((a,i)=>{x.beginPath();x.arc(P+36,ay-8,7,0,7);x.fillStyle=a.g?K.green:K.red;x.fill();AL[i].forEach((l,j)=>T_(l,P+60,ay+j*34,AF,K.ink));ay+=AL[i].length*34+18});
+  y+=aH-60;
+  T_('DIÁRIO DE BORDO',P,y+40,'700 19px '+FF,K.fnt);
+  T_(`${D.all.length} ocorrências · ${D.pend.length} em acompanhamento · ${D.res.length} resolvidas`,W-P,y+40,'500 19px '+FF,K.mut,'right');y+=60;
+  rr(P,y,W-2*P,dH,16,K.sf,K.ln);let dy=y+24;
+  DI.forEach((d,i)=>{const op=d.o.s==='Em acompanhamento',pc_=op?'#B26B00':K.green,pl=op?'Em acompanhamento':'Resolvida';
+    if(i){x.fillStyle=K.ln;x.fillRect(P+24,dy-12,W-2*P-48,2)}
+    T_(`${d.o.h} · ${d.o.a}`,P+24,dy+24,'700 22px '+FF,K.ink);
+    x.font='600 17px '+FF;const w=x.measureText(pl).width+24;rr(W-P-24-w,dy+2,w,30,15,op?'#FFF4E0':'#E6F4EC');T_(pl,W-P-24-w/2,dy+23,'600 17px '+FF,pc_,'center');
+    let ly=dy+36;d.t.forEach(l=>{ly+=30;T_(l,P+24,ly-6,OF,K.ink)});d.c.forEach(l=>{ly+=28;T_(l,P+24,ly-6,CF,K.mut)});
+    dy=ly+22});
+  if(D.rest)T_(`+ ${D.rest} ${D.rest===1?'ocorrência resolvida':'ocorrências resolvidas'} no diário de bordo`,P+24,dy+14,'500 19px '+FF,K.fnt);
+  y+=dH;
+  T_('Dados fictícios · demonstração · Portfólio de Vinícius Ribeiro da Silva',P,H-P+6,'400 19px '+FF,K.fnt);
+  return cv;
+}
+let shCv=null;
+function shStatus(t){shmsg.textContent=t}
+function openSh(){closePop&&closePop();document.getElementById('shtx').textContent=shText();shCv=shDraw();if(shCv){try{shimg.src=shCv.toDataURL('image/png')}catch(e){}}
+  shStatus('');shp.classList.add('on');shb.setAttribute('aria-expanded','true');
+  const ci=document.getElementById('shci');ci.hidden=!(navigator.clipboard&&window.ClipboardItem);
+  const sh=document.getElementById('shsh');sh.hidden=true;
+  if(shCv&&navigator.canShare&&window.File){shCv.toBlob(b=>{try{const f=new File([b],'cdi-resumo-15h.png',{type:'image/png'});sh.hidden=!navigator.canShare({files:[f]})}catch(e){}})}
+  document.getElementById('shdl').focus()}
+function closeSh(){shp.classList.remove('on');shb.setAttribute('aria-expanded','false');shb.focus()}
+shb.setAttribute('aria-expanded','false');
+shb.addEventListener('click',openSh);
+document.getElementById('shx').addEventListener('click',closeSh);
+shp.addEventListener('click',e=>{if(e.target===shp)closeSh()});
+shp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeSh()}else if(e.key==='Tab'){const f=[...shp.querySelectorAll('button:not([hidden])')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+let shDL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{shDL=d}).catch(()=>{})}catch(e){}
+document.getElementById('shdl').addEventListener('click',()=>{if(!shCv){shStatus('Este navegador não gerou a imagem. Use Copiar texto.');return}
+  if(shDL){shCv.toBlob(b=>{shDL.save({filename:'cdi-resumo-15h.png',data:b}).then(()=>shStatus('Imagem salva.')).catch(e=>shStatus(e&&e.code==='declined'?'Download cancelado.':'Não deu para baixar aqui. Segure ou clique com o botão direito na imagem para salvar.'))});return}
+  if(window.claude){shStatus('Neste link o download direto não está disponível. Segure ou clique com o botão direito na imagem para salvar, ou use Copiar imagem.');return}
+  try{const a=document.createElement('a');a.href=shCv.toDataURL('image/png');a.download='cdi-resumo-15h.png';document.body.appendChild(a);a.click();a.remove();shStatus('Imagem gerada. Se o download não começou, segure ou clique com o botão direito na imagem para salvar.')}catch(e){shStatus('Não deu para baixar aqui. Segure ou clique com o botão direito na imagem para salvar.')}});
+document.getElementById('shci').addEventListener('click',()=>{if(!shCv)return;shCv.toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);shStatus('Imagem copiada. Cole na conversa ou no e-mail.')}catch(e){shStatus('Não deu para copiar a imagem aqui. Use Baixar imagem.')}})});
+document.getElementById('shsh').addEventListener('click',()=>{if(!shCv)return;shCv.toBlob(async b=>{try{await navigator.share({files:[new File([b],'cdi-resumo-15h.png',{type:'image/png'})],title:'Resumo do dia',text:'Control Desk Inteligente · resumo até 15h (dados fictícios)'})}catch(e){if(e&&e.name!=='AbortError')shStatus('Não deu para compartilhar aqui. Use Baixar imagem.')}})});
+document.getElementById('shct').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('shtx').textContent);shStatus('Texto copiado.')}catch(e){shStatus('Não deu para copiar aqui; selecione o texto abaixo.')}});
+}
+</script>
+<script>
+(async()=>{
+  if(!window.claude||typeof window.claude.use!=='function')return;
+  let d=null;try{d=await window.claude.use('desktop')}catch(e){return}
+  if(!d)return;
+  if(d.window&&d.app&&d.app.dock){
+    try{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+      g.fillStyle='#3E6FD8';g.beginPath();g.roundRect(16,16,224,224,52);g.fill();
+      g.strokeStyle='#FFFFFF';g.lineWidth=22;g.lineCap='round';g.lineJoin='round';
+      g.beginPath();g.moveTo(60,178);g.lineTo(108,118);g.lineTo(146,148);g.lineTo(198,78);g.stroke();
+      d.app.dock.setIcon(c.toDataURL('image/png')).catch(()=>{})}catch(e){}
+    return;
+  }
+  const inst=d.install;if(!inst)return;
+  const b=document.getElementById('instb'),l=document.getElementById('instl');
+  const show=st=>{
+    if(st==='opened'||st==='cancelled')return;
+    const op=st==='installed'&&typeof inst.open==='function';
+    if(op||st==='available'){l.textContent=op?'Abrir app':'Instalar app';b.dataset.act=op?'open':'request';b.hidden=false}
+    else b.hidden=true;
+  };
+  b.addEventListener('click',()=>{const f=inst[b.dataset.act];if(typeof f!=='function')return;f.call(inst).then(show,()=>{})});
+  try{show(await inst.state())}catch(e){}
+})();
+</script>
+</body>
+</html>
